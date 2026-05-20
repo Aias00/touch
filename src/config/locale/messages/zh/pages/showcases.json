@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "title": "案例展示",
+    "description": "基于模板构建的示例项目"
+  },
+  "page": {
+    "title": "案例展示",
+    "sections": {
+      "showcases": {
+        "id": "showcases",
+        "title": "基于模板构建的 AI SaaS 示例项目",
+        "description": "请把这里替换成你自己的案例展示或客户项目集。",
+        "groups": [
+          {
+            "name": "all",
+            "title": "所有项目"
+          },
+          {
+            "name": "ai-chatbot",
+            "title": "AI 聊天机器人"
+          },
+          {
+            "name": "ai-image",
+            "title": "AI 图片"
+          },
+          {
+            "name": "ai-video",
+            "title": "AI 视频"
+          },
+          {
+            "name": "ai-audio",
+            "title": "AI 音频"
+          },
+          {
+            "name": "ai-music",
+            "title": "AI 音乐"
+          },
+          {
+            "name": "ai-coding",
+            "title": "AI 编程"
+          },
+          {
+            "name": "other",
+            "title": "其他"
+          }
+        ],
+        "items": [
+          {
+            "title": "示例助手",
+            "description": "AI 知识助手",
+            "url": "https://example.com/assistant",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/7.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-chatbot"
+          },
+          {
+            "title": "示例工作台",
+            "description": "AI 图像工作区",
+            "url": "https://example.com/studio",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/5.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-image"
+          },
+          {
+            "title": "示例画布",
+            "description": "AI 视觉生成器",
+            "url": "https://example.com/canvas",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/1.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-image"
+          },
+          {
+            "title": "示例创作器",
+            "description": "AI 资产生成器",
+            "url": "https://example.com/creator",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/2.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-image"
+          },
+          {
+            "title": "示例中心",
+            "description": "提示词与工作流目录",
+            "url": "https://example.com/hub",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/3.png",
+              "alt": "案例展示"
+            },
+            "group": "other"
+          },
+          {
+            "title": "示例音频",
+            "description": "AI 音乐体验",
+            "url": "https://example.com/audio",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/4.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-music"
+          },
+          {
+            "title": "示例构建器",
+            "description": "AI 落地页构建器",
+            "url": "https://example.com/builder",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/6.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-coding"
+          },
+          {
+            "title": "示例动效",
+            "description": "AI 视频生成器",
+            "url": "https://example.com/motion",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/8.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-video"
+          },
+          {
+            "title": "示例播客",
+            "description": "AI 播客生成器",
+            "url": "https://example.com/podcast",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/9.png",
+              "alt": "案例展示"
+            },
+            "group": "ai-audio"
+          }
+        ]
+      }
+    }
+  }
+}

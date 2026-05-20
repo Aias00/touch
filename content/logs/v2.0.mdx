@@ -1,0 +1,52 @@
+---
+title: 'Template v2.0 Released'
+description: 'Second major release with expanded systems and Next.js 16 support'
+date: '2025-11-11'
+tags: ['Template', 'Next.js 16', 'AI SaaS', 'Release']
+version: '2.0.0'
+---
+
+![Template v2.0 preview](/imgs/features/admin-settings.png)
+
+Version 2.0 moves the starter to `Next.js 16` and expands the product surface so teams can start from a more complete AI SaaS foundation while still trimming what they do not need.
+
+<Accordion type="multiple" className="not-prose w-full">
+    <AccordionItem value="features">
+        <AccordionTrigger>Main Template Systems</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4 text-balance">
+        <ul className="list-disc space-y-2 pl-4">
+            <li>Core systems: admin dashboard, user console, landing pages</li>
+            <li>Core modules: database, content management, i18n, access control</li>
+            <li>Extension modules: authentication, payments, storage, analytics, ads, affiliate, AI</li>
+            <li>Theme system: typography, layout, blocks, and components</li>
+            <li>Configuration system: visual settings, code config, and environment variables</li>
+            <li>Content management: categories, posts, pages, and release notes</li>
+        </ul>
+        </AccordionContent>
+    </AccordionItem>
+
+    <AccordionItem value="performance">
+        <AccordionTrigger>What Changed in v2.0</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4 text-balance">
+        <ul className="list-disc space-y-2 pl-4">
+            <li>Moved to Better Auth for broader authentication support</li>
+            <li>Upgraded to Next.js 16 for faster local development and lower memory overhead</li>
+            <li>Refined the admin dashboard structure and UI baseline</li>
+            <li>Expanded visual configuration support</li>
+            <li>Added RBAC foundations</li>
+            <li>Extended content management coverage</li>
+        </ul>
+        </AccordionContent>
+    </AccordionItem>
+
+</Accordion>
+
+> Quick Start
+
+```bash
+pnpm install
+pnpm db:push
+pnpm dev
+```
+
+[Review the template docs](/docs)

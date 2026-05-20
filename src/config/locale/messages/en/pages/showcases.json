@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "title": "Showcases",
+    "description": "Example projects built from this template"
+  },
+  "page": {
+    "title": "Showcases",
+    "sections": {
+      "showcases": {
+        "id": "showcases",
+        "title": "AI SaaS products built from this template",
+        "description": "Replace these examples with your own product gallery or customer case studies.",
+        "groups": [
+          {
+            "name": "all",
+            "title": "All"
+          },
+          {
+            "name": "ai-chatbot",
+            "title": "AI Chatbot"
+          },
+          {
+            "name": "ai-image",
+            "title": "AI Image"
+          },
+          {
+            "name": "ai-video",
+            "title": "AI Video"
+          },
+          {
+            "name": "ai-audio",
+            "title": "AI Audio"
+          },
+          {
+            "name": "ai-music",
+            "title": "AI Music"
+          },
+          {
+            "name": "ai-coding",
+            "title": "AI Coding"
+          },
+          {
+            "name": "other",
+            "title": "Other"
+          }
+        ],
+        "items": [
+          {
+            "title": "Example Assistant",
+            "description": "AI knowledge assistant",
+            "url": "https://example.com/assistant",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/7.png",
+              "alt": "showcases"
+            },
+            "group": "ai-chatbot"
+          },
+          {
+            "title": "Example Studio",
+            "description": "AI image workspace",
+            "url": "https://example.com/studio",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/5.png",
+              "alt": "showcases"
+            },
+            "group": "ai-image"
+          },
+          {
+            "title": "Example Canvas",
+            "description": "AI visual generator",
+            "url": "https://example.com/canvas",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/1.png",
+              "alt": "showcases"
+            },
+            "group": "ai-image"
+          },
+          {
+            "title": "Example Creator",
+            "description": "AI asset generator",
+            "url": "https://example.com/creator",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/2.png",
+              "alt": "showcases"
+            },
+            "group": "ai-image"
+          },
+          {
+            "title": "Example Hub",
+            "description": "Prompt and workflow directory",
+            "url": "https://example.com/hub",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/3.png",
+              "alt": "showcases"
+            },
+            "group": "other"
+          },
+          {
+            "title": "Example Audio",
+            "description": "AI music experience",
+            "url": "https://example.com/audio",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/4.png",
+              "alt": "showcases"
+            },
+            "group": "ai-music"
+          },
+          {
+            "title": "Example Builder",
+            "description": "AI landing page builder",
+            "url": "https://example.com/builder",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/6.png",
+              "alt": "showcases"
+            },
+            "group": "ai-coding"
+          },
+          {
+            "title": "Example Motion",
+            "description": "AI video generator",
+            "url": "https://example.com/motion",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/8.png",
+              "alt": "showcases"
+            },
+            "group": "ai-video"
+          },
+          {
+            "title": "Example Podcast",
+            "description": "AI podcast generator",
+            "url": "https://example.com/podcast",
+            "target": "_blank",
+            "image": {
+              "src": "/imgs/cases/9.png",
+              "alt": "showcases"
+            },
+            "group": "ai-audio"
+          }
+        ]
+      }
+    }
+  }
+}

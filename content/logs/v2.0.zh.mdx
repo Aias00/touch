@@ -1,0 +1,52 @@
+---
+title: '模板 v2.0 发布'
+description: '第二个主要版本，扩展了系统能力并升级到 Next.js 16'
+date: '2025-11-11'
+tags: ['模板', 'Next.js 16', 'AI SaaS', 'Release']
+version: '2.0.0'
+---
+
+![模板 v2.0 预览](/imgs/features/admin-settings.png)
+
+v2.0 将模板升级到 `Next.js 16`，并扩展了默认系统能力，让团队可以从更完整的 AI SaaS 基础出发，再按需裁剪不需要的部分。
+
+<Accordion type="multiple" className="not-prose w-full">
+    <AccordionItem value="features">
+        <AccordionTrigger>模板主要系统</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4 text-balance">
+        <ul className="list-disc space-y-2 pl-4">
+            <li>核心系统：管理后台、用户控制台、着陆页</li>
+            <li>核心模块：数据库、内容管理、多语言、权限控制</li>
+            <li>扩展模块：登录、支付、存储、统计、广告、联盟、AI</li>
+            <li>主题系统：配色、字体、布局和组件</li>
+            <li>配置系统：可视化设置、代码配置、环境变量</li>
+            <li>内容管理：分类、文章、页面和发布日志</li>
+        </ul>
+        </AccordionContent>
+    </AccordionItem>
+
+    <AccordionItem value="performance">
+        <AccordionTrigger>v2.0 的主要变化</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4 text-balance">
+        <ul className="list-disc space-y-2 pl-4">
+            <li>使用 Better Auth，支持更丰富的认证方式</li>
+            <li>升级到 Next.js 16，本地开发更快、内存占用更低</li>
+            <li>优化后台结构和界面基线</li>
+            <li>增强可视化配置能力</li>
+            <li>补充 RBAC 基础设施</li>
+            <li>扩展内容管理功能覆盖范围</li>
+        </ul>
+        </AccordionContent>
+    </AccordionItem>
+
+</Accordion>
+
+> 快速开始
+
+```bash
+pnpm install
+pnpm db:push
+pnpm dev
+```
+
+[查看模板文档](/docs)

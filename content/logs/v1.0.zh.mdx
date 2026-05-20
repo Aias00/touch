@@ -1,0 +1,53 @@
+---
+title: '模板 v1.0 发布'
+description: '可复用 AI SaaS 起始模板的首个版本'
+date: '2024-11-24'
+tags: ['模板', 'Next.js 15', 'AI SaaS', 'Starter']
+version: '1.0.0'
+---
+
+![模板 v1.0 预览](/imgs/features/one.png)
+
+这个起始模板提供了一个基于 Next.js 的可复用基础，用于构建 AI SaaS 产品。它包含营销站外壳、产品核心脚手架，以及一组可按需替换的集成点。
+
+<Accordion type="multiple" className="not-prose w-full">
+    <AccordionItem value="features">
+        <AccordionTrigger>模板核心能力</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4 text-balance">
+        <ul className="list-disc space-y-2 pl-4">
+            <li>可复用的落地页与公开营销区块</li>
+            <li>共享页面模块与起始 UI 组件</li>
+            <li>认证脚手架（Google / GitHub / 邮箱）</li>
+            <li>统计集成接入点</li>
+            <li>多语言支持</li>
+            <li>数据库与存储接线</li>
+            <li>支付能力脚手架</li>
+            <li>支持 Vercel / Cloudflare 的部署方式</li>
+        </ul>
+        </AccordionContent>
+    </AccordionItem>
+
+    <AccordionItem value="admin">
+        <AccordionTrigger>后台与产品基础</AccordionTrigger>
+        <AccordionContent className="flex flex-col gap-4 text-balance">
+        <ul className="list-disc space-y-2 pl-4">
+            <li>用户与角色管理</li>
+            <li>积分与支付记录</li>
+            <li>API Key 管理</li>
+            <li>内容与分类管理</li>
+            <li>基础后台导航结构</li>
+        </ul>
+        </AccordionContent>
+    </AccordionItem>
+
+</Accordion>
+
+> 快速开始
+
+```bash
+pnpm install
+pnpm db:push
+pnpm dev
+```
+
+[查看模板文档](/docs)

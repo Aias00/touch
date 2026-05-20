@@ -1,0 +1,424 @@
+{
+  "page": {
+    "show_sections": [
+      "hero",
+      "logos",
+      "introduce",
+      "benefits",
+      "usage",
+      "features",
+      "stats",
+      "testimonials",
+      "faq",
+      "cta"
+    ],
+    "sections": {
+      "hero": {
+        "id": "hero",
+        "title": "Launch your AI product faster",
+        "highlight_text": "faster",
+        "description": "A reusable Next.js template for launching AI SaaS products.<br/>Replace the sample copy, pricing, and assets with your own brand.",
+        "announcement": {
+          "badge": "New",
+          "title": "🎉 Ready to Customize",
+          "url": "/pricing"
+        },
+        "tip": "🛠️ Replace this section with your own launch message",
+        "buttons": [
+          {
+            "title": "Get Started",
+            "icon": "Zap",
+            "url": "/pricing",
+            "target": "_self",
+            "variant": "default"
+          },
+          {
+            "title": "Read Document",
+            "icon": "BookOpenText",
+            "url": "/docs",
+            "target": "_blank",
+            "variant": "outline"
+          }
+        ],
+        "show_avatars": true,
+        "avatars_tip": "999+ builders have started from this template",
+        "show_award": false,
+        "image": {
+          "src": "/imgs/features/admin.png",
+          "alt": "hero",
+          "width": 1200,
+          "height": 800
+        },
+        "image_invert": {
+          "src": "/imgs/features/admin-dark.png",
+          "alt": "hero",
+          "width": 1200,
+          "height": 800
+        },
+        "background_image": {
+          "src": "/imgs/bg/tree.jpg",
+          "alt": "hero"
+        }
+      },
+      "logos": {
+        "id": "logos",
+        "title": "Built on the shoulders of giants",
+        "items": [
+          {
+            "title": "Next.js",
+            "image": {
+              "src": "/imgs/logos/nextjs.svg",
+              "alt": "Next.js"
+            }
+          },
+          {
+            "title": "React",
+            "image": {
+              "src": "/imgs/logos/react.svg",
+              "alt": "React"
+            }
+          },
+          {
+            "title": "TailwindCSS",
+            "image": {
+              "src": "/imgs/logos/tailwindcss.svg",
+              "alt": "TailwindCSS"
+            }
+          },
+          {
+            "title": "Shadcn/UI",
+            "image": {
+              "src": "/imgs/logos/shadcn.svg",
+              "alt": "Shadcn/UI"
+            }
+          },
+          {
+            "title": "Vercel",
+            "image": {
+              "src": "/imgs/logos/vercel.svg",
+              "alt": "Vercel"
+            }
+          }
+        ]
+      },
+      "introduce": {
+        "block": "features-list",
+        "id": "introduce",
+        "title": "What is this template",
+        "label": "Introduce",
+        "description": "This template includes starter pages, components, and infrastructure patterns for AI SaaS products.",
+        "image": {
+          "src": "/imgs/features/landing-page.png",
+          "alt": "introduce"
+        },
+        "items": [
+          {
+            "title": "Ready-to-use Templates",
+            "description": "Choose from dozens of production-ready AI SaaS templates to quickly start your project.",
+            "icon": "RiNextjsFill",
+            "image": {
+              "src": "/imgs/features/1.png",
+              "alt": "introduce"
+            }
+          },
+          {
+            "title": "Infrastructure Setup",
+            "description": "Get instant access to scalable infrastructure with best practices built-in.",
+            "icon": "RiDatabase2Line",
+            "image": {
+              "src": "/imgs/features/2.png",
+              "alt": "introduce"
+            }
+          },
+          {
+            "title": "Quick Deployment",
+            "description": "Deploy your AI SaaS application to production in hours, not days.",
+            "icon": "RiCloudyFill",
+            "image": {
+              "src": "/imgs/features/3.png",
+              "alt": "introduce"
+            }
+          },
+          {
+            "title": "AI Integration",
+            "description": "Integrate AI into your project with ease using our built-in AI SDK.",
+            "icon": "RiRobot2Line",
+            "image": {
+              "src": "/imgs/features/4.png",
+              "alt": "introduce"
+            }
+          }
+        ],
+        "className": "bg-muted"
+      },
+      "benefits": {
+        "block": "features-accordion",
+        "id": "benefits",
+        "title": "Why start from this template",
+        "label": "Benefits",
+        "description": "Start with reusable building blocks, then tailor the product, pricing, and messaging to your own launch plan.",
+        "items": [
+          {
+            "title": "Complete Framework",
+            "description": "Built on Next.js with authentication, payments, and AI integration - everything works out of the box.",
+            "icon": "RiNextjsFill",
+            "image": {
+              "src": "/imgs/features/user-billing.png",
+              "alt": "benefits"
+            }
+          },
+          {
+            "title": "Rich Templates Library",
+            "description": "Choose from various AI SaaS templates to kickstart your project - chatbots, image generation, and more.",
+            "icon": "RiClapperboardAiLine",
+            "image": {
+              "src": "/imgs/features/admin-settings.png",
+              "alt": "benefits"
+            }
+          },
+          {
+            "title": "Technical Guidance",
+            "description": "Get dedicated support and join our developer community to ensure your successful launch.",
+            "icon": "RiCodeFill",
+            "image": {
+              "src": "/imgs/features/landing-page.png",
+              "alt": "benefits"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "block": "features-step",
+        "id": "usage",
+        "title": "How to launch from this template",
+        "description": "Move from starter template to launch-ready product in three straightforward steps:",
+        "image": {
+          "src": "/imgs/features/1.png",
+          "alt": "usage"
+        },
+        "image_position": "left",
+        "text_align": "center",
+        "items": [
+          {
+            "title": "Clone the template",
+            "description": "Use this repository as your starting point, then replace the sample pricing and onboarding flow with your own product setup.",
+            "image": {
+              "src": "/imgs/features/5.png",
+              "alt": "usage"
+            }
+          },
+          {
+            "title": "Start Your Project",
+            "description": "Read the documentation, clone the repository, and start adapting the template to your own product.",
+            "image": {
+              "src": "/imgs/features/6.png",
+              "alt": "usage"
+            }
+          },
+          {
+            "title": "Customize Your Project",
+            "description": "Modify the template with your data and contents. Specific AI functionality needs.",
+            "image": {
+              "src": "/imgs/features/7.png",
+              "alt": "usage"
+            }
+          },
+          {
+            "title": "Deploy to Production",
+            "description": "Deploy your project to production with a few steps and start serving customers immediately.",
+            "image": {
+              "src": "/imgs/features/8.png",
+              "alt": "usage"
+            }
+          }
+        ],
+        "className": "bg-muted"
+      },
+      "features": {
+        "id": "features",
+        "title": "Key features in this template",
+        "description": "Core product scaffolding that you can keep, replace, or remove as you shape your own offering.",
+        "items": [
+          {
+            "title": "Next.js Boilerplate",
+            "description": "Production-ready Next.js templates with SEO-friendly structure and i18n support.",
+            "icon": "RiNextjsFill"
+          },
+          {
+            "title": "Authentication & Payments",
+            "description": "Integrated Google OAuth, one-tap login, and Stripe payment processing.",
+            "icon": "RiKey2Fill"
+          },
+          {
+            "title": "Data Infrastructure",
+            "description": "Built-in Supabase integration for reliable and scalable data storage.",
+            "icon": "RiDatabase2Line"
+          },
+          {
+            "title": "One-Click Deployment",
+            "description": "Seamless deployment to Vercel or Cloudflare with automated setup.",
+            "icon": "RiCloudy2Fill"
+          },
+          {
+            "title": "Business Analytics",
+            "description": "Integrated Google Analytics and Search Console for tracking growth.",
+            "icon": "RiBarChart2Line"
+          },
+          {
+            "title": "AI-Ready Infrastructure",
+            "description": "Pre-configured AI integration with built-in credits system and API sales.",
+            "icon": "RiRobot2Line"
+          }
+        ]
+      },
+      "stats": {
+        "id": "stats",
+        "title": "Teams launch faster with templates",
+        "description": "Use these numbers as placeholders until you have real product metrics.",
+        "items": [
+          {
+            "title": "999+",
+            "description": "Customers"
+          },
+          {
+            "title": "200+",
+            "description": "Blocks"
+          },
+          {
+            "title": "50+",
+            "description": "Templates"
+          }
+        ],
+        "className": "bg-muted"
+      },
+      "testimonials": {
+        "id": "testimonials",
+        "title": "Sample testimonials",
+        "description": "Replace these sample quotes with real customer stories before launch.",
+        "items": [
+          {
+            "name": "Alex Rivera",
+            "role": "Sample founder testimonial",
+            "quote": "Replace this sample testimonial with a real customer quote before launch.",
+            "image": {
+              "src": "/imgs/avatars/1.png",
+              "alt": "david"
+            }
+          },
+          {
+            "name": "Jordan Lee",
+            "role": "Sample product lead testimonial",
+            "quote": "Use this slot for a customer quote that explains the outcome your product delivered.",
+            "image": {
+              "src": "/imgs/avatars/2.png",
+              "alt": "rachel"
+            }
+          },
+          {
+            "name": "Taylor Morgan",
+            "role": "Sample solo builder testimonial",
+            "quote": "Replace this sample testimonial with a real customer quote before launch.",
+            "image": {
+              "src": "/imgs/avatars/3.png",
+              "alt": "marcus"
+            }
+          },
+          {
+            "name": "Sam Patel",
+            "role": "Sample operations testimonial",
+            "quote": "Use this slot for a customer quote that highlights reliability, onboarding speed, or product polish.",
+            "image": {
+              "src": "/imgs/avatars/4.png",
+              "alt": "sofia"
+            }
+          },
+          {
+            "name": "Chris Nguyen",
+            "role": "Sample technical testimonial",
+            "quote": "Replace this sample testimonial with a real customer quote before launch.",
+            "image": {
+              "src": "/imgs/avatars/5.png",
+              "alt": "james"
+            }
+          },
+          {
+            "name": "Jamie Brooks",
+            "role": "Sample growth testimonial",
+            "quote": "Replace this sample testimonial with a real customer quote before launch.",
+            "image": {
+              "src": "/imgs/avatars/6.png",
+              "alt": "anna"
+            }
+          }
+        ]
+      },
+      "faq": {
+        "id": "faq",
+        "title": "Template FAQ",
+        "description": "Use these questions as placeholders until you replace them with real product and customer concerns.",
+        "items": [
+          {
+            "question": "What exactly is this template and how should I use it?",
+            "answer": "This repository is a reusable Next.js template for AI SaaS products. It gives you starter pages, infrastructure patterns, and product scaffolding that you can customize for your own brand."
+          },
+          {
+            "question": "Do I need advanced technical skills to use this template?",
+            "answer": "Basic product and engineering familiarity is enough to get started. Review the documentation, replace the sample content, and trim any modules you do not need."
+          },
+          {
+            "question": "What types of AI SaaS can I build from this template?",
+            "answer": "You can adapt it for chat, generation, workflow, content, or marketplace-style AI products. The default copy is only sample content."
+          },
+          {
+            "question": "How long does it typically take to launch from this template?",
+            "answer": "That depends on how much of the starter you keep. A basic product can move quickly, but you should still replace the sample copy, pricing, legal text, and external integrations before launch."
+          },
+          {
+            "question": "What's included in the starter infrastructure?",
+            "answer": "The starter includes authentication, database wiring, API routes, payment scaffolding, admin pages, and deployment examples. Treat them as defaults, not final production choices."
+          },
+          {
+            "question": "Can I customize the templates to match my brand?",
+            "answer": "Absolutely. This template is intended to be rebranded, trimmed down, and extended to match your own product and business requirements."
+          }
+        ]
+      },
+      "cta": {
+        "id": "cta",
+        "title": "Ship your first AI SaaS Startup",
+        "description": "Start here, then tailor the product to your own brand.",
+        "buttons": [
+          {
+            "title": "Customize This Template",
+            "url": "/pricing",
+            "target": "_self",
+            "icon": "Zap"
+          },
+          {
+            "title": "Read Document",
+            "url": "/docs",
+            "target": "_blank",
+            "variant": "outline",
+            "icon": "BookOpenText"
+          }
+        ],
+        "className": "bg-muted"
+      },
+      "subscribe": {
+        "id": "subscribe",
+        "title": "Subscribe to our newsletter",
+        "description": "Share launch notes, product updates, and release announcements here.",
+        "submit": {
+          "input": {
+            "placeholder": "Enter your email"
+          },
+          "button": {
+            "title": "Subscribe"
+          },
+          "action": "/api/subscribe"
+        },
+        "className": "bg-muted"
+      }
+    }
+  }
+}
