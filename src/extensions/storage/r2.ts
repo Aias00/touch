@@ -1,6 +1,7 @@
 import type {
   StorageConfigs,
   StorageDownloadUploadOptions,
+  StorageDownloadResult,
   StorageObjectMetadata,
   StoragePresignedUploadOptions,
   StoragePresignedUploadResult,
@@ -101,6 +102,46 @@ export class R2Provider implements StorageProvider {
       exists: response.ok,
       key: options.key,
       bucket: uploadBucket,
+      contentType: response.headers.get('content-type') || undefined,
+      contentLength: response.headers.get('content-length')
+        ? Number(response.headers.get('content-length'))
+        : undefined,
+      provider: this.name,
+    };
+  }
+
+  async downloadObject(options: {
+    key: string;
+    bucket?: string;
+  }): Promise<StorageDownloadResult> {
+    const uploadBucket = options.bucket || this.configs.bucket;
+    if (!uploadBucket) {
+      throw new Error('Bucket is required');
+    }
+
+    const uploadPath = this.getUploadPath();
+    const url = `${this.getEndpoint()}/${uploadBucket}/${uploadPath}/${options.key}`;
+
+    const { AwsClient } = await import('aws4fetch');
+    const client = new AwsClient({
+      accessKeyId: this.configs.accessKeyId,
+      secretAccessKey: this.configs.secretAccessKey,
+      region: this.configs.region || 'auto',
+    });
+
+    const response = await client.fetch(
+      new Request(url, {
+        method: 'GET',
+      })
+    );
+
+    if (!response.ok) {
+      throw new Error(`Download failed: ${response.statusText}`);
+    }
+
+    const arrayBuffer = await response.arrayBuffer();
+    return {
+      body: new Uint8Array(arrayBuffer),
       contentType: response.headers.get('content-type') || undefined,
       contentLength: response.headers.get('content-length')
         ? Number(response.headers.get('content-length'))

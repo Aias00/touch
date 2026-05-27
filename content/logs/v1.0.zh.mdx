@@ -1,53 +1,45 @@
 ---
-title: '模板 v1.0 发布'
-description: '可复用 AI SaaS 起始模板的首个版本'
-date: '2024-11-24'
-tags: ['模板', 'Next.js 15', 'AI SaaS', 'Starter']
+title: 'touch 初版工作流上线'
+description: '首版热点入口与微信公众号文章导出流程正式可用'
+date: '2026-05-21'
+tags: ['touch', '热点', '微信导出', '发布']
 version: '1.0.0'
 ---
 
-![模板 v1.0 预览](/imgs/features/one.png)
+![touch 初版预览](/imgs/touch/release-v1.svg)
 
-这个起始模板提供了一个基于 Next.js 的可复用基础，用于构建 AI SaaS 产品。它包含营销站外壳、产品核心脚手架，以及一组可按需替换的集成点。
+`touch` 的第一版把两个动作放进了同一条产品路径里：
+
+1. 先接触值得关注的热点
+2. 再把公众号文章真正带进自己的工作流
 
 <Accordion type="multiple" className="not-prose w-full">
-    <AccordionItem value="features">
-        <AccordionTrigger>模板核心能力</AccordionTrigger>
+    <AccordionItem value="hot">
+        <AccordionTrigger>首版热点能力</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
         <ul className="list-disc space-y-2 pl-4">
-            <li>可复用的落地页与公开营销区块</li>
-            <li>共享页面模块与起始 UI 组件</li>
-            <li>认证脚手架（Google / GitHub / 邮箱）</li>
-            <li>统计集成接入点</li>
-            <li>多语言支持</li>
-            <li>数据库与存储接线</li>
-            <li>支付能力脚手架</li>
-            <li>支持 Vercel / Cloudflare 的部署方式</li>
+            <li>建立 `/hot` 作为热点入口</li>
+            <li>支持按时间分组展示热点条目</li>
+            <li>承接后续深度观察与内容沉淀页面</li>
         </ul>
         </AccordionContent>
     </AccordionItem>
 
-    <AccordionItem value="admin">
-        <AccordionTrigger>后台与产品基础</AccordionTrigger>
+    <AccordionItem value="wechat-export">
+        <AccordionTrigger>首版微信导出工作流</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
         <ul className="list-disc space-y-2 pl-4">
-            <li>用户与角色管理</li>
-            <li>积分与支付记录</li>
-            <li>API Key 管理</li>
-            <li>内容与分类管理</li>
-            <li>基础后台导航结构</li>
+            <li>绑定公众号后台登录会话</li>
+            <li>同步历史文章或手动输入单篇链接</li>
+            <li>任务化导出 HTML、Markdown、DOCX、Excel 等格式</li>
         </ul>
         </AccordionContent>
     </AccordionItem>
 
 </Accordion>
 
-> 快速开始
+> 当前重点
 
-```bash
-pnpm install
-pnpm db:push
-pnpm dev
-```
+首版目标不是“做一个模板站”，而是把热点发现与内容带走这两件事，先变成一条真正可用的产品链路。
 
-[查看模板文档](/docs)
+[查看使用文档](/docs)

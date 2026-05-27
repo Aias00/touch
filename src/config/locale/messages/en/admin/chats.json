@@ -9,10 +9,10 @@
     "action": "Action"
   },
   "list": {
-    "title": "AI Chats",
+    "title": "Work Threads",
     "crumbs": {
-      "admin": "Admin",
-      "chats": "AI Chats"
+      "admin": "Control Center",
+      "chats": "Work Threads"
     },
     "tabs": {
       "all": "All",
@@ -21,9 +21,9 @@
       "failed": "Failed"
     },
     "buttons": {
-      "view": "View Chat",
-      "new": "New Chat"
+      "view": "Open Thread",
+      "new": "New Thread"
     },
-    "empty_message": "No chats found"
+    "empty_message": "No work threads yet."
   }
 }

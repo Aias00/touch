@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useState } from 'react';
+import { Fragment, ReactNode, ReactElement, useState } from 'react';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
 import { SmartIcon } from '@/shared/blocks/common/smart-icon';
@@ -19,6 +19,7 @@ export function ConsoleLayout({
   description,
   nav,
   topNav,
+  showHeader = true,
   className,
   children,
 }: {
@@ -26,6 +27,7 @@ export function ConsoleLayout({
   description?: string;
   nav?: Nav;
   topNav?: Nav;
+  showHeader?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -35,26 +37,85 @@ export function ConsoleLayout({
     item.title?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const renderNavItems = () => (
-    <nav className="space-y-1">
-      {filteredItems?.map((item, idx) => (
-        <Link
-          key={idx}
-          href={item.url || ''}
-          className={`flex items-center space-x-3 rounded-md px-3 py-2 text-sm transition-colors ${
-            item.is_active ||
-            pathname.endsWith(item.url as string) ||
-            item.url?.endsWith(pathname)
-              ? 'bg-secondary text-secondary-foreground font-medium'
-              : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
-          }`}
-        >
-          <SmartIcon name={item.icon as string} size={16} />
-          <span>{item.title}</span>
-        </Link>
-      ))}
-    </nav>
+  const renderMobileMenuTrigger = () => (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline" size="icon" className="md:hidden">
+          <SmartIcon name="Menu" size={20} />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-64 px-4">
+        <SheetHeader className="mb-4 px-0">
+          <SheetTitle>{title || 'Menu'}</SheetTitle>
+        </SheetHeader>
+        {renderNavItems()}
+      </SheetContent>
+    </Sheet>
   );
+
+  const isNavItemActive = (item: { url?: string; is_active?: boolean; children?: any[] }): boolean => {
+    if (item.is_active) {
+      return true;
+    }
+
+    if (item.url) {
+      if (pathname === item.url) {
+        return true;
+      }
+      if (pathname.endsWith(item.url)) {
+        return true;
+      }
+      if (pathname.startsWith(item.url)) {
+        return true;
+      }
+    }
+
+    return item.children?.some((child) => isNavItemActive(child)) || false;
+  };
+
+  const renderNavTree = (items: Nav['items'], depth = 0): ReactElement => (
+    <div className={depth === 0 ? 'space-y-1' : 'space-y-1 pl-6'}>
+      {items?.map((item, idx) => {
+        const active = isNavItemActive(item);
+        const hasChildren = !!item.children?.length;
+
+        return (
+          <Fragment key={`${item.title || item.url || 'nav'}-${idx}`}>
+            {item.url ? (
+              <Link
+                href={item.url}
+                className={`flex items-center space-x-3 rounded-md px-3 py-2 text-sm transition-colors ${
+                  active
+                    ? 'bg-secondary text-secondary-foreground font-medium'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                } ${depth > 0 ? 'text-sm' : ''}`}
+              >
+                {item.icon && <SmartIcon name={item.icon as string} size={16} />}
+                <span>{item.title}</span>
+              </Link>
+            ) : (
+              <div
+                className={`px-3 py-2 text-sm ${
+                  active
+                    ? 'text-secondary-foreground font-medium'
+                    : 'text-muted-foreground'
+                }`}
+              >
+                <div className="flex items-center space-x-3">
+                  {item.icon && <SmartIcon name={item.icon as string} size={16} />}
+                  <span>{item.title}</span>
+                </div>
+              </div>
+            )}
+
+            {hasChildren ? renderNavTree(item.children || [], depth + 1) : null}
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+
+  const renderNavItems = () => <nav>{renderNavTree(filteredItems || [])}</nav>;
 
   return (
     <div className={`bg-background min-h-screen ${className}`}>
@@ -85,33 +146,28 @@ export function ConsoleLayout({
       )}
 
       {/* Page Header */}
-      <div className="border-border">
-        <div className="container">
-          <div className="flex items-center gap-4 py-8">
-            {/* Mobile Menu Trigger */}
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="md:hidden">
-                  <SmartIcon name="Menu" size={20} />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-64 px-4">
-                <SheetHeader className="mb-4 px-0">
-                  <SheetTitle>{title || 'Menu'}</SheetTitle>
-                </SheetHeader>
-                {renderNavItems()}
-              </SheetContent>
-            </Sheet>
+      {showHeader ? (
+        <div className="border-border">
+          <div className="container">
+            <div className="flex items-center gap-4 py-8">
+              {renderMobileMenuTrigger()}
 
-            <h1 className="text-foreground text-2xl font-semibold md:text-3xl">
-              {title}
-            </h1>
+              <h1 className="text-foreground text-2xl font-semibold md:text-3xl">
+                {title}
+              </h1>
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
 
       {/* Main Content */}
       <div className="container">
+        {!showHeader ? (
+          <div className="mb-4 flex items-center gap-3 md:hidden">
+            {renderMobileMenuTrigger()}
+          </div>
+        ) : null}
+
         <div className="flex flex-wrap gap-8 py-8">
           {/* Left Sidebar (Desktop) */}
           <div className="hidden w-64 flex-shrink-0 md:block">

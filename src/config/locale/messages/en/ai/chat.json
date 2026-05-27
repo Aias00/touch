@@ -2,10 +2,10 @@
   "sidebar": {
     "header": {
       "brand": {
-        "title": "AI Chat",
+        "title": "touch Workspace",
         "logo": {
-          "src": "/logo.png",
-          "alt": "AI Chat"
+          "src": "/logo.svg",
+          "alt": "touch Workspace"
         },
         "url": "/chat"
       },
@@ -13,7 +13,7 @@
     },
     "buttons": [
       {
-        "title": "New Chat",
+        "title": "Start New Thread",
         "icon": "Plus",
         "url": "/chat",
         "variant": "outline"
@@ -23,7 +23,7 @@
       {
         "items": [
           {
-            "title": "History",
+            "title": "Thread Archive",
             "icon": "History",
             "url": "/chat/history"
           }
@@ -59,27 +59,27 @@
             "target": "_blank"
           },
           {
-            "title": "GitHub",
-            "url": "https://github.com/your-org/your-repo",
-            "icon": "Github",
+            "title": "Hot Topics",
+            "url": "/hot",
+            "icon": "Newspaper",
             "target": "_blank"
           },
           {
-            "title": "Twitter",
-            "url": "https://x.com/your-handle",
-            "icon": "RiTwitterXFill",
+            "title": "WeChat Export",
+            "url": "/activity",
+            "icon": "FileText",
             "target": "_blank"
           },
           {
-            "title": "Discord",
-            "url": "https://discord.gg/your-community",
-            "icon": "RiDiscordFill",
+            "title": "Docs",
+            "url": "/docs",
+            "icon": "BookOpen",
             "target": "_blank"
           },
           {
-            "title": "Email",
-            "url": "mailto:support@your-domain.com",
-            "icon": "Mail",
+            "title": "Feedback",
+            "url": "/activity/feedbacks",
+            "icon": "MessageCircle",
             "target": "_blank"
           }
         ]
@@ -90,10 +90,10 @@
     "variant": "sidebar"
   },
   "library": {
-    "title": "Library",
+    "title": "Recent Threads",
     "icon": "History",
     "url": "/chat/history",
-    "more": "More",
+    "more": "See all",
     "actions": {
       "edit_title": "Edit Title",
       "share": "Share",
@@ -101,21 +101,21 @@
     }
   },
   "generator": {
-    "title": "What can I help you today?",
-    "input_placeholder": "You can ask me anything"
+    "title": "What should we work on first?",
+    "input_placeholder": "Ask a question, queue a task, or open a new thread"
   },
   "history": {
-    "title": "Chat history",
-    "description": "Review and revisit your previous conversations.",
-    "empty": "No conversations yet.",
-    "error": "Failed to load conversations.",
+    "title": "Thread Archive",
+    "description": "Review your previous touch work threads, prompts, and results.",
+    "empty": "No work threads yet.",
+    "error": "Failed to load work threads.",
     "retry": "Try again",
-    "signin": "Sign in to view your chat history.",
+    "signin": "Sign in to view your thread archive.",
     "summary": "Showing {from}-{to} of {total}",
     "perPage": "Per page",
     "prev": "Previous",
     "next": "Next",
-    "open": "Open chat",
-    "untitled": "Untitled conversation"
+    "open": "Open thread",
+    "untitled": "Untitled thread"
   }
 }

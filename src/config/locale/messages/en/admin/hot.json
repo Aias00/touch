@@ -1,0 +1,122 @@
+{
+  "fields": {
+    "title": "Title",
+    "source_id": "Source ID",
+    "adapter_kind": "Adapter",
+    "enabled": "Status",
+    "item_count": "Items",
+    "health": "Health",
+    "latest_run_status": "Latest Run Status",
+    "latest_run_finished_at": "Latest Finished At",
+    "detail": "Detail",
+    "updated_at": "Updated At",
+    "status": "Status",
+    "trigger_type": "Trigger",
+    "summary": "Summary",
+    "import_summary": "Import Result",
+    "backend_trigger": "Collector Trigger",
+    "audit": "Audit",
+    "backend_run_id": "Backend Run ID",
+    "node": "Node",
+    "message": "Message",
+    "payload": "Payload",
+    "occurred_at": "Occurred At",
+    "error_message": "Error",
+    "started_at": "Started At",
+    "finished_at": "Finished At",
+    "created_at": "Created At",
+    "success_rate": "Success Rate",
+    "total_runs": "Total Runs",
+    "succeeded_runs": "Succeeded Runs",
+    "failed_runs": "Failed Runs",
+    "source_overview": "Source Overview",
+    "base_url": "Base URL",
+    "error_distribution": "Error Distribution",
+    "total": "Total",
+    "inserted": "Inserted",
+    "updated": "Updated",
+    "requested": "Requested",
+    "succeeded": "Succeeded",
+    "failed": "Failed"
+  },
+  "values": {
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "no_runs": "No runs",
+    "healthy": "Healthy",
+    "has_failures": "Has failures",
+    "skipped": "Skipped",
+    "imported": "Imported",
+    "not_triggered": "Collector not triggered",
+    "view_audit": "View audit",
+    "view_detail": "View detail"
+  },
+  "messages": {
+    "no_sources": "No hot collectors configured yet.",
+    "no_runs": "No hot import runs yet.",
+    "no_events": "No collector events were synced for this run.",
+    "no_errors": "No recent failure distribution for this source."
+  },
+  "actions": {
+    "refresh_title": "Refresh snapshot manually",
+    "refresh_description": "Read the reference feed snapshot and sync the latest hot items into touch storage.",
+    "refresh_button": "Import latest snapshot"
+  },
+  "list": {
+    "crumbs": {
+      "admin": "Control Center",
+      "hot": "Hot Collectors",
+      "sources": "Sources",
+      "runs": "Runs",
+      "audit": "Run Audit"
+    },
+    "sources_title": "Hot Sources",
+    "sources_description": "Inspect the connected hot collectors, item volume, and latest import status.",
+    "views": {
+      "default": "Default view",
+      "failure_first": "Failures first"
+    },
+    "search": {
+      "query": {
+        "title": "Search sources",
+        "placeholder": "Search by title, source id, adapter, or domain"
+      }
+    },
+    "filters": {
+      "enabled": {
+        "title": "Enabled",
+        "options": {
+          "enabled": "Enabled only",
+          "disabled": "Disabled only"
+        }
+      },
+      "run_state": {
+        "title": "Run state",
+        "options": {
+          "failed": "Failed sources",
+          "healthy": "Healthy sources",
+          "no_runs": "Sources without runs"
+        }
+      },
+      "sort": {
+        "title": "Sort by",
+        "options": {
+          "updated_desc": "Recently updated",
+          "failure_first": "Failures first",
+          "item_count_desc": "Most items",
+          "latest_run_desc": "Latest run first",
+          "title_asc": "Title A-Z"
+        }
+      }
+    },
+    "runs_title": "Hot Runs",
+    "runs_description": "Inspect recent hot import and collector execution records for troubleshooting and sync verification.",
+    "audit_title": "Hot Run Audit",
+    "audit_description": "Inspect the collector event trail and node-by-node execution data behind this import run.",
+    "source_detail_description": "Inspect this source’s recent success rate, error distribution, and synced collector events.",
+    "source_recent_runs_title": "Recent Runs",
+    "source_recent_runs_description": "Recent source-level trigger outcomes grouped from touch import runs.",
+    "source_recent_events_title": "Recent Synced Events",
+    "source_recent_events_description": "Collector node events synced into touch for this source."
+  }
+}

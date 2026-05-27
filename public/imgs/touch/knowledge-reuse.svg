@@ -1,0 +1,17 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" rx="36" fill="#EEF2FF"/>
+  <rect x="86" y="88" width="1108" height="624" rx="30" fill="white"/>
+  <text x="126" y="166" fill="#0F172A" font-size="44" font-weight="700" font-family="Inter, system-ui, sans-serif">内容再利用工作流</text>
+  <text x="126" y="214" fill="#64748B" font-size="22" font-family="Inter, system-ui, sans-serif">把导出的文章送入知识库、选题库、研究笔记与团队协作系统</text>
+  <rect x="126" y="286" width="250" height="110" rx="22" fill="#EEF2FF"/>
+  <text x="162" y="346" fill="#4338CA" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">Markdown</text>
+  <rect x="458" y="286" width="250" height="110" rx="22" fill="#EEF2FF"/>
+  <text x="530" y="346" fill="#4338CA" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">DOCX</text>
+  <rect x="790" y="286" width="250" height="110" rx="22" fill="#EEF2FF"/>
+  <text x="862" y="346" fill="#4338CA" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">Excel</text>
+  <path d="M376 342H458" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/>
+  <path d="M708 342H790" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/>
+  <rect x="126" y="474" width="914" height="154" rx="24" fill="#0F172A"/>
+  <text x="164" y="534" fill="#F8FAFC" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">下游去向</text>
+  <text x="164" y="584" fill="#CBD5E1" font-size="18" font-family="Inter, system-ui, sans-serif">知识库 · 研究备忘录 · 选题库 · 团队材料 · 二次创作草稿</text>
+</svg>

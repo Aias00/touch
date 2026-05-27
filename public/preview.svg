@@ -1,0 +1,97 @@
+<svg width="2540" height="1350" viewBox="0 0 2540 1350" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="2540" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7F8FF"/>
+      <stop offset="0.55" stop-color="#EEF2FF"/>
+      <stop offset="1" stop-color="#E6EEFF"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="260" y1="160" x2="920" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B91FF"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="brandSoft" x1="640" y1="380" x2="1760" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="2540" height="1350" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="32" flood-color="#1E293B" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="2540" height="1350" fill="url(#bg)"/>
+
+  <g opacity="0.28">
+    <path d="M0 175H2540" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M0 325H2540" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M0 475H2540" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M0 625H2540" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M0 775H2540" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M0 925H2540" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M0 1075H2540" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M220 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M520 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M820 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M1120 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M1420 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M1720 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M2020 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M2320 0V1350" stroke="#E2E8F0" stroke-width="2"/>
+  </g>
+
+  <ellipse cx="1780" cy="340" rx="620" ry="300" fill="url(#brandSoft)"/>
+  <ellipse cx="2090" cy="1030" rx="520" ry="260" fill="url(#brandSoft)"/>
+
+  <g transform="translate(180 156)">
+    <path d="M73 149C73 118.072 98.072 93 129 93" stroke="url(#brand)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M49 149C49 104.817 84.8172 69 129 69" stroke="url(#brand)" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+    <path d="M25 149C25 91.5624 71.5624 45 129 45" stroke="url(#brand)" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="129" cy="149" r="15" fill="url(#brand)"/>
+    <path d="M186 58L190.704 70.2963L203 75L190.704 79.7037L186 92L181.296 79.7037L169 75L181.296 70.2963L186 58Z" fill="#F59E0B"/>
+  </g>
+
+  <text x="390" y="306" fill="#0F172A" font-size="74" font-weight="700" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">touch</text>
+  <text x="390" y="374" fill="#64748B" font-size="34" font-weight="500" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">更快接触热点，也更轻松带走信息</text>
+
+  <g filter="url(#shadow)">
+    <rect x="180" y="458" width="2180" height="680" rx="40" fill="white" fill-opacity="0.74"/>
+  </g>
+
+  <text x="260" y="610" fill="#0F172A" font-size="148" font-weight="760" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace">Touch topics.</text>
+  <text x="260" y="760" fill="#0F172A" font-size="148" font-weight="760" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace">Keep the signal.</text>
+
+  <text x="262" y="878" fill="#475569" font-size="44" font-weight="500" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">
+    聚合热点信息，采集微信公众号内容，导出成可复用的知识资产。
+  </text>
+  <text x="262" y="940" fill="#64748B" font-size="34" font-weight="500" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">
+    Hot topics • WeChat export • Collector audit • Reusable files
+  </text>
+
+  <g transform="translate(260 1012)">
+    <rect width="256" height="72" rx="20" fill="#EEF2FF"/>
+    <text x="32" y="47" fill="#4338CA" font-size="34" font-weight="700" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">热点发现</text>
+  </g>
+  <g transform="translate(548 1012)">
+    <rect width="336" height="72" rx="20" fill="#EEF2FF"/>
+    <text x="32" y="47" fill="#4338CA" font-size="34" font-weight="700" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">公众号导出</text>
+  </g>
+  <g transform="translate(916 1012)">
+    <rect width="380" height="72" rx="20" fill="#EEF2FF"/>
+    <text x="32" y="47" fill="#4338CA" font-size="34" font-weight="700" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">热点采集审计</text>
+  </g>
+
+  <g transform="translate(1680 560)">
+    <rect width="520" height="350" rx="32" fill="#0F172A"/>
+    <text x="42" y="72" fill="#F8FAFC" font-size="34" font-weight="700" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">Current workflow</text>
+    <g opacity="0.9">
+      <circle cx="58" cy="128" r="10" fill="#818CF8"/>
+      <text x="92" y="138" fill="#E2E8F0" font-size="28" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">Discover hot signals</text>
+      <circle cx="58" cy="192" r="10" fill="#818CF8"/>
+      <text x="92" y="202" fill="#E2E8F0" font-size="28" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">Capture WeChat articles</text>
+      <circle cx="58" cy="256" r="10" fill="#818CF8"/>
+      <text x="92" y="266" fill="#E2E8F0" font-size="28" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">Track collector runs</text>
+      <circle cx="58" cy="320" r="10" fill="#818CF8"/>
+      <text x="92" y="330" fill="#E2E8F0" font-size="28" font-family="SF Pro Display, Inter, ui-sans-serif, system-ui">Export reusable files</text>
+    </g>
+  </g>
+</svg>

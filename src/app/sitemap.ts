@@ -8,6 +8,7 @@ const PUBLIC_ROUTES = [
   '',
   '/pricing',
   '/showcases',
+  '/hot',
   '/blog',
   '/updates',
   '/ai-image-generator',

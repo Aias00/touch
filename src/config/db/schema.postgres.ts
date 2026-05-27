@@ -6,6 +6,7 @@ import {
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
 } from 'drizzle-orm/pg-core';
 
 import { envConfigs } from '@/config';
@@ -121,6 +122,106 @@ export const config = table('config', {
   name: text('name').unique().notNull(),
   value: text('value'),
 });
+
+export const pricingPlan = table(
+  'pricing_plan',
+  {
+    id: text('id').primaryKey(),
+    productId: text('product_id').notNull(),
+    groupName: text('group_name').notNull(),
+    interval: text('interval').notNull(),
+    currency: text('currency').notNull(),
+    amount: integer('amount').notNull(),
+    originalAmount: integer('original_amount'),
+    creditsAmount: integer('credits_amount').notNull().default(0),
+    creditsValidDays: integer('credits_valid_days').notNull().default(0),
+    paymentProductId: text('payment_product_id').notNull().default(''),
+    paymentProviders: text('payment_providers').notNull().default('[]'),
+    isFeatured: boolean('is_featured').default(false).notNull(),
+    enabled: boolean('enabled').default(true).notNull(),
+    archived: boolean('archived').default(false).notNull(),
+    sort: integer('sort').default(0).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex('pricing_plan_product_id_unique').on(table.productId),
+    index('idx_pricing_plan_group_enabled_sort').on(
+      table.groupName,
+      table.enabled,
+      table.sort
+    ),
+    index('idx_pricing_plan_interval_enabled').on(table.interval, table.enabled),
+  ]
+);
+
+export const pricingPlanLocale = table(
+  'pricing_plan_locale',
+  {
+    id: text('id').primaryKey(),
+    planId: text('plan_id')
+      .notNull()
+      .references(() => pricingPlan.id, { onDelete: 'cascade' }),
+    locale: text('locale').notNull(),
+    title: text('title').notNull().default(''),
+    description: text('description').notNull().default(''),
+    label: text('label').notNull().default(''),
+    featuresTitle: text('features_title').notNull().default(''),
+    features: text('features').notNull().default('[]'),
+    tip: text('tip').notNull().default(''),
+    productName: text('product_name').notNull().default(''),
+    planName: text('plan_name').notNull().default(''),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    index('idx_pricing_plan_locale_plan').on(table.planId),
+    index('idx_pricing_plan_locale_locale').on(table.locale),
+  ]
+);
+
+export const pricingGroupCopy = table(
+  'pricing_group_copy',
+  {
+    id: text('id').primaryKey(),
+    locale: text('locale').notNull(),
+    groupName: text('group_name').notNull(),
+    title: text('title').notNull().default(''),
+    label: text('label').notNull().default(''),
+    description: text('description').notNull().default(''),
+    sort: integer('sort').default(0).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    index('idx_pricing_group_copy_locale_group').on(table.locale, table.groupName),
+  ]
+);
+
+export const pricingSectionCopy = table(
+  'pricing_section_copy',
+  {
+    id: text('id').primaryKey(),
+    locale: text('locale').notNull(),
+    title: text('title').notNull().default(''),
+    description: text('description').notNull().default(''),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [index('idx_pricing_section_copy_locale').on(table.locale)]
+);
 
 export const taxonomy = table(
   'taxonomy',
@@ -504,6 +605,362 @@ export const aiTask = table(
     // Composite: Query user's AI tasks by media type and provider
     // Can also be used for: WHERE mediaType = ? AND provider = ? (left-prefix)
     index('idx_ai_task_media_type_status').on(table.mediaType, table.status),
+  ]
+);
+
+export const hotSource = table(
+  'hot_source',
+  {
+    id: text('id').primaryKey(),
+    adapterKind: text('adapter_kind').notNull().default('snapshot'),
+    title: text('title').notNull().default(''),
+    description: text('description'),
+    enabled: boolean('enabled').default(true).notNull(),
+    baseUrl: text('base_url'),
+    configJson: text('config_json').notNull().default('{}'),
+    sort: integer('sort').notNull().default(0),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_source_enabled_sort').on(table.enabled, table.sort),
+  ]
+);
+
+export const hotRun = table(
+  'hot_run',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id')
+      .notNull()
+      .references(() => hotSource.id, { onDelete: 'cascade' }),
+    status: text('status').notNull().default('pending'),
+    triggerType: text('trigger_type').notNull().default('manual'),
+    requestJson: text('request_json').notNull().default('{}'),
+    summaryJson: text('summary_json').notNull().default('{}'),
+    errorMessage: text('error_message'),
+    startedAt: timestamp('started_at'),
+    finishedAt: timestamp('finished_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_run_source_status').on(table.sourceId, table.status),
+    index('idx_hot_run_source_started').on(table.sourceId, table.startedAt),
+  ]
+);
+
+export const hotRunEvent = table(
+  'hot_run_event',
+  {
+    id: text('id').primaryKey(),
+    hotRunId: text('hot_run_id')
+      .notNull()
+      .references(() => hotRun.id, { onDelete: 'cascade' }),
+    sourceId: text('source_id').notNull().default(''),
+    backendRunId: text('backend_run_id').notNull().default(''),
+    node: text('node').notNull().default(''),
+    message: text('message').notNull().default(''),
+    payloadJson: text('payload_json').notNull().default('{}'),
+    occurredAt: timestamp('occurred_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_run_event_hot_run').on(table.hotRunId, table.occurredAt),
+    index('idx_hot_run_event_backend_run').on(table.backendRunId, table.occurredAt),
+  ]
+);
+
+export const hotCheckpoint = table(
+  'hot_checkpoint',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id')
+      .notNull()
+      .references(() => hotSource.id, { onDelete: 'cascade' }),
+    checkpointJson: text('checkpoint_json').notNull().default('{}'),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [index('idx_hot_checkpoint_source').on(table.sourceId)]
+);
+
+export const hotItem = table(
+  'hot_item',
+  {
+    id: text('id').primaryKey(),
+    sourceId: text('source_id')
+      .notNull()
+      .references(() => hotSource.id, { onDelete: 'cascade' }),
+    externalId: text('external_id').notNull().default(''),
+    canonicalUrl: text('canonical_url'),
+    dayLabel: text('day_label').notNull().default(''),
+    timeLabel: text('time_label').notNull().default(''),
+    title: text('title').notNull().default(''),
+    summary: text('summary'),
+    body: text('body'),
+    quoted: text('quoted'),
+    reason: text('reason'),
+    publishedAt: timestamp('published_at'),
+    author: text('author').notNull().default(''),
+    sourceName: text('source_name').notNull().default(''),
+    sourceHandle: text('source_handle').notNull().default(''),
+    badge: text('badge').notNull().default('精选'),
+    score: integer('score'),
+    contentType: text('content_type').notNull().default('post'),
+    tagsJson: text('tags_json').notNull().default('[]'),
+    metricsJson: text('metrics_json').notNull().default('{}'),
+    rawRefJson: text('raw_ref_json').notNull().default('{}'),
+    contentHash: text('content_hash').notNull().default(''),
+    hasMedia: boolean('has_media').default(false).notNull(),
+    status: text('status').notNull().default('published'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_item_source_published').on(table.sourceId, table.publishedAt),
+    index('idx_hot_item_status_published').on(table.status, table.publishedAt),
+  ]
+);
+
+export const wechatUserSession = table(
+  'wechat_user_session',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    token: text('token'),
+    cookiesEncrypted: text('cookies_encrypted').notNull(),
+    cookieVersion: integer('cookie_version').notNull().default(1),
+    loginAccountName: text('login_account_name').notNull().default(''),
+    lastValidatedAt: timestamp('last_validated_at'),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_session_user_status').on(table.userId, table.status),
+    index('idx_wx_session_user_expires').on(table.userId, table.expiresAt),
+  ]
+);
+
+export const wechatBoundAccount = table(
+  'wechat_bound_account',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    fakeid: text('fakeid').notNull(),
+    nickname: text('nickname').notNull().default(''),
+    alias: text('alias').notNull().default(''),
+    avatar: text('avatar'),
+    description: text('description'),
+    isActive: boolean('is_active').default(true).notNull(),
+    lastSyncedAt: timestamp('last_synced_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_account_user_fakeid').on(table.userId, table.fakeid),
+    index('idx_wx_account_user_active').on(table.userId, table.isActive),
+  ]
+);
+
+export const wechatArticle = table(
+  'wechat_article',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    fakeid: text('fakeid').notNull(),
+    title: text('title').notNull(),
+    author: text('author').notNull().default(''),
+    link: text('link').notNull(),
+    linkHash: text('link_hash').notNull().default(''),
+    cover: text('cover'),
+    digest: text('digest'),
+    publishAt: timestamp('publish_at'),
+    isOriginal: boolean('is_original').default(false).notNull(),
+    isPaySubscribe: boolean('is_pay_subscribe').default(false).notNull(),
+    articleStatus: text('article_status').notNull().default(''),
+    metadataJson: text('metadata_json'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_article_user_fakeid_pub').on(
+      table.userId,
+      table.fakeid,
+      table.publishAt
+    ),
+    index('idx_wx_article_user_link_hash').on(table.userId, table.linkHash),
+  ]
+);
+
+export const wechatCredentials = table(
+  'wechat_credentials',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    fakeid: text('fakeid').notNull(),
+    credentialsEncrypted: text('credentials_encrypted').notNull(),
+    status: text('status').notNull(),
+    source: text('source').notNull().default(''),
+    capturedAt: timestamp('captured_at'),
+    lastValidatedAt: timestamp('last_validated_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_cred_user_fakeid_status').on(
+      table.userId,
+      table.fakeid,
+      table.status
+    ),
+  ]
+);
+
+export const wechatHelperPairing = table(
+  'wechat_helper_pairing',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    targetFakeid: text('target_fakeid').notNull().default(''),
+    status: text('status').notNull().default('pending'),
+    tokenHash: text('token_hash').notNull().default(''),
+    deviceId: text('device_id').notNull().default(''),
+    helperVersion: text('helper_version').notNull().default(''),
+    helperMetaJson: text('helper_meta_json').notNull().default('{}'),
+    capturesEncrypted: text('captures_encrypted').notNull().default(''),
+    captureCount: integer('capture_count').notNull().default(0),
+    attachedAt: timestamp('attached_at'),
+    lastSeenAt: timestamp('last_seen_at'),
+    lastCaptureAt: timestamp('last_capture_at'),
+    expiresAt: timestamp('expires_at'),
+    errorMessage: text('error_message'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_pairing_user_status').on(table.userId, table.status),
+    index('idx_wx_pairing_user_expires').on(table.userId, table.expiresAt),
+    index('idx_wx_pairing_token_hash').on(table.tokenHash),
+  ]
+);
+
+export const wechatExportTask = table(
+  'wechat_export_task',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    taskType: text('task_type').notNull().default('export'),
+    selectedArticleCount: integer('selected_article_count')
+      .notNull()
+      .default(0),
+    successfulArticleCount: integer('successful_article_count')
+      .notNull()
+      .default(0),
+    failedArticleCount: integer('failed_article_count').notNull().default(0),
+    formatsJson: text('formats_json').notNull().default('[]'),
+    includeComments: boolean('include_comments').default(false).notNull(),
+    includeMetadata: boolean('include_metadata').default(false).notNull(),
+    payloadJson: text('payload_json').notNull().default('{}'),
+    resultManifestJson: text('result_manifest_json'),
+    errorMessage: text('error_message'),
+    workerLeaseUntil: timestamp('worker_lease_until'),
+    costCredits: integer('cost_credits').notNull().default(0),
+    creditId: text('credit_id').notNull().default(''),
+    retentionDays: integer('retention_days').notNull().default(7),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_task_user_status_created').on(
+      table.userId,
+      table.status,
+      table.createdAt
+    ),
+    index('idx_wx_task_status_lease').on(table.status, table.workerLeaseUntil),
+  ]
+);
+
+export const wechatExportArtifact = table(
+  'wechat_export_artifact',
+  {
+    id: text('id').primaryKey(),
+    taskId: text('task_id')
+      .notNull()
+      .references(() => wechatExportTask.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    format: text('format').notNull(),
+    storageProvider: text('storage_provider').notNull().default(''),
+    storageKey: text('storage_key').notNull().default(''),
+    downloadUrl: text('download_url'),
+    fileName: text('file_name').notNull().default(''),
+    fileSize: integer('file_size').notNull().default(0),
+    checksum: text('checksum').notNull().default(''),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_artifact_task_format').on(table.taskId, table.format),
+    index('idx_wx_artifact_user_expires').on(table.userId, table.expiresAt),
   ]
 );
 

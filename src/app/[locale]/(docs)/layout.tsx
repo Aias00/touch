@@ -10,7 +10,10 @@ import { baseOptions } from './layout.config';
 import '@/config/style/docs.css';
 
 const zh: Partial<Translations> = {
-  search: '搜索内容',
+  search: '搜索 touch 文档',
+};
+const en: Partial<Translations> = {
+  search: 'Search touch docs',
 };
 // available languages that will be displayed on UI
 // make sure `locale` is consistent with your i18n config
@@ -40,7 +43,7 @@ export default async function DocsRootLayout({
       i18n={{
         locale: lang,
         locales,
-        translations: { zh }[lang],
+        translations: { zh, en }[lang],
       }}
       search={{
         options: {

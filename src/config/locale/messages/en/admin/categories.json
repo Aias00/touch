@@ -10,7 +10,7 @@
   "list": {
     "title": "Categories",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "categories": "Categories"
     },
     "buttons": {
@@ -30,7 +30,7 @@
   "add": {
     "title": "Add Category",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "categories": "Categories",
       "add": "Add Category"
     },
@@ -41,7 +41,7 @@
   "edit": {
     "title": "Edit Category",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "categories": "Categories",
       "edit": "Edit Category"
     },

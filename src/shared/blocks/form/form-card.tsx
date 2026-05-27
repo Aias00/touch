@@ -45,7 +45,12 @@ export function FormCard({
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
 
   return (
-    <Card className={cn(className)}>
+    <Card
+      className={cn(
+        'bg-background/80 border-border/70 shadow-[0_14px_36px_color-mix(in_oklch,var(--foreground)_4%,transparent)] backdrop-blur-sm',
+        className
+      )}
+    >
       {crumbs && crumbs.length > 0 && (
         <Breadcrumb className="px-6">
           <BreadcrumbList>
@@ -68,7 +73,7 @@ export function FormCard({
       )}
 
       {(title || description || collapsible) && (
-        <CardHeader>
+        <CardHeader className="border-b border-border/60">
           {title && <CardTitle>{title}</CardTitle>}
           {description && (
             <CardDescription

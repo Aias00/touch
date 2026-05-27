@@ -2,10 +2,10 @@
   "sidebar": {
     "header": {
       "brand": {
-        "title": "AI 对话",
+        "title": "touch 工作台",
         "logo": {
-          "src": "/logo.png",
-          "alt": "AI 对话"
+          "src": "/logo.svg",
+          "alt": "touch 工作台"
         },
         "url": "/chat"
       },
@@ -13,7 +13,7 @@
     },
     "buttons": [
       {
-        "title": "新建对话",
+        "title": "开始新线程",
         "icon": "Plus",
         "url": "/chat",
         "variant": "outline"
@@ -23,7 +23,7 @@
       {
         "items": [
           {
-            "title": "历史对话",
+            "title": "线程归档",
             "icon": "History",
             "url": "/chat/history"
           }
@@ -59,27 +59,27 @@
             "target": "_blank"
           },
           {
-            "title": "GitHub",
-            "url": "https://github.com/your-org/your-repo",
-            "icon": "Github",
+            "title": "热点",
+            "url": "/hot",
+            "icon": "Newspaper",
             "target": "_blank"
           },
           {
-            "title": "推特",
-            "url": "https://x.com/your-handle",
-            "icon": "RiTwitterXFill",
+            "title": "微信导出",
+            "url": "/activity",
+            "icon": "FileText",
             "target": "_blank"
           },
           {
-            "title": "Discord",
-            "url": "https://discord.gg/your-community",
-            "icon": "RiDiscordFill",
+            "title": "文档",
+            "url": "/docs",
+            "icon": "BookOpen",
             "target": "_blank"
           },
           {
-            "title": "邮箱",
-            "url": "mailto:support@your-domain.com",
-            "icon": "Mail",
+            "title": "反馈",
+            "url": "/activity/feedbacks",
+            "icon": "MessageCircle",
             "target": "_blank"
           }
         ]
@@ -90,10 +90,10 @@
     "variant": "sidebar"
   },
   "library": {
-    "title": "历史对话",
+    "title": "近期线程",
     "icon": "History",
     "url": "/chat/history",
-    "more": "更多",
+    "more": "查看全部",
     "actions": {
       "edit_title": "编辑标题",
       "share": "分享",
@@ -101,21 +101,21 @@
     }
   },
   "generator": {
-    "title": "今天有什么可以帮到你？",
-    "input_placeholder": "你可以问我任何问题"
+    "title": "今天先处理哪件事？",
+    "input_placeholder": "输入问题、任务，或开启新的工作线程"
   },
   "history": {
-    "title": "历史对话",
-    "description": "查看你之前的对话。",
+    "title": "线程归档",
+    "description": "查看你之前在 touch 里的工作线程、提问和处理记录。",
     "empty": "暂无对话记录。",
     "error": "加载对话列表失败。",
     "retry": "重试",
-    "signin": "登录后可查看历史对话。",
+    "signin": "登录后可查看线程归档。",
     "summary": "正在显示第 {from}-{to} 条，共 {total} 条",
     "perPage": "每页",
     "prev": "上一页",
     "next": "下一页",
-    "open": "进入对话",
-    "untitled": "未命名对话"
+    "open": "进入线程",
+    "untitled": "未命名线程"
   }
 }

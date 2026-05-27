@@ -1,0 +1,40 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7F8FF"/>
+      <stop offset="1" stop-color="#ECF2FF"/>
+    </linearGradient>
+    <linearGradient id="brandA" x1="140" y1="130" x2="540" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B91FF"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" rx="36" fill="url(#bgA)"/>
+  <rect x="68" y="68" width="1144" height="664" rx="28" fill="white" fill-opacity="0.82"/>
+  <path d="M140 150C140 118.52 165.52 93 197 93" stroke="url(#brandA)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M116 150C116 105.265 152.265 69 197 69" stroke="url(#brandA)" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <path d="M92 150C92 92.0101 139.01 45 197 45" stroke="url(#brandA)" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="197" cy="150" r="15" fill="url(#brandA)"/>
+  <path d="M250 78L254.704 90.2963L267 95L254.704 99.7037L250 112L245.296 99.7037L233 95L245.296 90.2963L250 78Z" fill="#F59E0B"/>
+  <text x="288" y="148" fill="#0F172A" font-size="40" font-weight="700" font-family="Inter, system-ui, sans-serif">热点观察台</text>
+  <text x="288" y="196" fill="#64748B" font-size="22" font-weight="500" font-family="Inter, system-ui, sans-serif">发现信号，记录理由，保留原文入口</text>
+
+  <rect x="118" y="254" width="456" height="414" rx="24" fill="#0F172A"/>
+  <text x="154" y="308" fill="#F8FAFC" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">今日热点</text>
+  <rect x="154" y="342" width="384" height="102" rx="18" fill="#111827"/>
+  <circle cx="186" cy="382" r="8" fill="#818CF8"/>
+  <text x="208" y="389" fill="#E2E8F0" font-size="18" font-family="Inter, system-ui, sans-serif">Claude / Gemini / 公众号爆文</text>
+  <text x="186" y="421" fill="#94A3B8" font-size="16" font-family="Inter, system-ui, sans-serif">把分散的平台动态压成一条信号流</text>
+  <rect x="154" y="468" width="384" height="152" rx="18" fill="#111827"/>
+  <text x="186" y="518" fill="#F8FAFC" font-size="22" font-weight="700" font-family="Inter, system-ui, sans-serif">推荐理由</text>
+  <text x="186" y="556" fill="#CBD5E1" font-size="17" font-family="Inter, system-ui, sans-serif">适合先判断价值，再进入公众号导出或知识沉淀流程。</text>
+  <rect x="640" y="254" width="500" height="414" rx="24" fill="#EEF2FF"/>
+  <text x="684" y="314" fill="#1E293B" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">Hot workflow</text>
+  <g fill="#4338CA">
+    <circle cx="700" cy="382" r="10"/><circle cx="700" cy="462" r="10"/><circle cx="700" cy="542" r="10"/>
+  </g>
+  <text x="730" y="390" fill="#1E293B" font-size="20" font-family="Inter, system-ui, sans-serif">发现热点</text>
+  <text x="730" y="470" fill="#1E293B" font-size="20" font-family="Inter, system-ui, sans-serif">进入深度判断</text>
+  <text x="730" y="550" fill="#1E293B" font-size="20" font-family="Inter, system-ui, sans-serif">带走值得保存的信息</text>
+</svg>

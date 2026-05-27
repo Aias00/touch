@@ -12,6 +12,7 @@ import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 import { useAppContext } from '@/shared/contexts/app';
+import { waitForAuthSessionUser } from '@/shared/lib/auth-session-sync';
 
 import { SocialProviders } from './social-providers';
 
@@ -127,11 +128,10 @@ export function SignUpForm({
             }
 
             try {
-              const res: any = await authClient.getSession();
-              const freshUser = res?.data?.user ?? res?.user ?? null;
+              const freshUser = await waitForAuthSessionUser();
               if (freshUser) {
                 setUser(freshUser);
-                fetchUserInfo();
+                await fetchUserInfo();
               }
             } catch {}
             setIsShowSignModal(false);

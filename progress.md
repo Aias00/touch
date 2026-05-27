@@ -2,6 +2,58 @@
 
 ## Done
 
+- Approved the WeChat export integration direction:
+  - current Next.js UI
+  - per-user WeChat sessions and credentials
+  - platform-managed export tasks and stored artifacts
+  - credit charging on task creation
+  - Node-first worker execution
+- Locked additional WeChat export defaults:
+  - default artifact retention: `7` days
+  - exporter-core format dependencies are allowed
+  - initial credits model uses a money-to-credits ratio plus per-task quote formula
+- Wrote the WeChat export integration design spec at `docs/superpowers/specs/2026-05-21-wechat-export-integration-design.md`.
+- Wrote the implementation plan at `docs/superpowers/plans/2026-05-21-wechat-export-integration.md`.
+- Completed WeChat export Task 1 foundation work:
+  - added schema definitions for sessions, bound accounts, articles, credentials, export tasks, and artifacts
+  - added WeChat export pricing and retention settings
+  - added initial model files for the new WeChat domain
+  - implemented the pricing service and passed `tests/wechat-export-pricing.test.ts`
+  - installed repository dependencies and re-ran `npx tsc --noEmit`
+- Completed most of WeChat export Task 2:
+  - added encrypted payload helpers for WeChat cookies and credentials
+  - implemented session and credential helper services with ownership checks
+  - added WeChat gateway request helpers
+  - implemented `session/qrcode`, `session/poll`, `session/status`, `session/logout`, and `credentials` API routes
+  - passed `tests/wechat-export-session.test.ts` and `tests/wechat-export-credentials.test.ts`
+  - re-ran `npx tsc --noEmit` and `pnpm lint --quiet`
+- Completed WeChat export Task 3 backend APIs:
+  - added account search, bind, and history sync services and routes
+  - added article listing service and route
+  - added quote, create-task, list-task, and task-detail services and routes
+  - passed `tests/wechat-export-task-create.test.ts` and `tests/wechat-export-article-ownership.test.ts`
+  - re-ran `npx tsc --noEmit` and `pnpm lint --quiet`
+- Completed a substantial part of WeChat export Task 4:
+  - added exporter-core dependencies for approved formats
+  - implemented Node-side format exporters for `html/json/excel/txt/markdown/docx`
+  - added fixture-based regression coverage for all approved formats
+  - implemented a temp-directory export runner that materializes requested output files
+  - added worker/cleanup scripts, artifact upload service, task lease helpers, and the artifact download route
+  - passed `tests/wechat-export-formats.test.ts` and `tests/wechat-export-worker.test.ts`
+  - re-ran `npx tsc --noEmit` and `pnpm lint --quiet`
+- Completed WeChat export Task 5 UI shell:
+  - added `/activity/wechat-export/{session,accounts,articles,tasks}` pages
+  - added basic session, account search, credential, article selection, export dialog, and task list blocks
+  - added locale entries and activity navigation wiring
+  - passed `tests/wechat-export-page-contract.test.ts`
+  - verified `pnpm build`
+  - sanity-checked the new route in a local browser and confirmed unauthenticated access redirects to sign-in with the expected callback URL
+- Verified local startup with storage credentials:
+  - created `.env.development` with local sqlite + R2 settings
+  - created the local `data/` directory required by sqlite
+  - ran `pnpm db:push` successfully
+  - started the app locally on `http://localhost:3002`
+  - ran `pnpm wechat-export:worker:once` successfully and confirmed the worker boot path
 - Approved the minimal-templateization scope.
 - Identified template cleanup targets:
   - old branding in README and locale content
@@ -51,6 +103,118 @@
 
 ## Next Steps
 
+- WeChat export credential capture:
+  - clarified the mitmproxy-assisted capture state so `/credentials` returning `404` before the first captured article is treated as a normal empty state instead of a silent blank list
+  - added localized helper copy on the accounts page telling operators to route the browser through mitmproxy and open an `mp.weixin.qq.com/s?...` article to generate the first `credentials.json`
+  - updated `wechat-article-exporter/public/plugins/credential.py` to support `/s/<short-id>` article links without overmatching unrelated `/safe`-style paths
+  - the helper now writes explicit `biz/uin/key/pass_ticket` fields and normalizes to a canonical long-form article URL when those values can be recovered from the redirect or response body
+  - updated the current project parser to fall back to those explicit helper fields so short-link captures remain importable even when the helper cannot rewrite the URL to a long-form query string
+  - verified with `python3 -m py_compile`, `node --import tsx --test tests/wechat-credential-capture.test.ts`, `npx tsc --noEmit`, and `pnpm lint --quiet`
+  - verified with `npx tsc --noEmit` and `pnpm lint --quiet`
+  - surfaced saved enhanced-data credential status per bound public account in the accounts table, including source and captured-at time
+  - clarified that the capture panel only shows recent browser/WeChat captures, not the persisted account-to-credential mapping
+  - debugged `wxdown-service` capture behavior and found the root cause: desktop WeChat was emitting `/mp/jsmonitor?...__biz=...&uin=...&key=...&pass_ticket=...` instead of `/s?__biz=...`, so the bundled plugin never refreshed `credentials.json`
+  - patched the running `wxdown-service` `resources/credential.py` to accept both article-page and jsmonitor flows, fall back to request cookies when `Set-Cookie` is absent, and keep writing compatible credential records
+  - vendored the modified `wxdown-service` source into `tools/wxdown-service/` so the helper no longer depends on a transient temp directory
+  - added `pnpm wechat-export:wxdown` to bootstrap the vendored helper with uv-managed Python and launch it from the current repo
+  - added `pnpm wechat-export:dev` to start the web app, WeChat export worker, and helper together, reusing an already-running helper when 65000/65001 are occupied
+  - ignored helper runtime artifacts (`tools/wxdown-service/.venv`, `resources/data`, `resources/logs`) from git and ESLint
+  - replaced the weak port-only helper reuse check with a cross-platform health probe that verifies `65000` accepts TCP and `65001` presents the expected `wxdown-service` TLS certificate before reuse
+  - changed WeChat export datetime rendering to use a deterministic SSR fallback and switch to browser-local formatting after hydration, removing the hardcoded `Asia/Shanghai` display assumption
+  - refined account sync status so accounts with historical articles but no recorded sync timestamp show a distinct historical-data state instead of incorrectly claiming a full sync
+  - wrote a customer-facing credential onboarding design at `docs/superpowers/specs/2026-05-22-wechat-credential-onboarding-design.md`, covering the end-user flow and the future helper-to-SaaS pairing protocol
+  - updated the accounts page to present `wxdown-service` as a guided customer flow with connection status, download action, recommended steps, and an advanced settings toggle
+  - kept manual credential paste as a clearly secondary fallback and replaced raw fakeid typing with account selection
+  - clarified in-product copy that a server-hosted SaaS backend cannot directly capture enhanced-data credentials from the customer’s own machine
+  - added persistent helper-pairing data model and API routes so the SaaS can create pairing sessions, accept helper attach/capture uploads, poll pairing state, and import captured credentials without exposing raw payloads to the browser
+  - extended the vendored `wxdown-service` to accept `--saas-base-url`, `--pairing-id`, and `--pairing-token`, then attach and push captured credentials back to the SaaS when configured
+  - upgraded the credential capture panel from a local WebSocket-only developer tool into a customer-facing pairing flow with target-account selection, pairing creation, status polling, helper launch command, and remote import actions
+  - allowed an already-connected local helper to receive pairing configuration from the page over the existing loopback WebSocket, so users no longer need to restart the helper after creating a pairing session
+  - added direct-link article registration on the WeChat export articles page so users can paste a public-account article URL, add it into the current article list, and then reuse the existing selection + export task workflow
+  - added a lightweight `POST /api/wechat-export/articles` path that normalizes WeChat article URLs and stores a per-user direct-link article stub in the existing `wechat_article` table
+  - taught direct-link enrichment to parse article-side account metadata (nickname/alias/avatar/description) from fetched WeChat HTML and upsert it into `wechat_bound_account`
+  - fixed direct-link article display so parsed account names win over raw fakeid values, and bogus short timestamps no longer render as `1970-01-01`
+  - rewrote WeChat `code-snippet__*` blocks during HTML export into stable static `<pre><code>` containers with dedicated export styles, removing the orphaned line-index bullet list and broken per-line layout seen in exported code articles
+  - added a regression test that locks the new code-snippet rewrite behavior and reran task `e5ceb8b9-d9f5-4356-bbea-03833a8384d4` so the refreshed artifact now contains `wechat-export-code-block` instead of raw `code-snippet__line-index`
+  - switched the normal-article HTML renderer from a dark shell to a light, document-like fidelity theme so original black inline text and 135-editor layout styles no longer become unreadable against a dark background
+  - reran task `e5ceb8b9-d9f5-4356-bbea-03833a8384d4` again after the light-theme adjustment so the current HTML artifact uses the updated page chrome and code block styling together
+  - replaced the markdown export path for normal articles with a cleaned body-fragment pipeline instead of running default Turndown over the entire `#js_article`, so markdown now keeps title/meta, fenced code blocks, and正文 while dropping common公众号 reader chrome
+  - added markdown-specific cleanup for invalid `javascript:void(0)` links, empty headings, common CTA lines, and short bold section labels, then reran task `e5ceb8b9-d9f5-4356-bbea-03833a8384d4` so the current markdown artifact reflects the improved formatting
+  - split the WeChat articles page into two logical sections while keeping one shared export-task flow: synced account-history articles now render in a dedicated paginated section, and manually pasted single links render in their own section so direct-link rows no longer disappear into the same mixed list
+  - extended `getWechatArticlesForUser` / `getWechatArticlesCountForUser` with `articleType` filtering and added a regression test to ensure `direct_link` rows no longer leak into the synced-article query path
+  - added a production aggregate launcher at `scripts/wechat-export-start.ts` and `pnpm wechat-export:start` so the local production preview can run `web + persistent wechat-export worker` together under the same `.env.development` environment
+  - updated the aggregate launcher to resolve the web port explicitly from `PORT` / `NEXT_PUBLIC_APP_URL`, fixing an initial regression where `pnpm start` defaulted back to `3000` instead of the local `3002` convention
+  - gated enhanced WeChat export capabilities behind `admin.access`: ordinary users no longer see enhanced credential management on the accounts page, no longer see credential status columns there, and only see format-related controls in the export-task dialog
+  - enforced the same policy on the backend by forcing `includeComments=false` and `includeMetadata=false` in the task quote/create routes for non-admin users, so hidden enhanced options cannot be re-enabled by crafting requests manually
+  - replaced the task table’s `window.location.reload()` polling with a narrow `/api/wechat-export/tasks` data refresh so active export status updates no longer force a full page reload; only the table rows and artifact buttons now update in place
+  - added article-list keyword search on the WeChat export articles page, wired through URL params and server-side queries so users can search by title or author across both synced articles and manually added direct-link rows without introducing a second page or purely client-side filtering
+  - wrote a content strategy and information architecture draft for `touch` at `docs/superpowers/specs/2026-05-26-touch-content-strategy.md`, covering product positioning, homepage section mapping, navigation, core pages, and recommended copy direction for shifting the site from a generic AI SaaS template to a hotspot-discovery + WeChat export product
+  - replaced homepage and global landing copy with `touch`-specific messaging: brand/navigation/footer content now position the site as a hotspot discovery + WeChat export product instead of a generic AI SaaS starter
+  - rewrote pricing-page copy to describe usage scenarios around hotspot tracking, single-article export, batch public-account sync, and long-term archive/reuse, while preserving the existing payment/product identifiers
+  - converted the existing `/blog` experience into a first formal `热点页 / 热点详情页` structure by renaming list/detail copy, adding a summary/info-card pattern on detail pages, and replacing the local sample article content with a `touch`-aligned topic/knowledge-workflow example
+  - added standalone `/hot`, `/hot/[slug]`, and `/hot/category/[slug]` routes that reuse the existing content pipeline with hotspot-specific prefixes and canonical URLs, then switched homepage/header/footer hotspot entrances from `/blog` to `/hot`
+  - implemented the first real hotspot display lane on `/hot` by reading the reference project's `feed-snapshot.json`, grouping items by day, supporting server-side keyword filtering, and rendering source/score/reason/tag-rich timeline cards alongside a secondary “深度观察 / Deep Dives” section backed by local article content
+  - added a first hot-domain persistence layer inside `touch` with `hot_source`, `hot_run`, `hot_checkpoint`, and `hot_item` tables across sqlite/postgres/mysql schemas so hotspot data no longer has to live only in an external snapshot file
+  - added `src/shared/services/hot-feed-store.ts` to normalize month/day feed labels into sortable timestamps, upsert snapshot items into `touch` storage, query stored hotspot items by keyword/source, and fall back to the external snapshot only when the local hot store is still empty
+  - added `scripts/hot-import-snapshot.ts` plus `pnpm hot:import`, pushed the new schema into the local sqlite database, and imported the current `/Users/aias/Work/github/hot/dist/feed-snapshot.json` snapshot into `touch`
+  - switched `/hot` to prefer database-backed hotspot items via the new store service instead of reading the external snapshot directly on every request, while preserving a safe fallback for fresh environments that have not been imported yet
+  - added `tests/hot-feed-store.test.ts` to lock the new import/query behavior and verified the new hot-data path with targeted tests, typecheck, lint, production build, snapshot import, and a production restart
+  - added `hot_run` persistence into the snapshot import flow, so each manual/scheduled import now leaves a real execution record with status, summary payload, and finish timestamp instead of only mutating hotspot rows
+  - added hotspot admin models (`src/shared/models/hot_source.ts`, `src/shared/models/hot_run.ts`) and a read model for source overviews (item counts + latest run) so `touch` can manage hotspot collection state from its own backend
+  - added admin hotspot pages at `/admin/hot/sources` and `/admin/hot/runs`, wired them into the admin sidebar, and exposed a minimal admin-only `POST /api/hot/import-snapshot` endpoint so operators can trigger a snapshot sync from the `touch` backend UI without dropping to the CLI
+  - localized the new hotspot admin surface (`src/config/locale/messages/{zh,en}/admin/hot.json`) and rebuilt/restarted production mode after re-importing the snapshot so the current running service includes the new hotspot management pages and latest run record
+  - added a dedicated `hot-import-worker` loop (`scripts/hot-import-worker.ts`) that can run once or as a long-lived scheduler, imports the hotspot snapshot on startup, and then repeats on `HOT_SNAPSHOT_IMPORT_INTERVAL_MS`
+  - added `pnpm hot:worker` / `pnpm hot:worker:once`, wired the hot worker into both `wechat-export:start` and `wechat-export:dev`, and added `HOT_SNAPSHOT_IMPORT_INTERVAL_MS` / `HOT_SNAPSHOT_IMPORT_ON_START` env knobs so hotspot refresh is now an internal `touch` background task rather than a manual-only CLI action
+  - verified the scheduled hotspot worker by running `pnpm hot:worker:once`, rebuilding, and restarting the production aggregate launcher; current startup logs confirm `web + wechat worker + hot-worker` are all alive and the hot worker imports the latest 35 snapshot items on boot
+  - taught hotspot imports to persist a `hot_checkpoint` hash and skip unchanged snapshots: identical feed content now produces a completed run with `summaryJson.skipped=true` instead of rewriting all hotspot rows again
+  - added `loadHotFeedSnapshotDocument()` to compute a stable raw snapshot hash, threaded that hash through manual imports and the scheduled `hot-worker`, and updated the worker/script logs to clearly distinguish `imported` vs `skipped unchanged snapshot`
+  - verified the skip behavior with a new regression in `tests/hot-feed-store.test.ts`, then confirmed it live by running `pnpm hot:worker:once` twice and observing the second run log `skipped unchanged snapshot total=35 inserted=0 updated=0`
+  - added `HOT_BACKEND_API_URL` support and taught the hotspot loader to understand the Python collector’s `/api/feed` payload shape (`{ items, has_next, ... }`), normalize it into `touch` hotspot items, and prefer the collector API over local snapshot files when configured
+  - switched the default hotspot import path and scheduled `hot-worker` to call the new “default feed document” resolver, so `touch` can start consuming `hot`’s FastAPI backend without changing the rest of the import/storage pipeline
+  - verified that the new loader still preserves snapshot compatibility (tests, typecheck, build all green) and restarted the production aggregate launcher; current local env still falls back to snapshot because `HOT_BACKEND_API_URL` is unset, but the runtime is ready for direct Python-backend consumption
+  - added a dedicated `src/shared/services/hot-backend.ts` helper layer for the Python collector backend, including source discovery (`/api/collect/sources`) and per-source execution (`/api/collect/execute`) with explicit result aggregation
+  - added env-controlled active triggering knobs: `HOT_BACKEND_TRIGGER_COLLECTION`, `HOT_BACKEND_TRIGGER_LIMIT`, and `HOT_BACKEND_TRIGGER_SOURCE_IDS`; when enabled, `touch`’s hot worker now asks the Python collector backend to run before reading `/api/feed`
+  - added `tests/hot-backend.test.ts` to lock the new trigger orchestration behavior and kept the default runtime safe by leaving active triggering off unless `HOT_BACKEND_API_URL` and the trigger flag are explicitly configured
+  - started the local `hot` FastAPI backend on `http://127.0.0.1:18000`, verified both `/api/feed` and `/api/collect/sources`, and pointed `touch`’s `.env.development` at that backend with `HOT_BACKEND_API_URL=http://127.0.0.1:18000`
+  - enabled active collector triggering locally (`HOT_BACKEND_TRIGGER_COLLECTION=true`) and verified `pnpm hot:worker:once` can now drive the Python collector before import; the first run imported `total=49 inserted=14 updated=35`, and after enabling trigger-on-start the aggregate launcher logs `triggered hot backend sources requested=19 succeeded=16 failed=3` followed by `imported total=109 inserted=0 updated=109`
+  - re-enabled the production aggregate launcher after the integration so the current local stack is now `hot backend + touch web + wechat-export worker + hot-worker`; the hot worker currently uses the Python collector as the primary source and falls back only if that backend becomes unavailable
+  - added `hot_run_event` persistence and a `getHotBackendCollectRun()` fetch path so `touch` now syncs collector run events from `hot-backend`’s `/api/collect/runs/{run_id}` into its own database during import runs
+  - added `src/app/[locale]/(admin)/admin/hot/runs/[id]/page.tsx` as a real run-audit detail page and upgraded `/admin/hot/runs` with a “查看审计 / View audit” entry plus readable badges for import status and collector-trigger counts
+  - verified the audit data path end-to-end: the latest `hot_run.summary_json` now contains a full `backendTrigger` block, and `hot_run_event` currently stores 152 synced collector events for the newest run
+  - persisted `hot-backend` per-source trigger results into `touch`’s own `hot_run.summaryJson` under `backendTrigger`, so each import run now carries `requested / succeeded / failed / sourceIds / results[]` instead of only aggregate insert/update counts
+  - upgraded `/admin/hot/runs` from a raw JSON-only view to a readable execution summary: it now shows import result badges (`Imported` / `Skipped`), total/inserted/updated counts, collector trigger counts, and per-source failure messages when present
+  - verified the admin-facing data shape by reading the latest `hot_run.summary_json` directly from sqlite; the current latest record includes a full `backendTrigger` block with `requested=19`, `succeeded=19`, `failed=0`, and per-source run IDs
+  - added a true source detail page at `/admin/hot/sources/[id]`, backed by `src/shared/services/hot-audit.ts`, so each real collector source now has its own success-rate summary, failed-run count, error distribution, recent source-level run list, and recent synced collector events
+  - taught the hot worker to upsert Python-backend source configs into `touch.hot_source` during active trigger cycles, so the sources admin list now contains real collector source rows that link to `/admin/hot/sources/[id]` instead of only the aggregate snapshot source
+  - stabilized local production builds by removing `next/font/google` from `src/app/layout.tsx` and relying on the existing theme font-variable stacks; this removes the repeated Google Fonts network failures that had been blocking deployment of the new hotspot admin pages
+  - added real filter/sort behavior to `/admin/hot/sources`: keyword search across title/source id/adapter/domain, enabled-state filtering, run-state filtering (`failed`, `healthy`, `no_runs`), and multiple sort modes including the requested `failure_first` view
+  - extended `getHotSourcesOverview()` with derived health metadata (`latestRunFailedCount`, `latestRunSucceededCount`, `latestRunRequestedCount`, `hasFailures`, `hasRuns`) so the sources table can render stable health badges and prioritize failing sources without reparsing summaries inside the UI
+  - added `tests/hot-source-overview.test.ts` to lock the new sources-list behavior and verified the sources page logic with targeted tests, typecheck, lint, production build, and a service restart
+  - added real filter/sort support to `/admin/hot/sources`: keyword search (title / source id / adapter / domain), enabled-state filter, run-state filter (`failed` / `healthy` / `no_runs`), and multiple sort modes including the requested `failure_first` view
+  - extended `getHotSourcesOverview()` with derived health metadata (`latestRunFailedCount`, `latestRunSucceededCount`, `latestRunRequestedCount`, `hasFailures`, `hasRuns`) so the page can render stable health badges and failure-priority ordering without reparsing summary JSON in the component layer
+  - added `tests/hot-source-overview.test.ts` to lock the new sources-list behavior and verified the page can now prioritize failing sources while still supporting item-count and latest-run sorting
+  - added a dedicated `默认视图 / 失败优先` view switch on `/admin/hot/sources`; the failure-first view now flips the default ordering to `failure_first` while preserving the active search / enabled / run-state filters and still allowing operators to override the sort explicitly
+  - removed the remaining template admin-console screenshot from the homepage hero by switching the hero media from `admin.png/admin-dark.png` to the neutral `landing-page.png` preview, so the homepage no longer surfaces the unrelated ShipAny/Credits backend image
+  - replaced the site logo and favicon with a new `touch` mark built around a “contact point + signal ripple” concept (`public/logo.svg`, `public/favicon.svg`), then switched the app defaults and locale-driven brand references from the old raster `logo.png/favicon.ico` paths to the new SVG assets
+  - replaced `public/preview.png` with a new `touch`-branded 2540×1350 preview image generated from a checked-in `public/preview.svg` source, and removed the now-unused raster `public/logo.png` / `public/favicon.ico` assets from the repository
+  - removed the homepage `logos` and `introduce` sections from the landing-page section order, so the “驱动 touch 的技术底座” row and the adjacent “touch 是什么 / What touch is” block no longer render on the public homepage
+  - expanded the legal pages into a more review-ready pre-launch version by adding explicit effective-date lines, operator-information placeholders, formal contact placeholders, data deletion/correction request guidance, and third-party provider placeholder sections in both privacy-policy and terms-of-service pages
+  - rewrote the remaining template-heavy content surfaces so they read like `touch` product material instead of a starter kit: `showcases` is now `使用场景 / Workflows`, `updates` is now `产品动态 / Product Journal`, and the bundled release logs now describe `touch` milestones instead of template releases
+  - continued the residual template-copy cleanup in footer/admin/chat surfaces by renaming footer groups and child links to match `touch`, replacing fake external social placeholders with product-relevant destinations, and shifting the chat/workspace wording from generic `AI Chat / Library` copy toward `touch Workspace / Conversations`
+  - replaced the remaining `showcases / updates` imagery with a new `public/imgs/touch/` SVG set that matches the product’s own capabilities (hot-topic desk, single-article export, history sync, task center, collector operations, knowledge reuse, release cards) instead of reusing generic template case-study art
+  - updated the local deep-dive and release-log MDX content to reference the new `touch` visuals, so content pages no longer fall back to the old `admin.png` / generic case screenshots
+- Review the WeChat export integration design doc and lock the remaining product defaults:
+  - initial pricing constants if the recommended defaults need adjustment after review
+- Choose the execution mode for the WeChat export implementation plan.
+- Continue with Task 2: encrypted per-user session and credentials management.
+- Continue with Task 3: account search, article sync, quote preview, and export-task creation.
+- Continue with the remaining Task 4 worker lane:
+- Run a real end-to-end environment validation with:
+  - configured database
+  - storage provider credentials
+  - a real WeChat login session
+  - exporter-compatible enhanced-data credentials
+- Validate that queued tasks can be claimed by the worker and finish successfully against live article inputs.
 - Replace the placeholder license before publishing.
 - Decide whether to keep or further clean the remaining lint warnings.
 - Review whether the sample pricing matrix should stay in the template or be reduced further.
@@ -59,3 +223,28 @@
 - Decide whether to keep the public anonymous reference-image upload route, or require sign-in for AI tools in a future security pass.
 - Configure bucket CORS and lifecycle rules before relying on the direct-upload path in real environments.
 - Consider adding integration tests around the `prepare -> PUT -> complete` protocol if this upload path becomes core product infrastructure.
+2026-05-27 15:25:37 CST
+- unified chat / admin / docs product voice and visible layout details so these areas read like the same `touch` product instead of a starter template:
+  - rewrote `content/docs/index.mdx` and `content/docs/index.zh.mdx` from `YourAppName` boilerplate into a real `touch` docs landing page with localized deep links into `/hot` and `/activity/wechat-export/*`
+  - updated `src/app/[locale]/(docs)/layout.tsx` and `src/app/[locale]/(docs)/layout.config.tsx` so docs now use `Search touch docs`, a localized top nav (`Hot Topics / WeChat Export / Pricing / Docs`), and locale-aware `/en/*` / `/zh/*` links instead of raw unscoped paths
+  - tightened chat naming in `src/config/locale/messages/{zh,en}/ai/chat.json` from generic workspace/history copy toward `开始新线程 / 线程归档 / 近期线程` and `Start New Thread / Thread Archive / Recent Threads`, including history-page empty/sign-in/open labels
+  - renamed admin and activity chat/task surfaces away from `AI 对话 / AI Chats / AI Tasks` to `工作线程 / Work Threads / Work Tasks` across `src/config/locale/messages/{zh,en}/admin/*.json` and `src/config/locale/messages/{zh,en}/activity/chats.json`
+  - normalized the English admin breadcrumb voice from `Admin` to `Control Center` across visible admin locale files and `src/config/locale/messages/en/common.json`
+  - replaced remaining user-facing settings placeholders in `src/shared/services/settings.ts` (`Your App Name`, template description, `your-domain.com`, and sender email placeholder) with `touch`-specific placeholders
+  - simplified footer/legal wording one step further by renaming the duplicated docs entry from `Docs Guide / 文档指引` to `Docs / 使用文档`
+- continued the docs / admin / settings visual unification pass:
+  - re-skinned the Fumadocs shell in `src/config/style/docs.css` so docs now use a branded gradient backdrop, frosted top nav, card-like article surface, and framed sidebar instead of the stock notebook feel
+  - upgraded `src/app/[locale]/(docs)/layout.config.tsx` so the docs brand lockup now carries a small `DOCS / 文档` label under the `touch` wordmark
+  - tightened admin visual hierarchy by giving `DashboardLayout`, `Header`, `MainHeader`, `FormCard`, `SidebarHeader`, `SidebarFooter`, and sidebar nav active states a more product-specific frosted-card treatment instead of the default dashboard chrome
+  - changed admin settings from hardcoded engineering copy (`custom your ... settings`) to localized product descriptions by routing all `getSettingGroups()` descriptions through new `group_descriptions` locale blocks in `src/config/locale/messages/{en,zh}/admin/settings.json`
+  - added an explicit settings page subtitle so `/admin/settings/*` explains that it controls the product surface, providers, billing, and operational defaults
+- aligned pricing page package amounts to the existing 1 CNY = 10 credits rule across one-time, monthly, and yearly plans; switched the default displayed currency to CNY, fixed yearly units to /年 and /year, and added tests to lock package amount-to-credit consistency in both zh/en pricing JSON files
+- applied the requested monthly-plan 20% discount on top of the base recharge ratio: monthly 100/200/300 credit plans now render as ¥8/¥16/¥24 with ¥10/¥20/¥30 strike-through anchors, and the pricing tests now explicitly distinguish one-time/yearly base ratio from discounted monthly ratio
+- added a db-backed pricing_plan table and seeded operational pricing fields from pricing.json; public pricing pages and /api/payment/checkout now resolve operational pricing from the database, while localized copy still comes from zh/en locale files; added /admin/pricing/plans and /admin/pricing/plans/[id]/edit so prices, credits, validity, providers, featured status, enable state, and sort order can be managed in the admin UI
+- verified the new pricing content service with env-loaded execution: getPricingSectionForLocale("zh") now returns monthly plans from the pricing_plan table with ¥8/¥16/¥24 output, confirming the public pricing page is driven by database-backed operational fields rather than static price numbers in locale JSON
+- completed pricing Phase 2: added pricing_plan_locale and seeded zh/en plan copy into the database, wired pricing-content to read localized title/description/features/tip/productName/planName from DB with static JSON only as structural fallback, and extended /admin/pricing/plans/[id]/edit to manage bilingual plan copy alongside operational fields
+- replaced the pricing page copy JSON textareas with structured fields for zh/en section title, section description, and per-group labels; switched pricing deletion to archive semantics by adding an archived flag to pricing_plan and hiding archived plans from pricing resolution; added pricing-specific permission constants plus automatic permission seeding/role inheritance from settings permissions so the new admin pricing pages can transition safely in existing environments
+- added pricing list filters and an archived-plans view, switched pricing plan deletion to archive semantics (enabled=false + archived=true), and moved pricing group copy out of config JSON into a structured pricing_group_copy table with seeded zh/en rows; the admin pricing copy form now edits per-group fields directly and persists them through upsertPricingGroupCopy
+- cleaned local fake hotspot rows that were inserted by tests (snapshot-test / hot-source / example.com), added a reusable hot-test cleanup helper, and wired the DB-writing hot tests to clean up after themselves so /hot now shows collected feed items instead of Alpha/Gamma/example placeholders
+- clarified hotspot score wording on /hot by replacing the raw Score badge with localized labels: 热点评分 in zh and Priority Score in en, without changing sorting or scoring semantics
+- added collected-at display support to hotspot items: stored-feed rows now expose createdAt as collectedAt, the hot page renders a localized 采集于 / Collected at line under source metadata, and the hot item normalization path now tolerates collectedAt/createdAt from upstream payloads

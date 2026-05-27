@@ -1,22 +1,28 @@
 {
   "metadata": {
-    "title": "博客",
-    "description": "阅读我们最新的产品功能、解决方案和更新内容。"
+    "title": "热点",
+    "description": "查看值得关注的热点线索、观点和延伸阅读。"
   },
   "page": {
-    "title": "产品博客",
+    "title": "热点",
     "sections": {
       "blog": {
         "id": "blog",
-        "title": "博客",
-        "description": "阅读我们最新的产品功能、解决方案和更新内容。"
+        "title": "热点",
+        "description": "这里展示值得关注的话题、文章与观察，帮助你完成第一次接触，并进入后续的采集、整理与导出流程。"
       }
     }
   },
   "messages": {
     "all": "全部",
-    "no_content": "暂无内容",
-    "crumb": "博客",
-    "toc": "目录"
+    "no_content": "当前还没有匹配的热点内容",
+    "crumb": "热点",
+    "toc": "内容目录",
+    "summary": "热点摘要",
+    "score_label": "热点评分",
+    "collected_at": "采集于",
+    "info": "信息卡",
+    "published_at": "发布时间",
+    "source": "来源 / 作者"
   }
 }

@@ -31,7 +31,11 @@ export function Nav({ nav, className }: { nav: NavType; className?: string }) {
   return (
     <SidebarGroup className={className}>
       <SidebarGroupContent className="mt-0 flex flex-col gap-2">
-        {nav.title && <SidebarGroupLabel>{nav.title}</SidebarGroupLabel>}
+        {nav.title && (
+          <SidebarGroupLabel className="text-sidebar-foreground/55 text-[11px] font-semibold uppercase tracking-[0.14em]">
+            {nav.title}
+          </SidebarGroupLabel>
+        )}
         <SidebarMenu>
           {nav.items.map((item: NavItem | undefined) => (
             <Collapsible
@@ -50,7 +54,7 @@ export function Nav({ nav, className }: { nav: NavType; className?: string }) {
                         (mounted &&
                           item?.url &&
                           pathname.startsWith(item?.url as string))
-                          ? 'bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground active:bg-sidebar-accent/90 active:text-sidebar-accent-foreground min-w-8 duration-200 ease-linear'
+                          ? 'bg-sidebar-primary/12 text-sidebar-primary hover:bg-sidebar-primary/16 hover:text-sidebar-primary active:bg-sidebar-primary/16 active:text-sidebar-primary min-w-8 border border-sidebar-primary/18 duration-200 ease-linear shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]'
                           : ''
                       }`}
                     >
@@ -68,7 +72,7 @@ export function Nav({ nav, className }: { nav: NavType; className?: string }) {
                       (mounted &&
                         item?.url &&
                         pathname.startsWith(item?.url as string))
-                        ? 'bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground active:bg-sidebar-accent/90 active:text-sidebar-accent-foreground min-w-8 duration-200 ease-linear'
+                        ? 'bg-sidebar-primary/12 text-sidebar-primary hover:bg-sidebar-primary/16 hover:text-sidebar-primary active:bg-sidebar-primary/16 active:text-sidebar-primary min-w-8 border border-sidebar-primary/18 duration-200 ease-linear shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]'
                         : ''
                     }`}
                   >
@@ -94,7 +98,7 @@ export function Nav({ nav, className }: { nav: NavType; className?: string }) {
                               subItem.is_active ||
                               (mounted &&
                                 pathname.endsWith(subItem.url as string))
-                                ? 'bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground active:bg-sidebar-accent/90 active:text-sidebar-accent-foreground min-w-8 duration-200 ease-linear'
+                                ? 'bg-sidebar-primary/10 text-sidebar-primary hover:bg-sidebar-primary/14 hover:text-sidebar-primary active:bg-sidebar-primary/14 active:text-sidebar-primary min-w-8 border border-sidebar-primary/16 duration-200 ease-linear'
                                 : ''
                             }`}
                           >

@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "title": "Update Logs",
-    "description": "View product update logs, including latest features and improvements."
+    "title": "Product Journal",
+    "description": "Follow how touch evolves across hotspot discovery, collector operations, and WeChat export workflows."
   },
   "page": {
     "sections": {
       "updates": {
         "id": "updates",
-        "title": "Update Logs",
-        "description": "View product update logs, including latest features and improvements."
+        "title": "Product Journal",
+        "description": "A running journal of how touch evolves across topic discovery, collection audit, export workflows, and reusable knowledge operations."
       }
     }
   }

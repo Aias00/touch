@@ -47,6 +47,10 @@ export const PERMISSIONS = {
   SETTINGS_READ: 'admin.settings.read',
   SETTINGS_WRITE: 'admin.settings.write',
 
+  // Pricing
+  PRICING_READ: 'admin.pricing.read',
+  PRICING_WRITE: 'admin.pricing.write',
+
   // Roles & Permissions
   ROLES_READ: 'admin.roles.read',
   ROLES_WRITE: 'admin.roles.write',

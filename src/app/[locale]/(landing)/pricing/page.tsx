@@ -4,6 +4,7 @@ import { getThemePage } from '@/core/theme';
 import { getMetadata } from '@/shared/lib/seo';
 import { getCurrentSubscription } from '@/shared/models/subscription';
 import { getUserInfo } from '@/shared/models/user';
+import { getPricingSectionForLocale } from '@/shared/services/pricing-content';
 import { DynamicPage } from '@/shared/types/blocks/landing';
 
 export const revalidate = 3600;
@@ -34,13 +35,14 @@ export default async function PricingPage({
 
   // get pricing data
   const t = await getTranslations('pages.pricing');
+  const pricingSection = await getPricingSectionForLocale(locale);
 
   // build page sections
   const page: DynamicPage = {
     title: t.raw('page.title'),
     sections: {
       pricing: {
-        ...t.raw('page.sections.pricing'),
+        ...pricingSection,
         data: {
           currentSubscription,
         },

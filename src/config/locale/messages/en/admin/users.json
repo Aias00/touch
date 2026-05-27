@@ -16,7 +16,7 @@
   "list": {
     "title": "Users",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "users": "Users"
     },
     "buttons": {
@@ -37,7 +37,7 @@
   "edit": {
     "title": "Edit User",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "users": "Users",
       "edit": "Edit"
     },
@@ -48,7 +48,7 @@
   "edit_roles": {
     "title": "Edit Roles",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "users": "Users",
       "edit_roles": "Edit Roles"
     },
@@ -59,7 +59,7 @@
   "grant_credits": {
     "title": "Grant Credits",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "users": "Users",
       "grant_credits": "Grant Credits"
     },

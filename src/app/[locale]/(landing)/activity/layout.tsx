@@ -16,13 +16,11 @@ export default async function ActivityLayout({
   // settings nav
   const nav = t.raw('nav');
 
-  const topNav = t.raw('top_nav');
-
   return (
     <ConsoleLayout
       title={title}
       nav={nav}
-      topNav={topNav}
+      showHeader={false}
       className="py-16 md:py-20"
     >
       {children}

@@ -3,29 +3,31 @@
   "nav": {
     "items": [
       {
-        "title": "AI Tasks",
-        "url": "/activity/ai-tasks",
-        "icon": "RiTaskLine"
-      },
-      {
-        "title": "AI Chats",
-        "url": "/activity/chats",
-        "icon": "RiChat2Line"
+        "title": "WeChat Export",
+        "url": "/activity/wechat-export/session",
+        "icon": "RiArticleLine",
+        "children": [
+          {
+            "title": "Session",
+            "url": "/activity/wechat-export/session"
+          },
+          {
+            "title": "Accounts",
+            "url": "/activity/wechat-export/accounts"
+          },
+          {
+            "title": "Articles",
+            "url": "/activity/wechat-export/articles"
+          },
+          {
+            "title": "Tasks",
+            "url": "/activity/wechat-export/tasks"
+          }
+        ]
       }
     ]
   },
   "top_nav": {
-    "items": [
-      {
-        "title": "Activity",
-        "url": "/activity",
-        "icon": "Activity"
-      },
-      {
-        "title": "Settings",
-        "url": "/settings",
-        "icon": "Settings"
-      }
-    ]
+    "items": []
   }
 }

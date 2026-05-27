@@ -1,68 +1,61 @@
 {
   "page": {
     "show_sections": [
-      "hero",
-      "logos",
-      "introduce",
-      "benefits",
+      "cta",
       "usage",
       "features",
-      "stats",
-      "testimonials",
-      "faq",
-      "cta"
+      "faq"
     ],
     "sections": {
       "hero": {
         "id": "hero",
-        "title": "Launch your AI product faster",
-        "highlight_text": "faster",
-        "description": "A reusable Next.js template for launching AI SaaS products.<br/>Replace the sample copy, pricing, and assets with your own brand.",
+        "title": "Touch the signal faster, take the information with you",
+        "highlight_text": "Touch",
+        "description": "touch helps you discover timely topics and export WeChat public-account articles into reusable files, so important information does not stay trapped inside fragmented platforms.",
         "announcement": {
-          "badge": "New",
-          "title": "🎉 Ready to Customize",
-          "url": "/pricing"
+          "badge": "Live",
+          "title": "Hotspot discovery + WeChat export workflow is available",
+          "url": "/activity"
         },
-        "tip": "🛠️ Replace this section with your own launch message",
+        "tip": "touch is about the first contact with a topic, a viewpoint, or an article worth keeping.",
         "buttons": [
           {
-            "title": "Get Started",
-            "icon": "Zap",
-            "url": "/pricing",
+            "title": "Open WeChat Export",
+            "icon": "FileText",
+            "url": "/activity",
             "target": "_self",
             "variant": "default"
           },
           {
-            "title": "Read Document",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "Browse Hot Topics",
+            "icon": "Newspaper",
+            "url": "/hot",
+            "target": "_self",
             "variant": "outline"
           }
         ],
-        "show_avatars": true,
-        "avatars_tip": "999+ builders have started from this template",
+        "show_avatars": false,
         "show_award": false,
         "image": {
-          "src": "/imgs/features/admin.png",
-          "alt": "hero",
+          "src": "/imgs/features/landing-page.png",
+          "alt": "touch homepage preview",
           "width": 1200,
           "height": 800
         },
         "image_invert": {
-          "src": "/imgs/features/admin-dark.png",
-          "alt": "hero",
+          "src": "/imgs/features/landing-page.png",
+          "alt": "touch homepage preview",
           "width": 1200,
           "height": 800
         },
         "background_image": {
           "src": "/imgs/bg/tree.jpg",
-          "alt": "hero"
+          "alt": "touch hero background"
         }
       },
       "logos": {
         "id": "logos",
-        "title": "Built on the shoulders of giants",
+        "title": "Technology foundation behind touch",
         "items": [
           {
             "title": "Next.js",
@@ -93,10 +86,10 @@
             }
           },
           {
-            "title": "Vercel",
+            "title": "Cloud storage",
             "image": {
               "src": "/imgs/logos/vercel.svg",
-              "alt": "Vercel"
+              "alt": "Cloud infrastructure"
             }
           }
         ]
@@ -104,85 +97,85 @@
       "introduce": {
         "block": "features-list",
         "id": "introduce",
-        "title": "What is this template",
-        "label": "Introduce",
-        "description": "This template includes starter pages, components, and infrastructure patterns for AI SaaS products.",
+        "title": "What touch is",
+        "label": "Positioning",
+        "description": "touch connects two actions: discovering what matters now, and taking valuable public-account content into your own workflow.",
         "image": {
           "src": "/imgs/features/landing-page.png",
-          "alt": "introduce"
+          "alt": "touch overview"
         },
         "items": [
           {
-            "title": "Ready-to-use Templates",
-            "description": "Choose from dozens of production-ready AI SaaS templates to quickly start your project.",
-            "icon": "RiNextjsFill",
+            "title": "Hotspot aggregation",
+            "description": "Bring scattered signals into one place so you can make the first judgment faster.",
+            "icon": "Newspaper",
             "image": {
               "src": "/imgs/features/1.png",
-              "alt": "introduce"
+              "alt": "hotspot aggregation"
             }
           },
           {
-            "title": "Infrastructure Setup",
-            "description": "Get instant access to scalable infrastructure with best practices built-in.",
-            "icon": "RiDatabase2Line",
+            "title": "WeChat content capture",
+            "description": "Sync historical articles from a public account or add one article directly by link.",
+            "icon": "FileText",
             "image": {
               "src": "/imgs/features/2.png",
-              "alt": "introduce"
+              "alt": "WeChat capture"
             }
           },
           {
-            "title": "Quick Deployment",
-            "description": "Deploy your AI SaaS application to production in hours, not days.",
-            "icon": "RiCloudyFill",
+            "title": "Multi-format export",
+            "description": "Export as html, markdown, docx, excel, json, or txt for archive and reuse.",
+            "icon": "Download",
             "image": {
               "src": "/imgs/features/3.png",
-              "alt": "introduce"
+              "alt": "multi-format export"
             }
           },
           {
-            "title": "AI Integration",
-            "description": "Integrate AI into your project with ease using our built-in AI SDK.",
-            "icon": "RiRobot2Line",
+            "title": "Reuse and knowledge flow",
+            "description": "Move articles into your knowledge base, topic list, writing pipeline, and team workflow.",
+            "icon": "Archive",
             "image": {
               "src": "/imgs/features/4.png",
-              "alt": "introduce"
+              "alt": "reuse and archive"
             }
           }
         ],
-        "className": "bg-muted"
+        "className": "bg-muted pt-28 md:pt-36"
       },
       "benefits": {
         "block": "features-accordion",
         "id": "benefits",
-        "title": "Why start from this template",
-        "label": "Benefits",
-        "description": "Start with reusable building blocks, then tailor the product, pricing, and messaging to your own launch plan.",
+        "title": "Why use touch",
+        "label": "Core value",
+        "description": "touch is not just another feed or another downloader. It is an entry point from topic discovery to information reuse.",
         "items": [
           {
-            "title": "Complete Framework",
-            "description": "Built on Next.js with authentication, payments, and AI integration - everything works out of the box.",
-            "icon": "RiNextjsFill",
+            "title": "Signals stop being scattered",
+            "description": "Collect what deserves attention in one place instead of switching across multiple platforms.",
+            "icon": "Compass",
             "image": {
               "src": "/imgs/features/user-billing.png",
-              "alt": "benefits"
+              "alt": "signals in one place"
             }
           },
           {
-            "title": "Rich Templates Library",
-            "description": "Choose from various AI SaaS templates to kickstart your project - chatbots, image generation, and more.",
-            "icon": "RiClapperboardAiLine",
+            "title": "Public-account content becomes portable",
+            "description": "Articles no longer stay locked inside WeChat after you read them once.",
+            "icon": "Import",
             "image": {
               "src": "/imgs/features/admin-settings.png",
-              "alt": "benefits"
+              "alt": "portable content"
             }
           },
           {
-            "title": "Technical Guidance",
-            "description": "Get dedicated support and join our developer community to ensure your successful launch.",
-            "icon": "RiCodeFill",
+            "title": "Discovery and reuse stay connected",
+            "description": "Move from discovering a topic to exporting and reusing the supporting content inside one workflow.",
+            "icon": "Workflow",
             "image": {
               "src": "/imgs/features/landing-page.png",
-              "alt": "benefits"
+              "alt": "connected workflow"
             }
           }
         ]
@@ -190,45 +183,45 @@
       "usage": {
         "block": "features-step",
         "id": "usage",
-        "title": "How to launch from this template",
-        "description": "Move from starter template to launch-ready product in three straightforward steps:",
+        "title": "How WeChat export works",
+        "description": "From article discovery to reusable files in four steps:",
         "image": {
           "src": "/imgs/features/1.png",
-          "alt": "usage"
+          "alt": "WeChat export flow"
         },
         "image_position": "left",
         "text_align": "center",
         "items": [
           {
-            "title": "Clone the template",
-            "description": "Use this repository as your starting point, then replace the sample pricing and onboarding flow with your own product setup.",
+            "title": "Bind a WeChat session",
+            "description": "Use your own official-account backend login as the entry point for history sync.",
             "image": {
               "src": "/imgs/features/5.png",
-              "alt": "usage"
+              "alt": "bind session"
             }
           },
           {
-            "title": "Start Your Project",
-            "description": "Read the documentation, clone the repository, and start adapting the template to your own product.",
+            "title": "Choose an account or paste a link",
+            "description": "Sync from an account history, or add one article directly into the export flow.",
             "image": {
               "src": "/imgs/features/6.png",
-              "alt": "usage"
+              "alt": "choose source"
             }
           },
           {
-            "title": "Customize Your Project",
-            "description": "Modify the template with your data and contents. Specific AI functionality needs.",
+            "title": "Filter and organize",
+            "description": "Search and filter by account, title, or author, then batch them into export tasks.",
             "image": {
               "src": "/imgs/features/7.png",
-              "alt": "usage"
+              "alt": "filter and organize"
             }
           },
           {
-            "title": "Deploy to Production",
-            "description": "Deploy your project to production with a few steps and start serving customers immediately.",
+            "title": "Export and reuse",
+            "description": "Generate files that fit archive, editing, collaboration, and knowledge-base workflows.",
             "image": {
               "src": "/imgs/features/8.png",
-              "alt": "usage"
+              "alt": "export and reuse"
             }
           }
         ],
@@ -236,188 +229,88 @@
       },
       "features": {
         "id": "features",
-        "title": "Key features in this template",
-        "description": "Core product scaffolding that you can keep, replace, or remove as you shape your own offering.",
+        "title": "Core capabilities",
+        "description": "touch focuses on two things: touching important topics early, and taking useful content with you.",
         "items": [
           {
-            "title": "Next.js Boilerplate",
-            "description": "Production-ready Next.js templates with SEO-friendly structure and i18n support.",
-            "icon": "RiNextjsFill"
+            "title": "Topic entry point",
+            "description": "A front door for curated hotspots and information worth following.",
+            "icon": "Rss"
           },
           {
-            "title": "Authentication & Payments",
-            "description": "Integrated Google OAuth, one-tap login, and Stripe payment processing.",
-            "icon": "RiKey2Fill"
+            "title": "Public-account history sync",
+            "description": "Sync article history from a bound public account for large-batch organization.",
+            "icon": "History"
           },
           {
-            "title": "Data Infrastructure",
-            "description": "Built-in Supabase integration for reliable and scalable data storage.",
-            "icon": "RiDatabase2Line"
+            "title": "Single-link quick export",
+            "description": "Skip full sync and add a single article URL directly into the export workflow.",
+            "icon": "Link"
           },
           {
-            "title": "One-Click Deployment",
-            "description": "Seamless deployment to Vercel or Cloudflare with automated setup.",
-            "icon": "RiCloudy2Fill"
+            "title": "Multi-format export",
+            "description": "Support for html, markdown, docx, excel, json, and txt.",
+            "icon": "Files"
           },
           {
-            "title": "Business Analytics",
-            "description": "Integrated Google Analytics and Search Console for tracking growth.",
-            "icon": "RiBarChart2Line"
+            "title": "Task-based processing",
+            "description": "Track progress, status, and repeat downloads through one task list.",
+            "icon": "ListChecks"
           },
           {
-            "title": "AI-Ready Infrastructure",
-            "description": "Pre-configured AI integration with built-in credits system and API sales.",
-            "icon": "RiRobot2Line"
-          }
-        ]
-      },
-      "stats": {
-        "id": "stats",
-        "title": "Teams launch faster with templates",
-        "description": "Use these numbers as placeholders until you have real product metrics.",
-        "items": [
-          {
-            "title": "999+",
-            "description": "Customers"
-          },
-          {
-            "title": "200+",
-            "description": "Blocks"
-          },
-          {
-            "title": "50+",
-            "description": "Templates"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "testimonials": {
-        "id": "testimonials",
-        "title": "Sample testimonials",
-        "description": "Replace these sample quotes with real customer stories before launch.",
-        "items": [
-          {
-            "name": "Alex Rivera",
-            "role": "Sample founder testimonial",
-            "quote": "Replace this sample testimonial with a real customer quote before launch.",
-            "image": {
-              "src": "/imgs/avatars/1.png",
-              "alt": "david"
-            }
-          },
-          {
-            "name": "Jordan Lee",
-            "role": "Sample product lead testimonial",
-            "quote": "Use this slot for a customer quote that explains the outcome your product delivered.",
-            "image": {
-              "src": "/imgs/avatars/2.png",
-              "alt": "rachel"
-            }
-          },
-          {
-            "name": "Taylor Morgan",
-            "role": "Sample solo builder testimonial",
-            "quote": "Replace this sample testimonial with a real customer quote before launch.",
-            "image": {
-              "src": "/imgs/avatars/3.png",
-              "alt": "marcus"
-            }
-          },
-          {
-            "name": "Sam Patel",
-            "role": "Sample operations testimonial",
-            "quote": "Use this slot for a customer quote that highlights reliability, onboarding speed, or product polish.",
-            "image": {
-              "src": "/imgs/avatars/4.png",
-              "alt": "sofia"
-            }
-          },
-          {
-            "name": "Chris Nguyen",
-            "role": "Sample technical testimonial",
-            "quote": "Replace this sample testimonial with a real customer quote before launch.",
-            "image": {
-              "src": "/imgs/avatars/5.png",
-              "alt": "james"
-            }
-          },
-          {
-            "name": "Jamie Brooks",
-            "role": "Sample growth testimonial",
-            "quote": "Replace this sample testimonial with a real customer quote before launch.",
-            "image": {
-              "src": "/imgs/avatars/6.png",
-              "alt": "anna"
-            }
+            "title": "Enhanced-data extension",
+            "description": "Expand into comments and metadata through local helper-based credential capture.",
+            "icon": "ScanSearch"
           }
         ]
       },
       "faq": {
         "id": "faq",
-        "title": "Template FAQ",
-        "description": "Use these questions as placeholders until you replace them with real product and customer concerns.",
+        "title": "FAQ",
+        "description": "Common questions about hotspot discovery and WeChat export.",
         "items": [
           {
-            "question": "What exactly is this template and how should I use it?",
-            "answer": "This repository is a reusable Next.js template for AI SaaS products. It gives you starter pages, infrastructure patterns, and product scaffolding that you can customize for your own brand."
+            "question": "What does touch mainly help with?",
+            "answer": "touch helps you discover valuable topics faster and turn public-account articles into reusable information assets."
           },
           {
-            "question": "Do I need advanced technical skills to use this template?",
-            "answer": "Basic product and engineering familiarity is enough to get started. Review the documentation, replace the sample content, and trim any modules you do not need."
+            "question": "Do I have to log into the WeChat official-account backend?",
+            "answer": "You need a backend session for historical sync. For a single article export, you can also paste an article link directly."
           },
           {
-            "question": "What types of AI SaaS can I build from this template?",
-            "answer": "You can adapt it for chat, generation, workflow, content, or marketplace-style AI products. The default copy is only sample content."
+            "question": "Which export formats are supported?",
+            "answer": "touch currently supports html, markdown, docx, excel, json, and txt."
           },
           {
-            "question": "How long does it typically take to launch from this template?",
-            "answer": "That depends on how much of the starter you keep. A basic product can move quickly, but you should still replace the sample copy, pricing, legal text, and external integrations before launch."
+            "question": "What is the difference between single-link export and account-history export?",
+            "answer": "Single-link export is for quick handling of one article, while history sync is for batch collection and filtering by public account."
           },
           {
-            "question": "What's included in the starter infrastructure?",
-            "answer": "The starter includes authentication, database wiring, API routes, payment scaffolding, admin pages, and deployment examples. Treat them as defaults, not final production choices."
-          },
-          {
-            "question": "Can I customize the templates to match my brand?",
-            "answer": "Absolutely. This template is intended to be rebranded, trimmed down, and extended to match your own product and business requirements."
+            "question": "Can I download exported files again later?",
+            "answer": "Yes. Completed task artifacts stay available within their retention window for repeated downloads and reuse."
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "Ship your first AI SaaS Startup",
-        "description": "Start here, then tailor the product to your own brand.",
+        "title": "Touch today’s topics first",
+        "description": "Start with the signal, then move the articles you care about into your own system.",
         "buttons": [
           {
-            "title": "Customize This Template",
-            "url": "/pricing",
+            "title": "Open WeChat Export",
+            "url": "/activity",
             "target": "_self",
-            "icon": "Zap"
+            "icon": "FileText"
           },
           {
-            "title": "Read Document",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "Browse Hot Topics",
+            "url": "/hot",
+            "target": "_self",
             "variant": "outline",
-            "icon": "BookOpenText"
+            "icon": "Newspaper"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Subscribe to our newsletter",
-        "description": "Share launch notes, product updates, and release announcements here.",
-        "submit": {
-          "input": {
-            "placeholder": "Enter your email"
-          },
-          "button": {
-            "title": "Subscribe"
-          },
-          "action": "/api/subscribe"
-        },
-        "className": "bg-muted"
+        "className": "bg-muted pt-48 md:pt-64 pb-16 md:pb-24"
       }
     }
   }

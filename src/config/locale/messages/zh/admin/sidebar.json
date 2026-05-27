@@ -1,10 +1,10 @@
 {
   "header": {
     "brand": {
-      "title": "你的应用名称",
+      "title": "touch",
       "logo": {
-        "src": "/logo.png",
-        "alt": "你的应用名称"
+        "src": "/logo.svg",
+        "alt": "touch"
       },
       "url": "/admin"
     },
@@ -70,6 +70,11 @@
               "title": "积分",
               "url": "/admin/credits",
               "icon": "Coins"
+            },
+            {
+              "title": "套餐",
+              "url": "/admin/pricing/plans",
+              "icon": "ReceiptText"
             }
           ]
         }
@@ -79,12 +84,28 @@
       "title": "业务",
       "items": [
         {
-          "title": "AI任务",
+          "title": "热点采集",
+          "icon": "Flame",
+          "children": [
+            {
+              "title": "采集源",
+              "url": "/admin/hot/sources",
+              "icon": "Rss"
+            },
+            {
+              "title": "运行记录",
+              "url": "/admin/hot/runs",
+              "icon": "History"
+            }
+          ]
+        },
+        {
+          "title": "工作任务",
           "url": "/admin/ai-tasks",
           "icon": "Brain"
         },
         {
-          "title": "AI 对话",
+          "title": "工作线程",
           "url": "/admin/chats",
           "icon": "MessageCircle"
         }
@@ -130,27 +151,27 @@
           "target": "_blank"
         },
         {
-          "title": "GitHub",
-          "url": "https://github.com/your-org/your-repo",
-          "icon": "Github",
+          "title": "热点",
+          "url": "/hot",
+          "icon": "Newspaper",
           "target": "_blank"
         },
         {
-          "title": "推特",
-          "url": "https://x.com/your-handle",
-          "icon": "RiTwitterXFill",
+          "title": "微信导出",
+          "url": "/activity",
+          "icon": "FileText",
           "target": "_blank"
         },
         {
-          "title": "Discord",
-          "url": "https://discord.gg/your-community",
-          "icon": "RiDiscordFill",
+          "title": "文档",
+          "url": "/docs",
+          "icon": "BookOpen",
           "target": "_blank"
         },
         {
-          "title": "邮箱",
-          "url": "mailto:support@your-domain.com",
-          "icon": "Mail",
+          "title": "反馈",
+          "url": "/activity/feedbacks",
+          "icon": "MessageCircle",
           "target": "_blank"
         }
       ]

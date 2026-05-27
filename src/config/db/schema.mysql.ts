@@ -6,6 +6,7 @@ import {
   mysqlTable,
   text,
   timestamp,
+  uniqueIndex,
   varchar,
 } from 'drizzle-orm/mysql-core';
 
@@ -107,6 +108,96 @@ export const config = table('config', {
   name: varchar191('name').unique().notNull(),
   value: text('value'),
 });
+
+export const pricingPlan = table(
+  'pricing_plan',
+  {
+    id: varchar191('id').primaryKey(),
+    productId: varchar191('product_id').notNull(),
+    groupName: varchar('group_name', { length: 50 }).notNull(),
+    interval: varchar('interval', { length: 20 }).notNull(),
+    currency: varchar('currency', { length: 10 }).notNull(),
+    amount: int('amount').notNull(),
+    originalAmount: int('original_amount'),
+    creditsAmount: int('credits_amount').notNull().default(0),
+    creditsValidDays: int('credits_valid_days').notNull().default(0),
+    paymentProductId: varchar191('payment_product_id').notNull().default(''),
+    paymentProviders: text('payment_providers').notNull(),
+    isFeatured: boolean('is_featured').default(false).notNull(),
+    enabled: boolean('enabled').default(true).notNull(),
+    archived: boolean('archived').default(false).notNull(),
+    sort: int('sort').default(0).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex('pricing_plan_product_id_unique').on(table.productId),
+    index('idx_pricing_plan_group_enabled_sort').on(
+      table.groupName,
+      table.enabled,
+      table.sort
+    ),
+    index('idx_pricing_plan_interval_enabled').on(table.interval, table.enabled),
+  ]
+);
+
+export const pricingPlanLocale = table(
+  'pricing_plan_locale',
+  {
+    id: varchar191('id').primaryKey(),
+    planId: varchar191('plan_id')
+      .notNull()
+      .references(() => pricingPlan.id, { onDelete: 'cascade' }),
+    locale: varchar('locale', { length: 10 }).notNull(),
+    title: varchar('title', { length: 255 }).notNull().default(''),
+    description: text('description').notNull(),
+    label: varchar('label', { length: 255 }).notNull().default(''),
+    featuresTitle: varchar('features_title', { length: 255 })
+      .notNull()
+      .default(''),
+    features: longtext('features').notNull(),
+    tip: text('tip').notNull(),
+    productName: varchar('product_name', { length: 255 }).notNull().default(''),
+    planName: varchar('plan_name', { length: 255 }).notNull().default(''),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => [
+    index('idx_pricing_plan_locale_plan').on(table.planId),
+    index('idx_pricing_plan_locale_locale').on(table.locale),
+  ]
+);
+
+export const pricingGroupCopy = table(
+  'pricing_group_copy',
+  {
+    id: varchar191('id').primaryKey(),
+    locale: varchar('locale', { length: 10 }).notNull(),
+    groupName: varchar('group_name', { length: 50 }).notNull(),
+    title: varchar('title', { length: 255 }).notNull().default(''),
+    label: varchar('label', { length: 255 }).notNull().default(''),
+    description: text('description').notNull(),
+    sort: int('sort').default(0).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => [
+    index('idx_pricing_group_copy_locale_group').on(table.locale, table.groupName),
+  ]
+);
+
+export const pricingSectionCopy = table(
+  'pricing_section_copy',
+  {
+    id: varchar191('id').primaryKey(),
+    locale: varchar('locale', { length: 10 }).notNull(),
+    title: varchar('title', { length: 255 }).notNull().default(''),
+    description: text('description').notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => [index('idx_pricing_section_copy_locale').on(table.locale)]
+);
 
 export const taxonomy = table(
   'taxonomy',
@@ -468,6 +559,343 @@ export const aiTask = table(
     // Composite: Query user's AI tasks by media type and provider
     // Can also be used for: WHERE mediaType = ? AND provider = ? (left-prefix)
     index('idx_ai_task_media_type_status').on(table.mediaType, table.status),
+  ]
+);
+
+export const hotSource = table(
+  'hot_source',
+  {
+    id: varchar191('id').primaryKey(),
+    adapterKind: varchar('adapter_kind', { length: 50 })
+      .notNull()
+      .default('snapshot'),
+    title: varchar191('title').notNull().default(''),
+    description: text('description'),
+    enabled: boolean('enabled').default(true).notNull(),
+    baseUrl: text('base_url'),
+    configJson: text('config_json').notNull(),
+    sort: int('sort').notNull().default(0),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_source_enabled_sort').on(table.enabled, table.sort),
+  ]
+);
+
+export const hotRun = table(
+  'hot_run',
+  {
+    id: varchar191('id').primaryKey(),
+    sourceId: varchar191('source_id')
+      .notNull()
+      .references(() => hotSource.id, { onDelete: 'cascade' }),
+    status: varchar('status', { length: 50 }).notNull().default('pending'),
+    triggerType: varchar('trigger_type', { length: 50 })
+      .notNull()
+      .default('manual'),
+    requestJson: text('request_json').notNull(),
+    summaryJson: text('summary_json').notNull(),
+    errorMessage: text('error_message'),
+    startedAt: timestamp('started_at'),
+    finishedAt: timestamp('finished_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_run_source_status').on(table.sourceId, table.status),
+    index('idx_hot_run_source_started').on(table.sourceId, table.startedAt),
+  ]
+);
+
+export const hotRunEvent = table(
+  'hot_run_event',
+  {
+    id: varchar191('id').primaryKey(),
+    hotRunId: varchar191('hot_run_id')
+      .notNull()
+      .references(() => hotRun.id, { onDelete: 'cascade' }),
+    sourceId: varchar191('source_id').notNull().default(''),
+    backendRunId: varchar191('backend_run_id').notNull().default(''),
+    node: varchar191('node').notNull().default(''),
+    message: text('message').notNull(),
+    payloadJson: text('payload_json').notNull(),
+    occurredAt: timestamp('occurred_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_run_event_hot_run').on(table.hotRunId, table.occurredAt),
+    index('idx_hot_run_event_backend_run').on(table.backendRunId, table.occurredAt),
+  ]
+);
+
+export const hotCheckpoint = table(
+  'hot_checkpoint',
+  {
+    id: varchar191('id').primaryKey(),
+    sourceId: varchar191('source_id')
+      .notNull()
+      .references(() => hotSource.id, { onDelete: 'cascade' }),
+    checkpointJson: text('checkpoint_json').notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [index('idx_hot_checkpoint_source').on(table.sourceId)]
+);
+
+export const hotItem = table(
+  'hot_item',
+  {
+    id: varchar191('id').primaryKey(),
+    sourceId: varchar191('source_id')
+      .notNull()
+      .references(() => hotSource.id, { onDelete: 'cascade' }),
+    externalId: text('external_id').notNull(),
+    canonicalUrl: text('canonical_url'),
+    dayLabel: varchar('day_label', { length: 30 }).notNull().default(''),
+    timeLabel: varchar('time_label', { length: 20 }).notNull().default(''),
+    title: text('title').notNull(),
+    summary: text('summary'),
+    body: longtext('body'),
+    quoted: text('quoted'),
+    reason: text('reason'),
+    publishedAt: timestamp('published_at'),
+    author: varchar191('author').notNull().default(''),
+    sourceName: varchar191('source_name').notNull().default(''),
+    sourceHandle: varchar191('source_handle').notNull().default(''),
+    badge: varchar('badge', { length: 50 }).notNull().default('精选'),
+    score: int('score'),
+    contentType: varchar('content_type', { length: 50 }).notNull().default('post'),
+    tagsJson: text('tags_json').notNull(),
+    metricsJson: text('metrics_json').notNull(),
+    rawRefJson: text('raw_ref_json').notNull(),
+    contentHash: varchar('content_hash', { length: 64 }).notNull().default(''),
+    hasMedia: boolean('has_media').default(false).notNull(),
+    status: varchar('status', { length: 50 }).notNull().default('published'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_item_source_published').on(table.sourceId, table.publishedAt),
+    index('idx_hot_item_status_published').on(table.status, table.publishedAt),
+  ]
+);
+
+export const wechatUserSession = table(
+  'wechat_user_session',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: varchar('status', { length: 50 }).notNull(),
+    token: varchar191('token'),
+    cookiesEncrypted: longtext('cookies_encrypted').notNull(),
+    cookieVersion: int('cookie_version').notNull().default(1),
+    loginAccountName: varchar('login_account_name', { length: 255 })
+      .notNull()
+      .default(''),
+    lastValidatedAt: timestamp('last_validated_at'),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_session_user_status').on(table.userId, table.status),
+    index('idx_wx_session_user_expires').on(table.userId, table.expiresAt),
+  ]
+);
+
+export const wechatBoundAccount = table(
+  'wechat_bound_account',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    fakeid: varchar191('fakeid').notNull(),
+    nickname: varchar('nickname', { length: 255 }).notNull().default(''),
+    alias: varchar191('alias').notNull().default(''),
+    avatar: text('avatar'),
+    description: longtext('description'),
+    isActive: boolean('is_active').default(true).notNull(),
+    lastSyncedAt: timestamp('last_synced_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_account_user_fakeid').on(table.userId, table.fakeid),
+    index('idx_wx_account_user_active').on(table.userId, table.isActive),
+  ]
+);
+
+export const wechatArticle = table(
+  'wechat_article',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    fakeid: varchar191('fakeid').notNull(),
+    title: varchar('title', { length: 255 }).notNull(),
+    author: varchar191('author').notNull().default(''),
+    link: longtext('link').notNull(),
+    linkHash: varchar191('link_hash').notNull().default(''),
+    cover: text('cover'),
+    digest: longtext('digest'),
+    publishAt: timestamp('publish_at'),
+    isOriginal: boolean('is_original').default(false).notNull(),
+    isPaySubscribe: boolean('is_pay_subscribe').default(false).notNull(),
+    articleStatus: varchar('article_status', { length: 50 })
+      .notNull()
+      .default(''),
+    metadataJson: longtext('metadata_json'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_article_user_fakeid_pub').on(
+      table.userId,
+      table.fakeid,
+      table.publishAt
+    ),
+    index('idx_wx_article_user_link_hash').on(table.userId, table.linkHash),
+  ]
+);
+
+export const wechatCredentials = table(
+  'wechat_credentials',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    fakeid: varchar191('fakeid').notNull(),
+    credentialsEncrypted: longtext('credentials_encrypted').notNull(),
+    status: varchar('status', { length: 50 }).notNull(),
+    source: varchar('source', { length: 50 }).notNull().default(''),
+    capturedAt: timestamp('captured_at'),
+    lastValidatedAt: timestamp('last_validated_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_cred_user_fakeid_status').on(
+      table.userId,
+      table.fakeid,
+      table.status
+    ),
+  ]
+);
+
+export const wechatHelperPairing = table(
+  'wechat_helper_pairing',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    targetFakeid: varchar191('target_fakeid').notNull().default(''),
+    status: varchar('status', { length: 50 }).notNull().default('pending'),
+    tokenHash: varchar191('token_hash').notNull().default(''),
+    deviceId: varchar191('device_id').notNull().default(''),
+    helperVersion: varchar('helper_version', { length: 100 })
+      .notNull()
+      .default(''),
+    helperMetaJson: longtext('helper_meta_json').notNull(),
+    capturesEncrypted: longtext('captures_encrypted').notNull(),
+    captureCount: int('capture_count').notNull().default(0),
+    attachedAt: timestamp('attached_at'),
+    lastSeenAt: timestamp('last_seen_at'),
+    lastCaptureAt: timestamp('last_capture_at'),
+    expiresAt: timestamp('expires_at'),
+    errorMessage: longtext('error_message'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_pairing_user_status').on(table.userId, table.status),
+    index('idx_wx_pairing_user_expires').on(table.userId, table.expiresAt),
+    index('idx_wx_pairing_token_hash').on(table.tokenHash),
+  ]
+);
+
+export const wechatExportTask = table(
+  'wechat_export_task',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: varchar('status', { length: 50 }).notNull(),
+    taskType: varchar('task_type', { length: 50 }).notNull().default('export'),
+    selectedArticleCount: int('selected_article_count').notNull().default(0),
+    successfulArticleCount: int('successful_article_count')
+      .notNull()
+      .default(0),
+    failedArticleCount: int('failed_article_count').notNull().default(0),
+    formatsJson: longtext('formats_json').notNull(),
+    includeComments: boolean('include_comments').default(false).notNull(),
+    includeMetadata: boolean('include_metadata').default(false).notNull(),
+    payloadJson: longtext('payload_json').notNull(),
+    resultManifestJson: longtext('result_manifest_json'),
+    errorMessage: longtext('error_message'),
+    workerLeaseUntil: timestamp('worker_lease_until'),
+    costCredits: int('cost_credits').notNull().default(0),
+    creditId: varchar191('credit_id').notNull().default(''),
+    retentionDays: int('retention_days').notNull().default(7),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_task_user_status_created').on(
+      table.userId,
+      table.status,
+      table.createdAt
+    ),
+    index('idx_wx_task_status_lease').on(table.status, table.workerLeaseUntil),
+  ]
+);
+
+export const wechatExportArtifact = table(
+  'wechat_export_artifact',
+  {
+    id: varchar191('id').primaryKey(),
+    taskId: varchar191('task_id')
+      .notNull()
+      .references(() => wechatExportTask.id, { onDelete: 'cascade' }),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    format: varchar('format', { length: 50 }).notNull(),
+    storageProvider: varchar('storage_provider', { length: 50 })
+      .notNull()
+      .default(''),
+    storageKey: varchar191('storage_key').notNull().default(''),
+    downloadUrl: text('download_url'),
+    fileName: varchar('file_name', { length: 255 }).notNull().default(''),
+    fileSize: int('file_size').notNull().default(0),
+    checksum: varchar191('checksum').notNull().default(''),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_wx_artifact_task_format').on(table.taskId, table.format),
+    index('idx_wx_artifact_user_expires').on(table.userId, table.expiresAt),
   ]
 );
 

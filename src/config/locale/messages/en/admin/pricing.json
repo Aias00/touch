@@ -1,0 +1,130 @@
+{
+  "fields": {
+    "product_id": "Product ID",
+    "title": "Plan Title",
+    "group": "Group",
+    "interval": "Interval",
+    "amount": "Live Price",
+    "original_amount": "Anchor Price",
+    "credits": "Credits",
+    "valid_days": "Validity",
+    "providers": "Payment Providers",
+    "featured": "Featured",
+    "enabled": "Status",
+    "sort": "Sort",
+    "updated_at": "Updated At",
+    "locale_status": "Locale Status",
+    "amount_yuan": "Live Price (CNY)",
+    "original_amount_yuan": "Anchor Price (CNY)",
+    "payment_product_id": "Payment Product ID"
+  },
+  "list": {
+    "title": "Pricing Plans",
+    "description": "Manage the operational pricing fields used by the public pricing page and checkout flow, and review whether zh/en plan copy is complete.",
+    "crumbs": {
+      "admin": "Control Center",
+      "pricing": "Pricing Plans"
+    },
+    "buttons": {
+      "edit": "Edit Plan",
+      "add": "Add Plan",
+      "delete": "Delete Plan"
+    },
+    "views": {
+      "active": "Active Plans",
+      "archived": "Archived"
+    },
+    "empty_message": "No pricing plans found"
+  },
+  "copy": {
+    "title": "Pricing Page Copy",
+    "description": "Manage the pricing section title, description, and group labels here so operators can change page-level copy without touching code.",
+    "buttons": {
+      "submit": "Save Page Copy"
+    },
+    "fields": {
+      "section_title_zh": "Chinese Page Title",
+      "section_description_zh": "Chinese Page Description",
+      "group_one_time_title_zh": "Chinese One-Time Group Title",
+      "group_monthly_title_zh": "Chinese Monthly Group Title",
+      "group_monthly_label_zh": "Chinese Monthly Group Label",
+      "group_yearly_title_zh": "Chinese Yearly Group Title",
+      "section_title_en": "English Page Title",
+      "section_description_en": "English Page Description",
+      "group_one_time_title_en": "English One-Time Group Title",
+      "group_monthly_title_en": "English Monthly Group Title",
+      "group_monthly_label_en": "English Monthly Group Label",
+      "group_yearly_title_en": "English Yearly Group Title"
+    }
+  },
+  "edit": {
+    "title": "Edit Pricing Plan",
+    "description": "Manage price, credits, status, sort order, payment mappings, and bilingual plan copy here.",
+    "crumbs": {
+      "admin": "Control Center",
+      "pricing": "Pricing Plans",
+      "edit": "Edit Plan"
+    },
+    "buttons": {
+      "submit": "Save Plan"
+    }
+  },
+  "add": {
+    "title": "Add Pricing Plan",
+    "description": "Define product_id, operational pricing, and bilingual plan copy before exposing a new package on the pricing page.",
+    "crumbs": {
+      "admin": "Control Center",
+      "pricing": "Pricing Plans",
+      "add": "Add Plan"
+    },
+    "buttons": {
+      "submit": "Create Plan"
+    }
+  },
+  "delete": {
+    "title": "Archive Pricing Plan",
+    "description": "Archiving a plan hides it from the public pricing page and checkout while preserving historical orders and product IDs.",
+    "crumbs": {
+      "admin": "Control Center",
+      "pricing": "Pricing Plans",
+      "delete": "Archive Plan"
+    },
+    "buttons": {
+      "submit": "Archive Plan"
+    },
+    "fields": {
+      "confirm": "Type the product ID to confirm deletion"
+    }
+  },
+  "options": {
+    "group": {
+      "one-time": "Pay per use",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "interval": {
+      "one-time": "One-Time",
+      "month": "Monthly",
+      "year": "Yearly"
+    },
+    "status": {
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "featured": {
+      "yes": "Featured",
+      "no": "Standard"
+    },
+    "locale_status": {
+      "complete": "Complete",
+      "missing_zh": "Missing zh copy",
+      "missing_en": "Missing en copy",
+      "missing_both": "Missing zh & en"
+    }
+  },
+  "tips": {
+    "product_id": "This key connects pricing cards, checkout, and subscriptions. Keep it stable.",
+    "payment_product_id": "If a provider needs a fixed product ID, bind it here.",
+    "payment_providers": "If none are selected, the pricing card can use any globally enabled provider."
+  }
+}

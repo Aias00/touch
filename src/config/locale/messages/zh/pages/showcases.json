@@ -1,148 +1,88 @@
 {
   "metadata": {
-    "title": "案例展示",
-    "description": "基于模板构建的示例项目"
+    "title": "使用场景",
+    "description": "touch 在热点发现、公众号采集、内容归档与研究协作中的典型使用场景。"
   },
   "page": {
-    "title": "案例展示",
+    "title": "使用场景",
     "sections": {
       "showcases": {
         "id": "showcases",
-        "title": "基于模板构建的 AI SaaS 示例项目",
-        "description": "请把这里替换成你自己的案例展示或客户项目集。",
+        "title": "touch 的典型使用方式",
+        "description": "这些不是模板示例，而是围绕热点信息工作流和微信公众号导出能力整理出的真实使用场景。",
         "groups": [
-          {
-            "name": "all",
-            "title": "所有项目"
-          },
-          {
-            "name": "ai-chatbot",
-            "title": "AI 聊天机器人"
-          },
-          {
-            "name": "ai-image",
-            "title": "AI 图片"
-          },
-          {
-            "name": "ai-video",
-            "title": "AI 视频"
-          },
-          {
-            "name": "ai-audio",
-            "title": "AI 音频"
-          },
-          {
-            "name": "ai-music",
-            "title": "AI 音乐"
-          },
-          {
-            "name": "ai-coding",
-            "title": "AI 编程"
-          },
-          {
-            "name": "other",
-            "title": "其他"
-          }
+          { "name": "all", "title": "全部场景" },
+          { "name": "research", "title": "研究分析" },
+          { "name": "operations", "title": "内容运营" },
+          { "name": "knowledge", "title": "知识沉淀" },
+          { "name": "team", "title": "团队协作" }
         ],
         "items": [
           {
-            "title": "示例助手",
-            "description": "AI 知识助手",
-            "url": "https://example.com/assistant",
-            "target": "_blank",
+            "title": "热点观察台",
+            "description": "先看热点，再进入深度分析与内容判断。",
+            "url": "/hot",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/7.png",
-              "alt": "案例展示"
+              "src": "/imgs/touch/hot-topic-desk.svg",
+              "alt": "热点观察"
             },
-            "group": "ai-chatbot"
+            "group": "research"
           },
           {
-            "title": "示例工作台",
-            "description": "AI 图像工作区",
-            "url": "https://example.com/studio",
-            "target": "_blank",
+            "title": "单篇文章快速导出",
+            "description": "直接输入文章链接，快速带走一篇值得保存的公众号内容。",
+            "url": "/activity/wechat-export/articles",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/5.png",
-              "alt": "案例展示"
+              "src": "/imgs/touch/single-article-export.svg",
+              "alt": "单篇导出"
             },
-            "group": "ai-image"
+            "group": "operations"
           },
           {
-            "title": "示例画布",
-            "description": "AI 视觉生成器",
-            "url": "https://example.com/canvas",
-            "target": "_blank",
+            "title": "公众号历史同步",
+            "description": "按公众号批量收集历史文章，适合做长期资料归档。",
+            "url": "/activity/wechat-export/accounts",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/1.png",
-              "alt": "案例展示"
+              "src": "/imgs/touch/history-sync.svg",
+              "alt": "历史同步"
             },
-            "group": "ai-image"
+            "group": "knowledge"
           },
           {
-            "title": "示例创作器",
-            "description": "AI 资产生成器",
-            "url": "https://example.com/creator",
-            "target": "_blank",
+            "title": "导出任务中心",
+            "description": "统一管理 HTML、Markdown、DOCX、Excel 等导出任务和产物。",
+            "url": "/activity/wechat-export/tasks",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/2.png",
-              "alt": "案例展示"
+              "src": "/imgs/touch/task-center.svg",
+              "alt": "任务中心"
             },
-            "group": "ai-image"
+            "group": "team"
           },
           {
-            "title": "示例中心",
-            "description": "提示词与工作流目录",
-            "url": "https://example.com/hub",
-            "target": "_blank",
+            "title": "热点采集后台",
+            "description": "查看 source 健康度、采集运行记录和 collector 审计事件。",
+            "url": "/admin/hot/sources",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/3.png",
-              "alt": "案例展示"
+              "src": "/imgs/touch/collector-ops.svg",
+              "alt": "热点采集后台"
             },
-            "group": "other"
+            "group": "research"
           },
           {
-            "title": "示例音频",
-            "description": "AI 音乐体验",
-            "url": "https://example.com/audio",
-            "target": "_blank",
+            "title": "内容再利用工作流",
+            "description": "把导出后的内容送入知识库、选题库和二次创作流程。",
+            "url": "/docs",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/4.png",
-              "alt": "案例展示"
+              "src": "/imgs/touch/knowledge-reuse.svg",
+              "alt": "内容再利用"
             },
-            "group": "ai-music"
-          },
-          {
-            "title": "示例构建器",
-            "description": "AI 落地页构建器",
-            "url": "https://example.com/builder",
-            "target": "_blank",
-            "image": {
-              "src": "/imgs/cases/6.png",
-              "alt": "案例展示"
-            },
-            "group": "ai-coding"
-          },
-          {
-            "title": "示例动效",
-            "description": "AI 视频生成器",
-            "url": "https://example.com/motion",
-            "target": "_blank",
-            "image": {
-              "src": "/imgs/cases/8.png",
-              "alt": "案例展示"
-            },
-            "group": "ai-video"
-          },
-          {
-            "title": "示例播客",
-            "description": "AI 播客生成器",
-            "url": "https://example.com/podcast",
-            "target": "_blank",
-            "image": {
-              "src": "/imgs/cases/9.png",
-              "alt": "案例展示"
-            },
-            "group": "ai-audio"
+            "group": "knowledge"
           }
         ]
       }

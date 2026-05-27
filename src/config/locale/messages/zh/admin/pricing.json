@@ -1,0 +1,130 @@
+{
+  "fields": {
+    "product_id": "产品 ID",
+    "title": "套餐名称",
+    "group": "分组",
+    "interval": "周期",
+    "amount": "现价",
+    "original_amount": "原价",
+    "credits": "积分",
+    "valid_days": "有效期",
+    "providers": "支付渠道",
+    "featured": "推荐",
+    "enabled": "启用状态",
+    "sort": "排序",
+    "updated_at": "更新时间",
+    "locale_status": "文案状态",
+    "amount_yuan": "现价（元）",
+    "original_amount_yuan": "原价（元）",
+    "payment_product_id": "支付商品 ID"
+  },
+  "list": {
+    "title": "套餐管理",
+    "description": "统一管理公开价格页和 checkout 使用的套餐运营字段，并查看中英文套餐文案是否完整。",
+    "crumbs": {
+      "admin": "管理后台",
+      "pricing": "套餐管理"
+    },
+    "buttons": {
+      "edit": "编辑套餐",
+      "add": "新增套餐",
+      "delete": "归档套餐"
+    },
+    "views": {
+      "active": "生效套餐",
+      "archived": "已归档"
+    },
+    "empty_message": "暂无套餐数据"
+  },
+  "copy": {
+    "title": "价格页文案",
+    "description": "这里管理价格页顶部的标题、说明和按次/包月/包年分组文案，让运营可以脱离代码调整页面表达。",
+    "buttons": {
+      "submit": "保存页面文案"
+    },
+    "fields": {
+      "section_title_zh": "中文页面标题",
+      "section_description_zh": "中文页面说明",
+      "group_one_time_title_zh": "中文按次分组标题",
+      "group_monthly_title_zh": "中文包月分组标题",
+      "group_monthly_label_zh": "中文包月分组标签",
+      "group_yearly_title_zh": "中文包年分组标题",
+      "section_title_en": "English Page Title",
+      "section_description_en": "English Page Description",
+      "group_one_time_title_en": "English One-Time Group Title",
+      "group_monthly_title_en": "English Monthly Group Title",
+      "group_monthly_label_en": "English Monthly Group Label",
+      "group_yearly_title_en": "English Yearly Group Title"
+    }
+  },
+  "edit": {
+    "title": "编辑套餐",
+    "description": "这里管理金额、积分、启用状态、排序和支付映射，同时可直接维护中英文套餐文案。",
+    "crumbs": {
+      "admin": "管理后台",
+      "pricing": "套餐管理",
+      "edit": "编辑套餐"
+    },
+    "buttons": {
+      "submit": "保存套餐"
+    }
+  },
+  "add": {
+    "title": "新增套餐",
+    "description": "先定义 product_id、价格、积分和文案，再让价格页与 checkout 共享同一套套餐数据。",
+    "crumbs": {
+      "admin": "管理后台",
+      "pricing": "套餐管理",
+      "add": "新增套餐"
+    },
+    "buttons": {
+      "submit": "创建套餐"
+    }
+  },
+  "delete": {
+    "title": "归档套餐",
+    "description": "归档后，这条套餐会从价格页和 checkout 中隐藏，但历史订单和 product_id 记录会保留。",
+    "crumbs": {
+      "admin": "管理后台",
+      "pricing": "套餐管理",
+      "delete": "归档套餐"
+    },
+    "buttons": {
+      "submit": "确认归档"
+    },
+    "fields": {
+      "confirm": "输入产品 ID 以确认删除"
+    }
+  },
+  "options": {
+    "group": {
+      "one-time": "按次使用",
+      "monthly": "包月",
+      "yearly": "包年"
+    },
+    "interval": {
+      "one-time": "一次性",
+      "month": "每月",
+      "year": "每年"
+    },
+    "status": {
+      "enabled": "已启用",
+      "disabled": "已停用"
+    },
+    "featured": {
+      "yes": "推荐",
+      "no": "普通"
+    },
+    "locale_status": {
+      "complete": "已完整",
+      "missing_zh": "缺少中文",
+      "missing_en": "缺少英文",
+      "missing_both": "双语缺失"
+    }
+  },
+  "tips": {
+    "product_id": "用于价格页、支付和订阅关联，建议保持稳定。",
+    "payment_product_id": "如果支付渠道需要固定商品 ID，可在这里直接绑定。",
+    "payment_providers": "不勾选时，价格页将允许所有已启用的支付渠道。"
+  }
+}

@@ -1,0 +1,17 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" rx="36" fill="#F8FAFC"/>
+  <rect x="74" y="84" width="1132" height="632" rx="30" fill="white"/>
+  <text x="118" y="166" fill="#0F172A" font-size="44" font-weight="700" font-family="Inter, system-ui, sans-serif">热点采集后台</text>
+  <text x="118" y="214" fill="#64748B" font-size="22" font-family="Inter, system-ui, sans-serif">看 source 健康度、失败优先视图、运行审计与 collector 事件</text>
+  <rect x="118" y="270" width="460" height="344" rx="24" fill="#0F172A"/>
+  <text x="154" y="328" fill="#F8FAFC" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">Hot Sources</text>
+  <text x="154" y="382" fill="#CBD5E1" font-size="18" font-family="Inter, system-ui, sans-serif">openai-news-rss · Healthy</text>
+  <text x="154" y="426" fill="#FCA5A5" font-size="18" font-family="Inter, system-ui, sans-serif">google-blog-ai-rss · Failed</text>
+  <text x="154" y="470" fill="#CBD5E1" font-size="18" font-family="Inter, system-ui, sans-serif">vercel-news-rss · Healthy</text>
+  <text x="154" y="532" fill="#94A3B8" font-size="17" font-family="Inter, system-ui, sans-serif">失败优先视图让需要排查的 source 自动排到最前。</text>
+  <rect x="640" y="270" width="468" height="344" rx="24" fill="#EEF2FF"/>
+  <text x="682" y="328" fill="#1E293B" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">Run Audit</text>
+  <text x="682" y="382" fill="#1E293B" font-size="18" font-family="Inter, system-ui, sans-serif">requested=19 · succeeded=19 · failed=0</text>
+  <text x="682" y="430" fill="#475569" font-size="18" font-family="JetBrains Mono, ui-monospace, monospace">discover_candidates → hydrate → normalize → persist</text>
+  <text x="682" y="520" fill="#64748B" font-size="17" font-family="Inter, system-ui, sans-serif">collector 的逐节点事件会同步到 touch 自己的审计表。</text>
+</svg>

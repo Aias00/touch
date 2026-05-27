@@ -3,29 +3,31 @@
   "nav": {
     "items": [
       {
-        "title": "AI 任务",
-        "url": "/activity/ai-tasks",
-        "icon": "RiTaskLine"
-      },
-      {
-        "title": "AI 对话",
-        "url": "/activity/chats",
-        "icon": "RiChat2Line"
+        "title": "微信导出",
+        "url": "/activity/wechat-export/session",
+        "icon": "RiArticleLine",
+        "children": [
+          {
+            "title": "登录会话",
+            "url": "/activity/wechat-export/session"
+          },
+          {
+            "title": "公众号",
+            "url": "/activity/wechat-export/accounts"
+          },
+          {
+            "title": "文章",
+            "url": "/activity/wechat-export/articles"
+          },
+          {
+            "title": "任务",
+            "url": "/activity/wechat-export/tasks"
+          }
+        ]
       }
     ]
   },
   "top_nav": {
-    "items": [
-      {
-        "title": "活动",
-        "url": "/activity",
-        "icon": "Activity"
-      },
-      {
-        "title": "设置",
-        "url": "/settings",
-        "icon": "Settings"
-      }
-    ]
+    "items": []
   }
 }

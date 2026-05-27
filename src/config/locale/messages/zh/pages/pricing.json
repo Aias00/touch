@@ -1,25 +1,25 @@
 {
   "metadata": {
     "title": "价格",
-    "description": "选择方案，立即开始"
+    "description": "根据热点研究与微信公众号导出需求选择方案"
   },
   "page": {
-    "title": "模板价格",
+    "title": "价格与使用方案",
     "sections": {
       "pricing": {
         "id": "pricing",
         "title": "价格",
-        "description": "请将这里的示例套餐、价格和支付配置替换成你自己的产品方案。",
+        "description": "touch 以“热点发现 + 微信导出工作流”为核心。当前充值换算为 1 元 = 10 积分，你可以按任务量、导出频率和是否需要长期归档来选择方案。",
         "groups": [
           {
             "name": "one-time",
-            "title": "按次付费"
+            "title": "按次使用"
           },
           {
             "name": "monthly",
             "title": "包月",
             "is_featured": true,
-            "label": "立省15%"
+            "label": "推荐"
           },
           {
             "name": "yearly",
@@ -28,331 +28,286 @@
         ],
         "items": [
           {
-            "title": "入门版",
-            "description": "适合作为小型产品发布的轻量示例方案。",
+            "title": "单篇体验",
+            "description": "适合偶尔导出一两篇公众号文章，或先验证工作流是否适合自己。",
             "features_title": "包含",
             "features": [
-              "100 积分，有效期 1 个月",
-              "NextJS 项目模板",
-              "SEO 友好结构",
-              "支持 Stripe 支付",
-              "Supabase 数据存储",
-              "Google Oauth & 一键登录",
-              "多语言（i18n）支持"
+              "100 积分，有效期 30 天",
+              "单篇文章链接加入与导出",
+              "支持 html / markdown / docx / excel / json / txt",
+              "任务记录与重复下载",
+              "浏览站内热点内容"
             ],
             "interval": "one-time",
-            "amount": 9900,
-            "currency": "USD",
-            "price": "$99",
-            "original_price": "$199",
-            "currencies": [
-              {
-                "currency": "CNY",
-                "amount": 69900,
-                "price": "¥699",
-                "original_price": "¥1399",
-                "payment_providers": ["stripe"]
-              }
-            ],
+            "amount": 1000,
+            "currency": "CNY",
+            "price": "¥10",
+            "original_price": "¥15",
             "unit": "",
             "is_featured": false,
-            "tip": "一次付费，畅享无限项目部署！",
+            "tip": "适合先完成第一次接触与第一次带走。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "starter",
-            "product_name": "模板入门版",
+            "payment_providers": ["stripe"],
+            "product_name": "touch 单篇体验",
             "credits": 100,
             "valid_days": 30,
             "group": "one-time"
           },
           {
-            "title": "标准版",
-            "description": "适合作为成长型产品团队使用的平衡示例方案。",
+            "title": "专业导出",
+            "description": "适合内容运营、研究人员和重度信息整理用户的日常批量使用。",
             "label": "热门",
-            "features_title": "包含入门版功能，此外",
+            "features_title": "包含单篇体验功能，此外",
             "features": [
-              "200 积分，有效期 3 个月",
-              "支持 Vercel 或 Cloudflare 部署",
-              "自动生成隐私政策&服务条款",
-              "集成 Google Analytics",
-              "集成 Google Search Console",
-              "Discord 技术社区",
-              "首个上线项目技术支持",
-              "终身免费更新"
+              "200 积分，有效期 90 天",
+              "公众号历史文章同步",
+              "按标题 / 作者 / 公众号筛选文章",
+              "批量导出任务",
+              "导出结果保留与重复下载"
             ],
             "interval": "one-time",
-            "amount": 19900,
-            "currency": "USD",
-            "price": "$199",
-            "original_price": "$299",
-            "currencies": [
-              {
-                "currency": "CNY",
-                "amount": 139900,
-                "price": "¥1399",
-                "original_price": "¥1999",
-                "payment_providers": ["stripe"]
-              }
-            ],
+            "amount": 2000,
+            "currency": "CNY",
+            "price": "¥20",
+            "original_price": "¥30",
             "unit": "",
             "is_featured": true,
-            "tip": "一次付费，畅享无限项目部署！",
+            "tip": "适合把热点和公众号内容纳入固定工作流。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "standard",
-            "product_name": "模板标准版",
+            "payment_providers": ["stripe"],
+            "product_name": "touch 专业导出",
             "credits": 200,
             "valid_days": 90,
             "group": "one-time"
           },
           {
-            "title": "高级版",
-            "description": "适合作为高级团队与复杂工作流的扩展示例方案。",
-            "features_title": "包含标准版功能，此外",
+            "title": "团队整理",
+            "description": "适合长期归档、团队协作和更高频的信息采集任务。",
+            "features_title": "包含专业导出功能，此外",
             "features": [
-              "300 积分，有效期 1 年",
-              "内置 AI 业务功能",
-              "用户中心",
-              "积分系统",
-              "为你的 SaaS 售卖 API",
-              "后台管理系统",
-              "优先技术支持"
+              "300 积分，有效期 365 天",
+              "更适合团队共享归档结果",
+              "长期保留工作流",
+              "适合热点观察 + 内容沉淀双场景",
+              "优先支持后续增强数据工作流接入"
             ],
             "interval": "one-time",
-            "amount": 29900,
-            "currency": "USD",
-            "price": "$299",
-            "original_price": "$399",
-            "currencies": [
-              {
-                "currency": "CNY",
-                "amount": 199900,
-                "price": "¥1999",
-                "original_price": "¥2799",
-                "payment_providers": ["stripe", "creem"]
-              }
-            ],
+            "amount": 3000,
+            "currency": "CNY",
+            "price": "¥30",
+            "original_price": "¥45",
             "unit": "",
             "is_featured": false,
-            "tip": "一次付费，畅享无限项目部署！",
+            "tip": "更适合持续沉淀而不是一次性下载。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "premium",
-            "product_name": "模板高级版",
+            "payment_providers": ["stripe", "creem"],
+            "product_name": "touch 团队整理",
             "credits": 300,
             "valid_days": 365,
             "group": "one-time"
           },
           {
-            "title": "入门版",
-            "description": "适合作为小型产品发布的轻量示例方案。",
+            "title": "观察版",
+            "description": "适合每月固定追踪热点，并按需导出少量内容。",
             "features_title": "包含",
             "features": [
-              "100 积分，有效期 1 个月",
-              "NextJS 项目模板",
-              "SEO 友好结构",
-              "支持 Stripe 支付",
-              "Supabase 数据存储",
-              "Google Oauth & 一键登录",
-              "多语言（i18n）支持"
+              "100 积分 / 月",
+              "热点内容浏览",
+              "单篇链接导出",
+              "基础多格式导出",
+              "任务记录留存"
             ],
             "interval": "month",
-            "amount": 8900,
-            "currency": "USD",
-            "price": "$89",
-            "original_price": "$99",
+            "amount": 800,
+            "currency": "CNY",
+            "price": "¥8",
+            "original_price": "¥10",
             "unit": "/ 月",
             "is_featured": false,
-            "tip": "按月付费，畅享无限项目部署！",
+            "tip": "适合轻量跟踪与偶发导出。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "starter-monthly",
-            "product_name": "模板入门版包月",
+            "product_name": "touch 观察版（月付）",
             "credits": 100,
             "valid_days": 30,
             "group": "monthly",
-            "plan_name": "入门版"
+            "plan_name": "观察版"
           },
           {
-            "title": "标准版",
-            "description": "适合作为成长型产品团队使用的平衡示例方案。",
-            "label": "热门",
-            "features_title": "包含入门版功能，此外",
+            "title": "专业版",
+            "description": "适合每月稳定同步公众号并做研究、归档和导出。",
+            "label": "推荐",
+            "features_title": "包含观察版功能，此外",
             "features": [
-              "200 积分，有效期 1 个月",
-              "支持 Vercel 或 Cloudflare 部署",
-              "自动生成隐私政策&服务条款",
-              "集成 Google Analytics",
-              "集成 Google Search Console",
-              "Discord 技术社区",
-              "首个上线项目技术支持",
-              "终身免费更新"
+              "200 积分 / 月",
+              "公众号历史同步",
+              "搜索与筛选工作流",
+              "批量导出任务",
+              "更适合内容团队协作"
             ],
             "interval": "month",
-            "amount": 16900,
-            "currency": "USD",
-            "price": "$169",
-            "original_price": "$199",
+            "amount": 1600,
+            "currency": "CNY",
+            "price": "¥16",
+            "original_price": "¥20",
             "unit": "/ 月",
             "is_featured": true,
-            "tip": "按月付费，极速上线你的 SaaS 项目。",
+            "tip": "适合把 touch 作为日常信息工作台。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "standard-monthly",
-            "product_name": "模板标准版包月",
+            "product_name": "touch 专业版（月付）",
             "credits": 200,
             "valid_days": 30,
             "group": "monthly",
-            "plan_name": "标准版"
+            "plan_name": "专业版"
           },
           {
-            "title": "高级版",
-            "description": "适合作为高级团队与复杂工作流的扩展示例方案。",
-            "features_title": "包含标准版功能，此外",
+            "title": "团队版",
+            "description": "适合团队连续处理热点、公众号文章和内部知识沉淀。",
+            "features_title": "包含专业版功能，此外",
             "features": [
-              "300 积分，有效期 1 个月",
-              "内置 AI 业务功能",
-              "用户中心",
-              "积分系统",
-              "为你的 SaaS 售卖 API",
-              "后台管理系统",
-              "优先技术支持"
+              "300 积分 / 月",
+              "更适合高频导出",
+              "支持团队级归档节奏",
+              "适合沉淀选题与研究资料",
+              "优先承接后续增强数据能力"
             ],
             "interval": "month",
-            "amount": 24900,
-            "currency": "USD",
-            "price": "$249",
-            "original_price": "$299",
+            "amount": 2400,
+            "currency": "CNY",
+            "price": "¥24",
+            "original_price": "¥30",
             "unit": "/ 月",
             "is_featured": false,
-            "tip": "按月付费，助你交付任何 AI SaaS 项目。",
+            "tip": "适合稳定、高频、多人协作使用。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "premium-monthly",
-            "product_name": "模板高级版包月",
+            "product_name": "touch 团队版（月付）",
             "credits": 300,
             "valid_days": 30,
             "group": "monthly",
-            "plan_name": "高级版"
+            "plan_name": "团队版"
           },
           {
-            "title": "入门版",
-            "description": "适合作为小型产品发布的轻量示例方案。",
+            "title": "观察版",
+            "description": "适合长期轻量使用，用更低的频率稳定保留导出能力。",
             "features_title": "包含",
             "features": [
-              "100 积分，有效期 1 年",
-              "NextJS 项目模板",
-              "SEO 友好结构",
-              "支持 Stripe 支付",
-              "Supabase 数据存储",
-              "Google Oauth & 一键登录",
-              "多语言（i18n）支持"
+              "1200 积分 / 年",
+              "热点浏览与单篇导出",
+              "多格式导出",
+              "长期保留使用习惯",
+              "适合个人长期订阅"
             ],
             "interval": "year",
-            "amount": 82800,
-            "currency": "USD",
-            "price": "$69",
-            "original_price": "$89",
-            "unit": "/ 月",
+            "amount": 12000,
+            "currency": "CNY",
+            "price": "¥120",
+            "original_price": "¥180",
+            "unit": "/ 年",
             "is_featured": false,
-            "tip": "按年付费，畅享无限项目部署！",
+            "tip": "适合长期观察，不求高频批量。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "starter-yearly",
-            "product_name": "模板入门版包年",
+            "product_name": "touch 观察版（年付）",
             "credits": 1200,
             "valid_days": 365,
             "group": "yearly",
-            "plan_name": "入门版"
+            "plan_name": "观察版"
           },
           {
-            "title": "标准版",
-            "description": "适合作为成长型产品团队使用的平衡示例方案。",
-            "label": "热门",
-            "features_title": "包含入门版功能，此外",
+            "title": "专业版",
+            "description": "适合把热点跟踪与公众号内容采集长期纳入固定研究流程。",
+            "label": "推荐",
+            "features_title": "包含观察版功能，此外",
             "features": [
-              "200 积分，有效期 1 年",
-              "支持 Vercel 或 Cloudflare 部署",
-              "自动生成隐私政策&服务条款",
-              "集成 Google Analytics",
-              "集成 Google Search Console",
-              "Discord 技术社区",
-              "首个上线项目技术支持",
-              "终身免费更新"
+              "2400 积分 / 年",
+              "公众号历史同步",
+              "批量筛选与导出",
+              "更适合持续归档",
+              "比月付更适合长期稳定使用"
             ],
             "interval": "year",
-            "amount": 154800,
-            "currency": "USD",
-            "price": "$129",
-            "original_price": "$169",
-            "unit": "/ 月",
+            "amount": 24000,
+            "currency": "CNY",
+            "price": "¥240",
+            "original_price": "¥360",
+            "unit": "/ 年",
             "is_featured": true,
-            "tip": "按年付费，极速上线你的 SaaS 项目。",
+            "tip": "适合把 touch 作为固定的研究与内容工具。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "standard-yearly",
-            "product_name": "模板标准版包年",
+            "product_name": "touch 专业版（年付）",
             "credits": 2400,
             "valid_days": 365,
             "group": "yearly",
-            "plan_name": "标准版"
+            "plan_name": "专业版"
           },
           {
-            "title": "高级版",
-            "description": "适合作为高级团队与复杂工作流的扩展示例方案。",
-            "features_title": "包含标准版功能，此外",
+            "title": "团队版",
+            "description": "适合团队长期沉淀信息资产与热点资料库。",
+            "features_title": "包含专业版功能，此外",
             "features": [
-              "300 积分，有效期 1 年",
-              "内置 AI 业务功能",
-              "用户中心",
-              "积分系统",
-              "为你的 SaaS 售卖 API",
-              "后台管理系统",
-              "优先技术支持"
+              "3600 积分 / 年",
+              "更适合团队级任务量",
+              "长期归档与复用",
+              "适合构建内部资料池",
+              "优先匹配后续增强导出能力"
             ],
             "interval": "year",
-            "amount": 226800,
-            "currency": "USD",
-            "price": "$189",
-            "original_price": "$249",
-            "unit": "/ 月",
+            "amount": 36000,
+            "currency": "CNY",
+            "price": "¥360",
+            "original_price": "¥540",
+            "unit": "/ 年",
             "is_featured": false,
-            "tip": "按年付费，助你交付任何 AI SaaS 项目。",
+            "tip": "适合内容团队和研究团队长期使用。",
             "button": {
               "title": "选择方案",
-              "url": "/#pricing",
+              "url": "/pricing",
               "icon": "RiFlashlightFill"
             },
             "product_id": "premium-yearly",
-            "product_name": "模板高级版包年",
+            "product_name": "touch 团队版（年付）",
             "credits": 3600,
             "valid_days": 365,
             "group": "yearly",
-            "plan_name": "高级版"
+            "plan_name": "团队版"
           }
         ]
       }

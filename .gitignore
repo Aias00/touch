@@ -67,3 +67,13 @@ src/config/db/migrations*
 .omx/
 .playwright-mcp/
 data/
+.logs/
+.tmp/
+docs-touch-branding.png
+hot-page.md
+test-export.docx
+tmp_*.md
+tools/wxdown-service/.venv/
+tools/wxdown-service/resources/data/
+tools/wxdown-service/resources/logs/
+tools/wxdown-service/snapshot.png

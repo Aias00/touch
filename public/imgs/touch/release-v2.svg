@@ -1,0 +1,11 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" rx="36" fill="#EEF2FF"/>
+  <rect x="80" y="80" width="1440" height="740" rx="32" fill="white"/>
+  <text x="120" y="170" fill="#4338CA" font-size="28" font-weight="700" font-family="Inter, system-ui, sans-serif">touch / 2.0.0</text>
+  <text x="120" y="272" fill="#0F172A" font-size="88" font-weight="760" font-family="JetBrains Mono, ui-monospace, monospace">把 hot collector</text>
+  <text x="120" y="372" fill="#0F172A" font-size="88" font-weight="760" font-family="JetBrains Mono, ui-monospace, monospace">接进 touch 后台</text>
+  <text x="124" y="470" fill="#64748B" font-size="34" font-family="Inter, system-ui, sans-serif">Collector API · Run audit · Source health · Failure-first views</text>
+  <rect x="120" y="560" width="560" height="160" rx="28" fill="#0F172A"/>
+  <text x="156" y="624" fill="#F8FAFC" font-size="26" font-weight="700" font-family="Inter, system-ui, sans-serif">Phase focus</text>
+  <text x="156" y="674" fill="#CBD5E1" font-size="20" font-family="Inter, system-ui, sans-serif">热点不只是展示，还要能追踪、审计和复盘。</text>
+</svg>

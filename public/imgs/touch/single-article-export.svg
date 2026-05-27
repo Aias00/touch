@@ -1,0 +1,28 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" rx="36" fill="url(#bgB)"/>
+  <rect x="72" y="92" width="1136" height="616" rx="30" fill="white"/>
+  <text x="118" y="174" fill="#0F172A" font-size="44" font-weight="700" font-family="Inter, system-ui, sans-serif">单篇文章快速导出</text>
+  <text x="118" y="222" fill="#64748B" font-size="22" font-family="Inter, system-ui, sans-serif">粘贴公众号链接，直接进入任务化导出流程</text>
+  <rect x="118" y="276" width="720" height="82" rx="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="152" y="328" fill="#475569" font-size="24" font-family="JetBrains Mono, ui-monospace, monospace">https://mp.weixin.qq.com/s/...</text>
+  <rect x="866" y="276" width="214" height="82" rx="20" fill="#6366F1"/>
+  <text x="922" y="328" fill="white" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">加入链接</text>
+  <rect x="118" y="410" width="468" height="224" rx="24" fill="#0F172A"/>
+  <text x="154" y="470" fill="#F8FAFC" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">列表预览</text>
+  <text x="154" y="524" fill="#CBD5E1" font-size="19" font-family="Inter, system-ui, sans-serif">公众号昵称、标题、作者、发布时间自动补齐</text>
+  <text x="154" y="564" fill="#94A3B8" font-size="17" font-family="Inter, system-ui, sans-serif">无需先同步整号，也能快速把一篇文章带走。</text>
+  <rect x="640" y="410" width="440" height="224" rx="24" fill="#EEF2FF"/>
+  <text x="682" y="470" fill="#1E293B" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">导出格式</text>
+  <g fill="#4338CA">
+    <rect x="682" y="510" width="98" height="42" rx="14"/><rect x="794" y="510" width="138" height="42" rx="14"/><rect x="948" y="510" width="90" height="42" rx="14"/>
+  </g>
+  <text x="714" y="538" fill="white" font-size="18" font-family="Inter, system-ui, sans-serif">HTML</text>
+  <text x="827" y="538" fill="white" font-size="18" font-family="Inter, system-ui, sans-serif">Markdown</text>
+  <text x="978" y="538" fill="white" font-size="18" font-family="Inter, system-ui, sans-serif">DOCX</text>
+</svg>

@@ -8,7 +8,7 @@
     "action": "操作"
   },
   "list": {
-    "title": "AI 对话",
+    "title": "工作线程",
     "tabs": {
       "all": "全部",
       "pending": "待处理",
@@ -16,9 +16,9 @@
       "failed": "失败"
     },
     "buttons": {
-      "view": "查看对话",
-      "new": "新建对话"
+      "view": "查看线程",
+      "new": "新建线程"
     },
-    "empty_message": "无对话记录"
+    "empty_message": "暂无工作线程"
   }
 }

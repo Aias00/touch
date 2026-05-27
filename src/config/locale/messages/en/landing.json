@@ -2,10 +2,10 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Your App Name",
+      "title": "touch",
       "logo": {
-        "src": "/logo.png",
-        "alt": "Your App Name",
+        "src": "/logo.svg",
+        "alt": "touch",
         "width": 100,
         "height": 100
       },
@@ -14,74 +14,19 @@
     "nav": {
       "items": [
         {
-          "title": "Features",
-          "url": "/#features",
-          "icon": "Sparkles"
+          "title": "Hot Topics",
+          "url": "/hot",
+          "icon": "Newspaper"
         },
         {
-          "title": "Showcases",
-          "url": "/showcases",
-          "icon": "Box"
+          "title": "WeChat Export",
+          "url": "/activity",
+          "icon": "FileText"
         },
         {
           "title": "Pricing",
           "url": "/pricing",
           "icon": "DollarSign"
-        },
-        {
-          "title": "AI",
-          "icon": "RiRobot2Line",
-          "children": [
-            {
-              "title": "AI Image Generator",
-              "description": "Use AI to generate images",
-              "url": "/ai-image-generator",
-              "icon": "RiImage2Line"
-            },
-            {
-              "title": "AI Music Generator",
-              "description": "Use AI to generate music",
-              "url": "/ai-music-generator",
-              "icon": "RiMusic2Line"
-            },
-            {
-              "title": "AI Video Generator",
-              "description": "Use AI to generate videos",
-              "url": "/ai-video-generator",
-              "icon": "RiVideoLine"
-            },
-            {
-              "title": "AI Chatbot",
-              "description": "Chat with AI chatbot",
-              "url": "/chat",
-              "icon": "RiMessage2Line"
-            }
-          ]
-        },
-        {
-          "title": "Content",
-          "icon": "FileText",
-          "children": [
-            {
-              "title": "Blog",
-              "description": "Read Blog Posts",
-              "url": "/blog",
-              "icon": "Newspaper"
-            },
-            {
-              "title": "Updates",
-              "description": "Read Update Logs",
-              "url": "/updates",
-              "icon": "Clock"
-            },
-            {
-              "title": "Docs",
-              "description": "Read Documentation",
-              "url": "/docs",
-              "target": "_blank",
-              "icon": "BookOpenText"
-            }
-          ]
         }
       ]
     },
@@ -97,45 +42,47 @@
           "icon": "CreditCard"
         },
         {
-          "title": "Activity",
+          "title": "Settings",
+          "url": "/settings",
+          "icon": "Settings"
+        },
+        {
+          "title": "WeChat Export",
           "url": "/activity",
-          "icon": "Activity"
+          "icon": "FileText"
         }
       ]
     },
     "show_sign": true,
     "show_theme": true,
-    "show_locale": true,
-    "topbanner": {
-      "text": "This repository is a starter template. Replace the demo copy, pricing, legal pages, and external links before launch."
-    }
+    "show_locale": true
   },
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Your App Name",
-      "description": "A reusable Next.js template for AI SaaS products. Replace this copy, links, and assets before launch.",
+      "title": "touch",
+      "description": "The place for first contact with important topics. Collect timely signals, and capture, organize, and export WeChat public-account articles into reusable files.",
       "logo": {
-        "src": "/logo.png",
-        "alt": "Your App Name",
-        "width": 1024,
-        "height": 1024
+        "src": "/logo.svg",
+        "alt": "touch",
+        "width": 100,
+        "height": 100
       },
       "url": "/"
     },
     "nav": {
       "items": [
         {
-          "title": "About",
+          "title": "Workflows",
           "children": [
             {
-              "title": "Features",
-              "url": "/#features",
+              "title": "Hot Topics",
+              "url": "/hot",
               "target": "_self"
             },
             {
-              "title": "Showcases",
-              "url": "/showcases",
+              "title": "WeChat Export",
+              "url": "/activity",
               "target": "_self"
             },
             {
@@ -146,74 +93,49 @@
           ]
         },
         {
-          "title": "Resources",
+          "title": "Insights",
           "children": [
             {
-              "title": "Documents",
+              "title": "Help Center",
               "url": "/docs",
               "target": "_self"
             },
             {
-              "title": "Blog",
-              "url": "/blog",
+              "title": "Hot Topics",
+              "url": "/hot",
               "target": "_self"
             },
             {
-              "title": "Chat",
-              "url": "/chat",
+              "title": "Product Journal",
+              "url": "/updates",
               "target": "_self"
             }
           ]
         },
         {
-          "title": "Template Links",
+          "title": "Legal & Help",
           "children": [
             {
-              "title": "Documentation",
+              "title": "Docs",
               "url": "/docs",
               "target": "_self"
             },
             {
-              "title": "Repository",
-              "url": "https://github.com/your-org/your-repo",
-              "target": "_blank"
+              "title": "Privacy Policy",
+              "url": "/privacy-policy",
+              "target": "_self"
             },
             {
-              "title": "Support",
-              "url": "mailto:support@your-domain.com",
-              "target": "_blank"
+              "title": "Terms of Service",
+              "url": "/terms-of-service",
+              "target": "_self"
             }
           ]
         }
       ]
     },
     "social": {
-      "items": [
-        {
-          "title": "X",
-          "icon": "RiTwitterXFill",
-          "url": "https://x.com/your-handle",
-          "target": "_blank"
-        },
-        {
-          "title": "Github",
-          "icon": "Github",
-          "url": "https://github.com/your-org/your-repo",
-          "target": "_blank"
-        },
-        {
-          "title": "Discord",
-          "icon": "RiDiscordFill",
-          "url": "https://discord.gg/your-community",
-          "target": "_blank"
-        },
-        {
-          "title": "Email",
-          "icon": "Mail",
-          "url": "mailto:support@your-domain.com",
-          "target": "_self"
-        }
-      ]
+      "items": []
     },
     "agreement": {
       "items": [

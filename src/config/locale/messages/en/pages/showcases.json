@@ -1,148 +1,88 @@
 {
   "metadata": {
-    "title": "Showcases",
-    "description": "Example projects built from this template"
+    "title": "Workflows",
+    "description": "Practical touch workflows across topic discovery, WeChat export, archiving, and research operations."
   },
   "page": {
-    "title": "Showcases",
+    "title": "Workflows",
     "sections": {
       "showcases": {
         "id": "showcases",
-        "title": "AI SaaS products built from this template",
-        "description": "Replace these examples with your own product gallery or customer case studies.",
+        "title": "How people actually use touch",
+        "description": "These are product use cases built around signal discovery and WeChat article export, not generic template demos.",
         "groups": [
-          {
-            "name": "all",
-            "title": "All"
-          },
-          {
-            "name": "ai-chatbot",
-            "title": "AI Chatbot"
-          },
-          {
-            "name": "ai-image",
-            "title": "AI Image"
-          },
-          {
-            "name": "ai-video",
-            "title": "AI Video"
-          },
-          {
-            "name": "ai-audio",
-            "title": "AI Audio"
-          },
-          {
-            "name": "ai-music",
-            "title": "AI Music"
-          },
-          {
-            "name": "ai-coding",
-            "title": "AI Coding"
-          },
-          {
-            "name": "other",
-            "title": "Other"
-          }
+          { "name": "all", "title": "All" },
+          { "name": "research", "title": "Research" },
+          { "name": "operations", "title": "Operations" },
+          { "name": "knowledge", "title": "Knowledge" },
+          { "name": "team", "title": "Team" }
         ],
         "items": [
           {
-            "title": "Example Assistant",
-            "description": "AI knowledge assistant",
-            "url": "https://example.com/assistant",
-            "target": "_blank",
+            "title": "Hot topic desk",
+            "description": "Discover signals first, then move into structured analysis.",
+            "url": "/hot",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/7.png",
-              "alt": "showcases"
+              "src": "/imgs/touch/hot-topic-desk.svg",
+              "alt": "hot topic desk"
             },
-            "group": "ai-chatbot"
+            "group": "research"
           },
           {
-            "title": "Example Studio",
-            "description": "AI image workspace",
-            "url": "https://example.com/studio",
-            "target": "_blank",
+            "title": "Single-article export",
+            "description": "Paste one WeChat article link and export it quickly.",
+            "url": "/activity/wechat-export/articles",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/5.png",
-              "alt": "showcases"
+              "src": "/imgs/touch/single-article-export.svg",
+              "alt": "single article export"
             },
-            "group": "ai-image"
+            "group": "operations"
           },
           {
-            "title": "Example Canvas",
-            "description": "AI visual generator",
-            "url": "https://example.com/canvas",
-            "target": "_blank",
+            "title": "Public-account history sync",
+            "description": "Collect article history in batches for long-term archiving.",
+            "url": "/activity/wechat-export/accounts",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/1.png",
-              "alt": "showcases"
+              "src": "/imgs/touch/history-sync.svg",
+              "alt": "history sync"
             },
-            "group": "ai-image"
+            "group": "knowledge"
           },
           {
-            "title": "Example Creator",
-            "description": "AI asset generator",
-            "url": "https://example.com/creator",
-            "target": "_blank",
+            "title": "Export task center",
+            "description": "Track HTML, Markdown, DOCX, Excel, and related export artifacts in one place.",
+            "url": "/activity/wechat-export/tasks",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/2.png",
-              "alt": "showcases"
+              "src": "/imgs/touch/task-center.svg",
+              "alt": "task center"
             },
-            "group": "ai-image"
+            "group": "team"
           },
           {
-            "title": "Example Hub",
-            "description": "Prompt and workflow directory",
-            "url": "https://example.com/hub",
-            "target": "_blank",
+            "title": "Collector operations",
+            "description": "Inspect source health, run records, and audit trails for hotspot collection.",
+            "url": "/admin/hot/sources",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/3.png",
-              "alt": "showcases"
+              "src": "/imgs/touch/collector-ops.svg",
+              "alt": "collector operations"
             },
-            "group": "other"
+            "group": "research"
           },
           {
-            "title": "Example Audio",
-            "description": "AI music experience",
-            "url": "https://example.com/audio",
-            "target": "_blank",
+            "title": "Knowledge reuse workflow",
+            "description": "Move exported content into notes, briefs, and downstream writing systems.",
+            "url": "/docs",
+            "target": "_self",
             "image": {
-              "src": "/imgs/cases/4.png",
-              "alt": "showcases"
+              "src": "/imgs/touch/knowledge-reuse.svg",
+              "alt": "knowledge reuse workflow"
             },
-            "group": "ai-music"
-          },
-          {
-            "title": "Example Builder",
-            "description": "AI landing page builder",
-            "url": "https://example.com/builder",
-            "target": "_blank",
-            "image": {
-              "src": "/imgs/cases/6.png",
-              "alt": "showcases"
-            },
-            "group": "ai-coding"
-          },
-          {
-            "title": "Example Motion",
-            "description": "AI video generator",
-            "url": "https://example.com/motion",
-            "target": "_blank",
-            "image": {
-              "src": "/imgs/cases/8.png",
-              "alt": "showcases"
-            },
-            "group": "ai-video"
-          },
-          {
-            "title": "Example Podcast",
-            "description": "AI podcast generator",
-            "url": "https://example.com/podcast",
-            "target": "_blank",
-            "image": {
-              "src": "/imgs/cases/9.png",
-              "alt": "showcases"
-            },
-            "group": "ai-audio"
+            "group": "knowledge"
           }
         ]
       }

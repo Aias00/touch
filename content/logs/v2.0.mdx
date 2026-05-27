@@ -1,52 +1,42 @@
 ---
-title: 'Template v2.0 Released'
-description: 'Second major release with expanded systems and Next.js 16 support'
-date: '2025-11-11'
-tags: ['Template', 'Next.js 16', 'AI SaaS', 'Release']
+title: 'Collector integration and audit visibility'
+description: 'The second major milestone wired hot collection into touch and added source/run audit visibility.'
+date: '2026-05-27'
+tags: ['touch', 'collector', 'audit', 'release']
 version: '2.0.0'
 ---
 
-![Template v2.0 preview](/imgs/features/admin-settings.png)
+![collector integration preview](/imgs/touch/release-v2.svg)
 
-Version 2.0 moves the starter to `Next.js 16` and expands the product surface so teams can start from a more complete AI SaaS foundation while still trimming what they do not need.
+At this stage, `touch` stopped being a frontend that only reads static topic snapshots. It began consuming the `hot` collector backend as an internal capability.
 
 <Accordion type="multiple" className="not-prose w-full">
-    <AccordionItem value="features">
-        <AccordionTrigger>Main Template Systems</AccordionTrigger>
+    <AccordionItem value="collector">
+        <AccordionTrigger>Collector integration</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
         <ul className="list-disc space-y-2 pl-4">
-            <li>Core systems: admin dashboard, user console, landing pages</li>
-            <li>Core modules: database, content management, i18n, access control</li>
-            <li>Extension modules: authentication, payments, storage, analytics, ads, affiliate, AI</li>
-            <li>Theme system: typography, layout, blocks, and components</li>
-            <li>Configuration system: visual settings, code config, and environment variables</li>
-            <li>Content management: categories, posts, pages, and release notes</li>
+            <li>Prefer the Python collector’s `/api/feed` over local snapshot files</li>
+            <li>Optionally trigger collection directly from touch before importing results</li>
+            <li>Persist collected topic items inside touch’s own database</li>
         </ul>
         </AccordionContent>
     </AccordionItem>
 
-    <AccordionItem value="performance">
-        <AccordionTrigger>What Changed in v2.0</AccordionTrigger>
+    <AccordionItem value="audit">
+        <AccordionTrigger>Run and source audit visibility</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
         <ul className="list-disc space-y-2 pl-4">
-            <li>Moved to Better Auth for broader authentication support</li>
-            <li>Upgraded to Next.js 16 for faster local development and lower memory overhead</li>
-            <li>Refined the admin dashboard structure and UI baseline</li>
-            <li>Expanded visual configuration support</li>
-            <li>Added RBAC foundations</li>
-            <li>Extended content management coverage</li>
+            <li>`/admin/hot/sources` now exposes source health and failure-priority views</li>
+            <li>`/admin/hot/runs` shows import summaries and collector trigger results</li>
+            <li>Audit detail pages expose synced collector events for both runs and sources</li>
         </ul>
         </AccordionContent>
     </AccordionItem>
 
 </Accordion>
 
-> Quick Start
+> Focus
 
-```bash
-pnpm install
-pnpm db:push
-pnpm dev
-```
+It is not enough to discover signals. The pipeline must also be observable, debuggable, and reusable.
 
-[Review the template docs](/docs)
+[Read the docs](/docs)

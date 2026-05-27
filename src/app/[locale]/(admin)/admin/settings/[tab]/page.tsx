@@ -104,7 +104,11 @@ export default async function SettingsPage({
     <>
       <Header crumbs={crumbs} />
       <Main>
-        <MainHeader title={t('edit.title')} tabs={tabs} />
+        <MainHeader
+          title={t('edit.title')}
+          description={t('edit.description')}
+          tabs={tabs}
+        />
         {forms.map((form) => (
           <FormCard
             key={form.title}

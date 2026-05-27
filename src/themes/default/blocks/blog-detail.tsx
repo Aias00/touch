@@ -13,11 +13,14 @@ import '@/config/style/docs.css';
 
 export function BlogDetail({ post }: { post: PostType }) {
   const t = useTranslations('pages.blog.messages');
+  const detailUrl = post.url || '/blog';
+  const segments = detailUrl.split('/').filter(Boolean);
+  const listBaseUrl = segments.length > 0 ? `/${segments[0]}` : '/blog';
 
   const crumbItems: NavItem[] = [
     {
       title: t('crumb'),
-      url: '/blog',
+      url: listBaseUrl,
       icon: 'Newspaper',
       is_active: false,
     },
@@ -53,6 +56,11 @@ export function BlogDetail({ post }: { post: PostType }) {
               <h1 className="text-foreground mx-auto mb-4 w-full text-3xl font-bold md:max-w-4xl md:text-4xl">
                 {post.title}
               </h1>
+              {post.description ? (
+                <p className="text-muted-foreground mx-auto mb-6 max-w-3xl text-balance text-base md:text-lg">
+                  {post.description}
+                </p>
+              ) : null}
               <div className="text-muted-foreground text-md mb-8 flex items-center justify-center gap-4">
                 {post.created_at && (
                   <div className="text-muted-foreground text-md mb-8 flex items-center justify-center gap-2">
@@ -81,6 +89,16 @@ export function BlogDetail({ post }: { post: PostType }) {
               {/* Main Content - Center */}
               <div className={getMainColSpan()}>
                 <article className="p-0">
+                  {post.description ? (
+                    <div className="bg-muted/30 mb-8 rounded-lg p-5">
+                      <h2 className="text-foreground mb-2 text-sm font-semibold">
+                        {t('summary')}
+                      </h2>
+                      <p className="text-muted-foreground text-sm leading-7 md:text-base">
+                        {post.description}
+                      </p>
+                    </div>
+                  ) : null}
                   {post.body ? (
                     <div className="docs text-foreground text-md space-y-4 font-normal *:leading-relaxed">
                       {post.body}
@@ -100,9 +118,13 @@ export function BlogDetail({ post }: { post: PostType }) {
                 <div className="lg:col-span-3">
                   <div className="sticky top-24">
                     <div className="bg-muted/30 rounded-lg p-6">
-                      <div className="text-center">
+                      <div className="space-y-5">
+                        <h2 className="text-foreground text-sm font-semibold">
+                          {t('info')}
+                        </h2>
+
                         {post.author_image && (
-                          <div className="ring-foreground/10 mx-auto mb-4 aspect-square size-20 overflow-hidden rounded-xl border border-transparent shadow-md ring-1 shadow-black/15">
+                          <div className="ring-foreground/10 aspect-square size-20 overflow-hidden rounded-xl border border-transparent shadow-md ring-1 shadow-black/15">
                             <img
                               src={post.author_image}
                               alt={post.author_name}
@@ -110,16 +132,29 @@ export function BlogDetail({ post }: { post: PostType }) {
                             />
                           </div>
                         )}
-                        {post.author_name && (
-                          <p className="text-foreground mb-1 text-lg font-semibold">
-                            {post.author_name}
+
+                        <div className="space-y-1">
+                          <p className="text-muted-foreground text-xs">
+                            {t('source')}
                           </p>
-                        )}
-                        {post.author_role && (
-                          <p className="text-muted-foreground mb-4 text-sm">
-                            {post.author_role}
+                          <p className="text-foreground text-base font-semibold">
+                            {post.author_name || '-'}
                           </p>
-                        )}
+                          {post.author_role ? (
+                            <p className="text-muted-foreground text-sm">
+                              {post.author_role}
+                            </p>
+                          ) : null}
+                        </div>
+
+                        <div className="space-y-1">
+                          <p className="text-muted-foreground text-xs">
+                            {t('published_at')}
+                          </p>
+                          <p className="text-foreground text-sm">
+                            {post.created_at || '-'}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>

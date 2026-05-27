@@ -14,7 +14,7 @@
   "list": {
     "title": "Roles",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "roles": "Roles"
     },
     "buttons": {
@@ -27,7 +27,7 @@
   "edit": {
     "title": "Edit Role",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "roles": "Roles",
       "edit": "Edit Role"
     },
@@ -38,7 +38,7 @@
   "edit_permissions": {
     "title": "Edit Permissions",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "roles": "Roles",
       "edit_permissions": "Edit Permissions"
     },

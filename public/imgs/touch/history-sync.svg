@@ -1,0 +1,14 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" rx="36" fill="#F8FAFC"/>
+  <rect x="84" y="84" width="1112" height="632" rx="30" fill="#FFFFFF"/>
+  <text x="126" y="170" fill="#0F172A" font-size="44" font-weight="700" font-family="Inter, system-ui, sans-serif">公众号历史同步</text>
+  <text x="126" y="218" fill="#64748B" font-size="22" font-family="Inter, system-ui, sans-serif">按账号拉取文章历史，建立自己的内容资产池</text>
+  <rect x="126" y="272" width="1028" height="82" rx="20" fill="#EEF2FF"/>
+  <text x="160" y="324" fill="#1E293B" font-size="24" font-family="Inter, system-ui, sans-serif">京东技术 · 已同步 1002 篇 · 凭证已保存</text>
+  <rect x="126" y="394" width="1028" height="248" rx="24" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="168" y="452" fill="#1E293B" font-size="24" font-weight="700" font-family="Inter, system-ui, sans-serif">同步进度</text>
+  <rect x="168" y="494" width="876" height="20" rx="10" fill="#E2E8F0"/>
+  <rect x="168" y="494" width="742" height="20" rx="10" fill="#6366F1"/>
+  <text x="168" y="548" fill="#64748B" font-size="18" font-family="Inter, system-ui, sans-serif">已处理：1002 / 1002 · 最近同步时间：2026-05-21 23:39</text>
+  <text x="168" y="592" fill="#64748B" font-size="18" font-family="Inter, system-ui, sans-serif">适合做长期归档、批量筛选与后续任务化导出。</text>
+</svg>

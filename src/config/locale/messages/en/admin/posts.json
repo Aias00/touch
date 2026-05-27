@@ -18,7 +18,7 @@
   "list": {
     "title": "Posts",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "posts": "Posts"
     },
     "buttons": {
@@ -38,7 +38,7 @@
   "add": {
     "title": "Add Post",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "posts": "Posts",
       "add": "Add Post"
     },
@@ -49,7 +49,7 @@
   "edit": {
     "title": "Edit Post",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "posts": "Posts",
       "edit": "Edit Post"
     },

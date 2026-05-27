@@ -19,6 +19,9 @@ import {
 } from '@/shared/components/ui/card';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
+import { useAppContext } from '@/shared/contexts/app';
+import { waitForAuthSessionUser } from '@/shared/lib/auth-session-sync';
+import { User as UserType } from '@/shared/models/user';
 
 import { SocialProviders } from './social-providers';
 
@@ -38,6 +41,7 @@ export function SignIn({
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const { setUser, fetchUserInfo } = useAppContext();
 
   const isGoogleAuthEnabled = configs.google_auth_enabled === 'true';
   const isGithubAuthEnabled = configs.github_auth_enabled === 'true';
@@ -92,8 +96,22 @@ export function SignIn({
           onResponse: (ctx) => {
             // Do NOT reset loading here; navigation may not have completed yet.
           },
-          onSuccess: (ctx) => {
-            // Keep loading=true until navigation completes.
+          onSuccess: async () => {
+            try {
+              const freshUser = await waitForAuthSessionUser();
+              if (freshUser) {
+                setUser(freshUser as UserType);
+                await fetchUserInfo();
+              }
+            } catch {}
+
+            if (typeof window !== 'undefined') {
+              window.location.assign(callbackUrl || '/');
+              return;
+            }
+            setLoading(false);
+            router.push(callbackUrl || '/');
+            router.refresh();
           },
           onError: (e: any) => {
             const status = e?.error?.status;

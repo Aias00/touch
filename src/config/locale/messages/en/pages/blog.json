@@ -1,22 +1,28 @@
 {
   "metadata": {
-    "title": "Blog",
-    "description": "Read latest product features, solutions, and updates."
+    "title": "Hot Topics",
+    "description": "Explore timely signals, noteworthy topics, and related reading."
   },
   "page": {
-    "title": "Product Blog",
+    "title": "Hot Topics",
     "sections": {
       "blog": {
         "id": "blog",
-        "title": "Blog",
-        "description": "Read latest product features, solutions, and updates."
+        "title": "Hot Topics",
+        "description": "A curated stream of topics, articles, and observations worth paying attention to before you collect, archive, and reuse the underlying content."
       }
     }
   },
   "messages": {
     "all": "All",
-    "no_content": "No Content",
-    "crumb": "Blog",
-    "toc": "Table of Contents"
+    "no_content": "No matching topic entries yet.",
+    "crumb": "Hot Topics",
+    "toc": "Contents",
+    "summary": "Topic summary",
+    "score_label": "Priority Score",
+    "collected_at": "Collected at",
+    "info": "Info card",
+    "published_at": "Published at",
+    "source": "Source / Author"
   }
 }

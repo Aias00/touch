@@ -10,19 +10,19 @@ export default async function DynamicPage({
   page: DynamicPageType;
   data?: Record<string, any>;
 }) {
+  const orderedSectionKeys = page.show_sections?.length
+    ? page.show_sections.filter((sectionKey) => !!page.sections?.[sectionKey])
+    : Object.keys(page.sections || {});
+
   return (
     <>
       {page.title && !page.sections?.hero && (
         <h1 className="sr-only">{page.title}</h1>
       )}
       {page?.sections &&
-        Object.keys(page.sections).map(async (sectionKey: string) => {
+        orderedSectionKeys.map(async (sectionKey: string) => {
           const section = page.sections?.[sectionKey];
           if (!section || section.disabled === true) {
-            return null;
-          }
-
-          if (page.show_sections && !page.show_sections.includes(sectionKey)) {
             return null;
           }
 

@@ -6,20 +6,68 @@ body {
   background-color: var(--background);
 }
 
-.docs strong {
-  font-weight: 500;
+main.fd-notebook-layout {
+  background:
+    radial-gradient(circle at top center, color-mix(in oklch, var(--primary) 10%, transparent) 0%, transparent 48%),
+    linear-gradient(180deg, color-mix(in oklch, var(--muted) 50%, transparent) 0%, transparent 26%);
 }
 
-.docs ul li {
+main.fd-notebook-layout > header:first-of-type {
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 75%, transparent);
+  background: color-mix(in oklch, var(--background) 78%, transparent);
+  box-shadow: 0 10px 30px color-mix(in oklch, var(--primary) 4%, transparent);
+}
+
+main.fd-notebook-layout > aside {
+  padding-inline: 1rem;
+}
+
+main.fd-notebook-layout > aside > * {
+  border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
+  background: color-mix(in oklch, var(--background) 90%, transparent);
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 36px color-mix(in oklch, var(--foreground) 4%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+main.fd-notebook-layout article {
+  border: 1px solid color-mix(in oklch, var(--border) 82%, transparent);
+  background: color-mix(in oklch, var(--background) 96%, transparent);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 48px color-mix(in oklch, var(--foreground) 4%, transparent);
+}
+
+main.fd-notebook-layout article h1 {
+  letter-spacing: -0.04em;
+}
+
+main.fd-notebook-layout article strong {
+  font-weight: 600;
+}
+
+main.fd-notebook-layout article ul li {
   list-style-type: square;
   margin-left: 1em;
   line-height: 2em;
 }
 
-.docs h2 {
-  font-size: 1.5em;
+main.fd-notebook-layout article h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
 }
 
-.docs a:not([href^='#']) {
+main.fd-notebook-layout a:not([href^='#']) {
   color: var(--primary);
+}
+
+main.fd-notebook-layout aside a[aria-current='page'],
+main.fd-notebook-layout aside a[data-active='true'] {
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  color: color-mix(in oklch, var(--primary) 82%, var(--foreground));
+}
+
+@media (max-width: 768px) {
+  main.fd-notebook-layout article {
+    border-radius: 1.1rem;
+  }
 }

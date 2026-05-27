@@ -5,7 +5,7 @@ import { ChevronsUpDown, Loader2, LogOut, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { signOut, useSession } from '@/core/auth/client';
-import { Link, useRouter } from '@/core/i18n/navigation';
+import { Link, usePathname, useRouter } from '@/core/i18n/navigation';
 import { SmartIcon } from '@/shared/blocks/common';
 import { SignModal } from '@/shared/blocks/sign/sign-modal';
 import {
@@ -40,6 +40,7 @@ export function SidebarUser({ user }: { user: SidebarUserType }) {
   const t = useTranslations('common.sign');
   const { isMobile, open } = useSidebar();
   const router = useRouter();
+  const pathname = usePathname();
 
   // get session (MUST be called unconditionally to keep hook order stable)
   const { data: session, isPending } = useSession();
@@ -233,7 +234,7 @@ export function SidebarUser({ user }: { user: SidebarUserType }) {
         <SidebarMenu />
       )}
 
-      <SignModal callbackUrl={user.signin_callback || '/'} />
+      <SignModal callbackUrl={user.signin_callback || pathname || '/'} />
     </>
   );
 }

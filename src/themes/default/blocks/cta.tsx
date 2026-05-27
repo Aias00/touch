@@ -14,12 +14,19 @@ export function Cta({
   section: Section;
   className?: string;
 }) {
+  const isPrimaryCta = section.id === 'cta';
+
   return (
     <section
       id={section.id}
-      className={cn('py-16 md:py-24', section.className, className)}
+      className={cn(
+        'py-16 md:py-24',
+        isPrimaryCta && 'flex min-h-[100svh] items-center',
+        section.className,
+        className
+      )}
     >
-      <div className="container">
+      <div className={cn('container', isPrimaryCta && 'w-full')}>
         <div className="text-center">
           <ScrollAnimation>
             <h2 className="text-4xl font-semibold text-balance lg:text-5xl">

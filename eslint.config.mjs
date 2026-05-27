@@ -21,6 +21,9 @@ export default [
       'next-env.d.ts',
       'node_modules/**',
       'out/**',
+      'tools/wxdown-service/.venv/**',
+      'tools/wxdown-service/resources/data/**',
+      'tools/wxdown-service/resources/logs/**',
     ],
   },
 ];

@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu';
 import { useAppContext } from '@/shared/contexts/app';
+import { waitForAuthSessionUser } from '@/shared/lib/auth-session-sync';
 import { cn } from '@/shared/lib/utils';
 import { User as UserType } from '@/shared/models/user';
 import { NavItem, UserNav } from '@/shared/types/blocks/common';
@@ -55,6 +56,7 @@ export function SignUser({
     configs,
     fetchConfigs,
     setIsShowSignModal,
+    isShowSignModal,
     isCheckSign,
     setIsCheckSign,
     user,
@@ -117,6 +119,10 @@ export function SignUser({
 
   // Fallback: if the session cookie is present but useSession lags, do a single refresh.
   useEffect(() => {
+    didFallbackSyncRef.current = false;
+  }, [isShowSignModal]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
     if (didFallbackSyncRef.current) return;
     // Only run when useSession is done but still no user.
@@ -126,8 +132,7 @@ export function SignUser({
     didFallbackSyncRef.current = true;
     void (async () => {
       try {
-        const res: any = await authClient.getSession();
-        const fresh = extractSessionUser(res?.data ?? res);
+        const fresh = await waitForAuthSessionUser({ attempts: 4, delayMs: 300 });
         if (fresh?.id) {
           setUser(fresh);
           fetchUserInfo();

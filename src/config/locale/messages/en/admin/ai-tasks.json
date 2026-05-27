@@ -15,10 +15,10 @@
     "scene": "Scene"
   },
   "list": {
-    "title": "AI Tasks",
+    "title": "Work Tasks",
     "crumbs": {
-      "admin": "Admin",
-      "ai-tasks": "AI Tasks"
+      "admin": "Control Center",
+      "ai-tasks": "Work Tasks"
     },
     "tabs": {
       "all": "All",
@@ -30,8 +30,8 @@
     },
     "buttons": {
       "view": "View Task",
-      "refresh": "Refresh Task"
+      "refresh": "Refresh Queue"
     },
-    "empty_message": "No tasks found"
+    "empty_message": "No work tasks yet."
   }
 }

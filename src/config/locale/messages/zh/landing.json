@@ -2,10 +2,10 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "你的应用名称",
+      "title": "touch",
       "logo": {
-        "src": "/logo.png",
-        "alt": "你的应用名称",
+        "src": "/logo.svg",
+        "alt": "touch",
         "width": 100,
         "height": 100
       },
@@ -14,74 +14,19 @@
     "nav": {
       "items": [
         {
-          "title": "功能亮点",
-          "url": "/#features",
-          "icon": "Sparkles"
+          "title": "热点",
+          "url": "/hot",
+          "icon": "Newspaper"
         },
         {
-          "title": "案例展示",
-          "url": "/showcases",
-          "icon": "Box"
+          "title": "微信导出",
+          "url": "/activity",
+          "icon": "FileText"
         },
         {
           "title": "价格",
           "url": "/pricing",
           "icon": "DollarSign"
-        },
-        {
-          "title": "AI",
-          "icon": "RiRobot2Line",
-          "children": [
-            {
-              "title": "AI 图片生成器",
-              "description": "使用 AI 生成图片",
-              "url": "/ai-image-generator",
-              "icon": "RiImage2Line"
-            },
-            {
-              "title": "AI 音乐生成器",
-              "description": "使用 AI 生成美妙的音乐",
-              "url": "/ai-music-generator",
-              "icon": "RiMusic2Line"
-            },
-            {
-              "title": "AI 视频生成器",
-              "description": "使用 AI 生成视频",
-              "url": "/ai-video-generator",
-              "icon": "RiVideoLine"
-            },
-            {
-              "title": "AI 聊天机器人",
-              "description": "与 AI 聊天机器人对话",
-              "url": "/chat",
-              "icon": "RiMessage2Line"
-            }
-          ]
-        },
-        {
-          "title": "内容",
-          "icon": "FileText",
-          "children": [
-            {
-              "title": "博客",
-              "description": "阅读博客文章",
-              "url": "/blog",
-              "icon": "Newspaper"
-            },
-            {
-              "title": "更新日志",
-              "description": "阅读更新日志",
-              "url": "/updates",
-              "icon": "Clock"
-            },
-            {
-              "title": "文档",
-              "description": "阅读文档",
-              "url": "/docs",
-              "target": "_blank",
-              "icon": "BookOpenText"
-            }
-          ]
         }
       ]
     },
@@ -97,27 +42,29 @@
           "icon": "CreditCard"
         },
         {
-          "title": "活动",
+          "title": "设置",
+          "url": "/settings",
+          "icon": "Settings"
+        },
+        {
+          "title": "微信导出",
           "url": "/activity",
-          "icon": "Activity"
+          "icon": "FileText"
         }
       ]
     },
     "show_sign": true,
     "show_theme": true,
-    "show_locale": true,
-    "topbanner": {
-      "text": "当前仓库是一个起始模板。发布前请替换演示文案、价格页、法律页面和外部链接。"
-    }
+    "show_locale": true
   },
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "你的应用名称",
-      "description": "一个可复用的 Next.js AI SaaS 模板。发布前请替换这里的文案、链接和素材。",
+      "title": "touch",
+      "description": "第一次接触热点的地方。聚合值得关注的热点内容，支持微信公众号文章采集、整理与导出。",
       "logo": {
-        "src": "/logo.png",
-        "alt": "你的应用名称",
+        "src": "/logo.svg",
+        "alt": "touch",
         "width": 100,
         "height": 100
       },
@@ -126,16 +73,16 @@
     "nav": {
       "items": [
         {
-          "title": "关于我们",
+          "title": "产品",
           "children": [
             {
-              "title": "功能亮点",
-              "url": "/#features",
+              "title": "热点",
+              "url": "/hot",
               "target": "_self"
             },
             {
-              "title": "案例展示",
-              "url": "/showcases",
+              "title": "微信导出",
+              "url": "/activity",
               "target": "_self"
             },
             {
@@ -146,74 +93,49 @@
           ]
         },
         {
-          "title": "资源",
+          "title": "内容与资料",
           "children": [
             {
-              "title": "文档",
+              "title": "帮助中心",
               "url": "/docs",
               "target": "_self"
             },
             {
-              "title": "博客",
-              "url": "/blog",
+              "title": "热点观察",
+              "url": "/hot",
               "target": "_self"
             },
             {
-              "title": "对话",
-              "url": "/chat",
-              "target": "_blank"
+              "title": "产品动态",
+              "url": "/updates",
+              "target": "_self"
             }
           ]
         },
         {
-          "title": "模板链接",
+          "title": "规则与说明",
           "children": [
             {
-              "title": "文档",
+              "title": "使用文档",
               "url": "/docs",
               "target": "_self"
             },
             {
-              "title": "仓库",
-              "url": "https://github.com/your-org/your-repo",
-              "target": "_blank"
+              "title": "隐私政策",
+              "url": "/privacy-policy",
+              "target": "_self"
             },
             {
-              "title": "支持",
-              "url": "mailto:support@your-domain.com",
-              "target": "_blank"
+              "title": "服务条款",
+              "url": "/terms-of-service",
+              "target": "_self"
             }
           ]
         }
       ]
     },
     "social": {
-      "items": [
-        {
-          "title": "X",
-          "icon": "RiTwitterXFill",
-          "url": "https://x.com/your-handle",
-          "target": "_blank"
-        },
-        {
-          "title": "Github",
-          "icon": "Github",
-          "url": "https://github.com/your-org/your-repo",
-          "target": "_blank"
-        },
-        {
-          "title": "Discord",
-          "icon": "RiDiscordFill",
-          "url": "https://discord.gg/your-community",
-          "target": "_blank"
-        },
-        {
-          "title": "邮箱",
-          "icon": "Mail",
-          "url": "mailto:support@your-domain.com",
-          "target": "_self"
-        }
-      ]
+      "items": []
     },
     "agreement": {
       "items": [

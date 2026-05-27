@@ -47,6 +47,7 @@ export const localeMessagesPaths = [
   'ai/image',
   'ai/video',
   'activity/sidebar',
+  'activity/wechat-export',
   'activity/ai-tasks',
   'activity/chats',
   'pages/index',

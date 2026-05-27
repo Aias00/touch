@@ -11,6 +11,13 @@ function maybeRateLimitGetSession(request: Request): Response | null {
     return null;
   }
 
+  // This limiter exists to tame request storms in local development.
+  // In production it can interfere with legitimate post-login session sync,
+  // especially when multiple components ask for session state at once.
+  if (process.env.NODE_ENV === 'production') {
+    return null;
+  }
+
   const intervalMs =
     Number(process.env.AUTH_GET_SESSION_MIN_INTERVAL_MS) ||
     // default: 800ms (enough to stop request storms but still responsive)

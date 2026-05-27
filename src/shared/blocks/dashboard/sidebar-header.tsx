@@ -14,7 +14,7 @@ import { SidebarHeader as SidebarHeaderType } from '@/shared/types/blocks/dashbo
 export function SidebarHeader({ header }: { header: SidebarHeaderType }) {
   const { open } = useSidebar();
   return (
-    <SidebarHeaderComponent className="mb-0">
+    <SidebarHeaderComponent className="mb-0 border-b border-sidebar-border/70 px-2 pb-4">
       <SidebarMenu>
         <SidebarMenuItem className="flex items-center justify-between">
           {(open || !header.show_trigger) && (
@@ -50,6 +50,12 @@ export function SidebarHeader({ header }: { header: SidebarHeaderType }) {
           {header.show_trigger && <SidebarTrigger />}
         </SidebarMenuItem>
       </SidebarMenu>
+      {open && header.brand?.description ? (
+        <p
+          className="text-sidebar-foreground/70 px-2 pt-3 text-xs leading-5"
+          dangerouslySetInnerHTML={{ __html: header.brand.description }}
+        />
+      ) : null}
     </SidebarHeaderComponent>
   );
 }

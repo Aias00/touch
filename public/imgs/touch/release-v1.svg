@@ -1,0 +1,11 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" rx="36" fill="#F7F8FF"/>
+  <rect x="80" y="80" width="1440" height="740" rx="32" fill="white"/>
+  <text x="120" y="170" fill="#4338CA" font-size="28" font-weight="700" font-family="Inter, system-ui, sans-serif">touch / 1.0.0</text>
+  <text x="120" y="272" fill="#0F172A" font-size="88" font-weight="760" font-family="JetBrains Mono, ui-monospace, monospace">首次把热点发现</text>
+  <text x="120" y="372" fill="#0F172A" font-size="88" font-weight="760" font-family="JetBrains Mono, ui-monospace, monospace">和公众号导出连成一条链</text>
+  <text x="124" y="470" fill="#64748B" font-size="34" font-family="Inter, system-ui, sans-serif">Hot entry · Single-link export · Account history sync · Reusable files</text>
+  <rect x="120" y="560" width="420" height="160" rx="28" fill="#0F172A"/>
+  <text x="156" y="624" fill="#F8FAFC" font-size="26" font-weight="700" font-family="Inter, system-ui, sans-serif">Phase focus</text>
+  <text x="156" y="674" fill="#CBD5E1" font-size="20" font-family="Inter, system-ui, sans-serif">先让信号被看见，再让内容被真正带走。</text>
+</svg>

@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "你的应用名称",
-    "description": "一个可复用的 Next.js AI SaaS 模板。请在发布前替换为你的品牌、产品描述与关键词。",
-    "keywords": "ai-saas-template, nextjs-template, boilerplate, starter-template"
+    "title": "touch",
+    "description": "更快接触热点，也更轻松带走信息。touch 聚合热点内容，并支持微信公众号文章采集、整理与导出。",
+    "keywords": "touch, 热点信息, 热点聚合, 微信公众号导出, 公众号采集, 内容归档, 信息工作流"
   },
   "sign": {
     "sign_in_title": "登录",

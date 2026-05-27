@@ -1,5 +1,3 @@
-import { getTranslations } from 'next-intl/server';
-
 import {
   PaymentInterval,
   PaymentOrder,
@@ -17,6 +15,7 @@ import {
 } from '@/shared/models/order';
 import { getUserInfo } from '@/shared/models/user';
 import { getPaymentService } from '@/shared/services/payment';
+import { findPricingItemForCheckout } from '@/shared/services/pricing-content';
 import { PricingCurrency } from '@/shared/types/blocks/pricing';
 
 export async function POST(req: Request) {
@@ -27,15 +26,10 @@ export async function POST(req: Request) {
       return respErr('product_id is required');
     }
 
-    const t = await getTranslations({
+    const pricingItem = await findPricingItemForCheckout({
       locale: locale || 'en',
-      namespace: 'pages.pricing',
+      productId: product_id,
     });
-    const pricing = t.raw('page.sections.pricing');
-
-    const pricingItem = pricing.items.find(
-      (item: any) => item.product_id === product_id
-    );
 
     if (!pricingItem) {
       return respErr('pricing item not found');
@@ -130,8 +124,8 @@ export async function POST(req: Request) {
     }
 
     // get payment interval
-    const paymentInterval: PaymentInterval =
-      pricingItem.interval || PaymentInterval.ONE_TIME;
+    const paymentInterval = (pricingItem.interval ||
+      PaymentInterval.ONE_TIME) as PaymentInterval;
 
     // get payment type
     const paymentType =
@@ -231,7 +225,7 @@ export async function POST(req: Request) {
       // subscription mode
       checkoutOrder.plan = {
         interval: paymentInterval,
-        name: pricingItem.product_name,
+        name: pricingItem.product_name || pricingItem.title || pricingItem.product_id,
       };
     } else {
       // one-time mode

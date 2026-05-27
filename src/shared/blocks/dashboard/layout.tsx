@@ -24,7 +24,9 @@ export function DashboardLayout({
       {sidebar && (
         <Sidebar variant={sidebar.variant || 'inset'} sidebar={sidebar} />
       )}
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset className="bg-[radial-gradient(circle_at_top_left,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_32%),linear-gradient(180deg,color-mix(in_oklch,var(--muted)_58%,transparent)_0%,transparent_26%)]">
+        {children}
+      </SidebarInset>
     </SidebarProvider>
   );
 }

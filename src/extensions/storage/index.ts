@@ -48,6 +48,13 @@ export interface StorageObjectMetadata {
   provider: string;
 }
 
+export interface StorageDownloadResult {
+  body: Uint8Array;
+  contentType?: string;
+  contentLength?: number;
+  provider: string;
+}
+
 /**
  * Storage upload result interface
  */
@@ -87,6 +94,11 @@ export interface StorageProvider {
   headObject?: (
     options: { key: string; bucket?: string }
   ) => Promise<StorageObjectMetadata>;
+
+  // download file body (optional)
+  downloadObject?: (
+    options: { key: string; bucket?: string }
+  ) => Promise<StorageDownloadResult>;
 
   // get public url for key (optional)
   getPublicUrl?: (options: { key: string; bucket?: string }) => string;
@@ -194,6 +206,17 @@ export class StorageManager {
     }
 
     return provider.headObject(options);
+  }
+
+  async downloadObject(
+    options: { key: string; bucket?: string }
+  ): Promise<StorageDownloadResult> {
+    const provider = this.ensureDefaultProvider();
+    if (!provider.downloadObject) {
+      throw new Error('Selected storage provider does not support downloadObject');
+    }
+
+    return provider.downloadObject(options);
   }
 
   // get public url using default provider (if supported)

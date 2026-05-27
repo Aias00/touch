@@ -1,10 +1,10 @@
 {
   "header": {
     "brand": {
-      "title": "Your App Name",
+      "title": "touch",
       "logo": {
-        "src": "/logo.png",
-        "alt": "Your App Name"
+        "src": "/logo.svg",
+        "alt": "touch"
       },
       "url": "/admin"
     },
@@ -70,6 +70,11 @@
               "title": "Credits",
               "url": "/admin/credits",
               "icon": "Coins"
+            },
+            {
+              "title": "Plans",
+              "url": "/admin/pricing/plans",
+              "icon": "ReceiptText"
             }
           ]
         }
@@ -79,12 +84,28 @@
       "title": "Business",
       "items": [
         {
-          "title": "AI Tasks",
+          "title": "Hot Collectors",
+          "icon": "Flame",
+          "children": [
+            {
+              "title": "Sources",
+              "url": "/admin/hot/sources",
+              "icon": "Rss"
+            },
+            {
+              "title": "Runs",
+              "url": "/admin/hot/runs",
+              "icon": "History"
+            }
+          ]
+        },
+        {
+          "title": "Work Tasks",
           "url": "/admin/ai-tasks",
           "icon": "Brain"
         },
         {
-          "title": "AI Chats",
+          "title": "Work Threads",
           "url": "/admin/chats",
           "icon": "MessageCircle"
         }
@@ -130,27 +151,27 @@
           "target": "_blank"
         },
         {
-          "title": "GitHub",
-          "url": "https://github.com/your-org/your-repo",
-          "icon": "Github",
+          "title": "Hot Topics",
+          "url": "/hot",
+          "icon": "Newspaper",
           "target": "_blank"
         },
         {
-          "title": "Twitter",
-          "url": "https://x.com/your-handle",
-          "icon": "RiTwitterXFill",
+          "title": "WeChat Export",
+          "url": "/activity",
+          "icon": "FileText",
           "target": "_blank"
         },
         {
-          "title": "Discord",
-          "url": "https://discord.gg/your-community",
-          "icon": "RiDiscordFill",
+          "title": "Docs",
+          "url": "/docs",
+          "icon": "BookOpen",
           "target": "_blank"
         },
         {
-          "title": "Email",
-          "url": "mailto:support@your-domain.com",
-          "icon": "Mail",
+          "title": "Feedback",
+          "url": "/activity/feedbacks",
+          "icon": "MessageCircle",
           "target": "_blank"
         }
       ]

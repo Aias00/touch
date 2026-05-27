@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "Your App Name",
-    "description": "A reusable Next.js template for AI SaaS products. Replace this copy with your own brand and product description before launch.",
-    "keywords": "ai-saas-template, nextjs-template, boilerplate, starter-template"
+    "title": "touch",
+    "description": "Touch the signal faster and take the information with you. touch helps users discover timely topics and export WeChat public-account articles into reusable files.",
+    "keywords": "touch, hot topics, signal discovery, WeChat export, public account export, content archive, information workflow"
   },
   "sign": {
     "sign_in_title": "Sign In",
@@ -28,7 +28,7 @@
     "name_title": "Name",
     "name_placeholder": "Input your name here",
     "email_verification_hint": "Use an email address you can access. You must verify your email after signing up.",
-    "admin_title": "Admin System",
+    "admin_title": "Control Center",
     "credits_title": "Credits: {credits}",
     "verify_email_sent": "Verification email sent. Please check your inbox.",
     "verify_email_required": "Please verify your email address before signing in.",

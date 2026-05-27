@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "title": "更新日志",
-    "description": "查看产品更新日志，了解产品最新功能和改进。"
+    "title": "产品动态",
+    "description": "查看 touch 的产品迭代、热点采集能力演进和微信导出流程更新。"
   },
   "page": {
     "sections": {
       "updates": {
         "id": "updates",
-        "title": "更新日志",
-        "description": "查看产品更新日志，了解产品最新功能和改进。"
+        "title": "产品动态",
+        "description": "记录 touch 在热点发现、采集审计、内容导出与信息工作流方面的持续演进。"
       }
     }
   }

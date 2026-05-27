@@ -29,10 +29,14 @@ export function MainHeader({
 }) {
   return (
     <div className="flex flex-col">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="bg-background/72 mb-6 flex items-center justify-between rounded-2xl border border-border/70 px-5 py-5 shadow-[0_12px_32px_color-mix(in_oklch,var(--foreground)_4%,transparent)] backdrop-blur-sm">
         <div className="flex flex-col gap-2">
           <h2 className="text-2xl font-bold tracking-tight">{title || ''}</h2>
-          <p className="text-muted-foreground">{description || ''}</p>
+          {description ? (
+            <p className="text-muted-foreground max-w-2xl text-sm leading-6">
+              {description}
+            </p>
+          ) : null}
         </div>
         <div>
           {actions?.map((action, idx) => (
@@ -55,7 +59,7 @@ export function MainHeader({
       </div>
       {tabs && tabs.length > 0 ? <Tabs tabs={tabs} /> : null}
       {(search || filters) && (
-        <div className="mb-6 flex justify-start gap-2">
+        <div className="mb-6 flex flex-wrap justify-start gap-2">
           {search && <Search search={search} />}
           {filters && filters.length > 0
             ? filters.map((filter) => (

@@ -1,0 +1,122 @@
+{
+  "fields": {
+    "title": "名称",
+    "source_id": "Source ID",
+    "adapter_kind": "采集类型",
+    "enabled": "状态",
+    "item_count": "热点条目数",
+    "health": "健康度",
+    "latest_run_status": "最近运行状态",
+    "latest_run_finished_at": "最近完成时间",
+    "detail": "详情",
+    "updated_at": "更新时间",
+    "status": "状态",
+    "trigger_type": "触发方式",
+    "summary": "运行摘要",
+    "import_summary": "导入结果",
+    "backend_trigger": "采集触发结果",
+    "audit": "审计",
+    "backend_run_id": "Backend Run ID",
+    "node": "节点",
+    "message": "消息",
+    "payload": "负载",
+    "occurred_at": "事件时间",
+    "error_message": "错误信息",
+    "started_at": "开始时间",
+    "finished_at": "完成时间",
+    "created_at": "创建时间",
+    "success_rate": "成功率",
+    "total_runs": "总运行次数",
+    "succeeded_runs": "成功次数",
+    "failed_runs": "失败次数",
+    "source_overview": "Source 概览",
+    "base_url": "Base URL",
+    "error_distribution": "错误分布",
+    "total": "总数",
+    "inserted": "新增",
+    "updated": "更新",
+    "requested": "触发",
+    "succeeded": "成功",
+    "failed": "失败"
+  },
+  "values": {
+    "enabled": "启用",
+    "disabled": "停用",
+    "no_runs": "未运行",
+    "healthy": "正常",
+    "has_failures": "有失败",
+    "skipped": "已跳过",
+    "imported": "已导入",
+    "not_triggered": "未触发 collector",
+    "view_audit": "查看审计",
+    "view_detail": "查看详情"
+  },
+  "messages": {
+    "no_sources": "还没有热点采集源。",
+    "no_runs": "还没有热点运行记录。",
+    "no_events": "这条运行记录还没有同步到 collector 事件。",
+    "no_errors": "最近几次运行没有失败分布。"
+  },
+  "actions": {
+    "refresh_title": "手动刷新热点快照",
+    "refresh_description": "读取参考项目的 feed snapshot，并将结果同步进 touch 本地热点库。",
+    "refresh_button": "立即导入热点"
+  },
+  "list": {
+    "crumbs": {
+      "admin": "管理后台",
+      "hot": "热点采集",
+      "sources": "采集源",
+      "runs": "运行记录",
+      "audit": "运行审计"
+    },
+    "sources_title": "热点采集源",
+    "sources_description": "查看已接入的热点采集源、条目规模和最近一次导入状态。",
+    "views": {
+      "default": "默认视图",
+      "failure_first": "失败优先"
+    },
+    "search": {
+      "query": {
+        "title": "搜索 source",
+        "placeholder": "按标题、source id、类型或域名搜索"
+      }
+    },
+    "filters": {
+      "enabled": {
+        "title": "启用状态",
+        "options": {
+          "enabled": "仅启用",
+          "disabled": "仅停用"
+        }
+      },
+      "run_state": {
+        "title": "运行状态",
+        "options": {
+          "failed": "仅失败 source",
+          "healthy": "仅正常 source",
+          "no_runs": "仅未运行 source"
+        }
+      },
+      "sort": {
+        "title": "排序方式",
+        "options": {
+          "updated_desc": "最近更新优先",
+          "failure_first": "失败优先",
+          "item_count_desc": "条目数降序",
+          "latest_run_desc": "最近运行优先",
+          "title_asc": "名称 A-Z"
+        }
+      }
+    },
+    "runs_title": "热点运行记录",
+    "runs_description": "查看最近的热点导入/采集执行结果，便于排查和确认同步状态。",
+    "audit_title": "热点运行审计",
+    "audit_description": "查看这次导入背后的 collector 运行事件和逐节点执行轨迹。",
+    "source_detail_description": "查看这个 source 最近几次运行的成功率、错误分布和审计事件。",
+    "source_recent_runs_title": "最近几次运行",
+    "source_recent_runs_description": "按这个 source 聚合最近几次触发结果，便于快速判断稳定性。",
+    "source_recent_events_title": "最近同步事件",
+    "source_recent_events_description": "来自 collector 的逐节点事件流，按时间顺序展示最近同步到 touch 的事件。"
+  }
+}

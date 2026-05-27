@@ -1,67 +1,61 @@
 {
   "page": {
     "show_sections": [
-      "hero",
-      "logos",
-      "introduce",
-      "benefits",
+      "cta",
       "usage",
       "features",
-      "stats",
-      "testimonials",
-      "faq",
-      "cta"
+      "faq"
     ],
     "sections": {
       "hero": {
         "id": "hero",
-        "title": "更快发布你的 AI 产品",
-        "highlight_text": "更快",
-        "description": "这是一个用于 AI SaaS 产品的 Next.js 起始模板。<br/>请在发布前替换示例文案、价格和素材资源。",
+        "title": "更快接触热点，也更轻松带走信息",
+        "highlight_text": "接触",
+        "description": "touch 聚合值得关注的热点内容，并支持微信公众号文章采集、整理与导出，帮助你把信息真正沉淀下来。",
         "announcement": {
-          "badge": "全新",
-          "title": "🎉 已准备好开始定制",
-          "url": "/pricing"
+          "badge": "已开放",
+          "title": "热点发现 + 微信导出工作流已可用",
+          "url": "/activity"
         },
-        "tip": "🛠️ 请在这里替换成你的产品发布信息",
+        "tip": "touch = 第一次接触一个热点、一个观点、一篇值得保存的文章。",
         "buttons": [
           {
-            "title": "立即开始",
-            "icon": "Zap",
-            "url": "/pricing",
+            "title": "进入微信导出",
+            "icon": "FileText",
+            "url": "/activity",
             "target": "_self",
             "variant": "default"
           },
           {
-            "title": "阅读文档",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "浏览热点",
+            "icon": "Newspaper",
+            "url": "/hot",
+            "target": "_self",
             "variant": "outline"
           }
         ],
-        "show_avatars": true,
-        "avatars_tip": "999+ 开发者曾以这个模板为起点",
+        "show_avatars": false,
         "show_award": false,
         "image": {
-          "src": "/imgs/features/admin.png",
-          "alt": "hero",
+          "src": "/imgs/features/landing-page.png",
+          "alt": "touch 首页预览",
           "width": 1200,
           "height": 800
         },
         "image_invert": {
-          "src": "/imgs/features/admin-dark.png",
-          "alt": "hero",
+          "src": "/imgs/features/landing-page.png",
+          "alt": "touch 首页预览",
           "width": 1200,
           "height": 800
         },
         "background_image": {
           "src": "/imgs/bg/tree.jpg",
-          "alt": "hero"
+          "alt": "touch hero background"
         }
       },
       "logos": {
-        "title": "基于这些成熟技术构建",
+        "id": "logos",
+        "title": "驱动 touch 的技术底座",
         "items": [
           {
             "title": "Next.js",
@@ -92,10 +86,10 @@
             }
           },
           {
-            "title": "Vercel",
+            "title": "Cloudflare R2",
             "image": {
               "src": "/imgs/logos/vercel.svg",
-              "alt": "Vercel"
+              "alt": "Cloud infrastructure"
             }
           }
         ]
@@ -103,85 +97,85 @@
       "introduce": {
         "block": "features-list",
         "id": "introduce",
-        "title": "这个模板是什么？",
-        "label": "产品简介",
-        "description": "这个模板提供了 AI SaaS 产品常见的页面、组件和基础设施示例，方便你快速改造成自己的产品。",
+        "title": "touch 是什么",
+        "label": "产品定位",
+        "description": "touch 连接两个动作：发现热点，以及把值得保存的公众号内容真正带走。",
         "image": {
           "src": "/imgs/features/landing-page.png",
-          "alt": "introduce"
+          "alt": "touch 简介"
         },
         "items": [
           {
-            "title": "开箱即用的模板",
-            "description": "从数十款生产级 AI SaaS 模板中选择，快速开启你的项目。",
-            "icon": "RiNextjsFill",
+            "title": "热点线索聚合",
+            "description": "把值得关注的热点信息收拢到同一个入口，帮助你完成第一次判断。",
+            "icon": "Newspaper",
             "image": {
               "src": "/imgs/features/1.png",
-              "alt": "introduce"
+              "alt": "热点聚合"
             }
           },
           {
-            "title": "基础设施搭建",
-            "description": "内置最佳实践，即刻拥有可扩展的基础设施。",
-            "icon": "RiDatabase2Line",
+            "title": "公众号内容采集",
+            "description": "支持同步公众号历史文章，也支持直接输入单篇文章链接。",
+            "icon": "FileText",
             "image": {
               "src": "/imgs/features/2.png",
-              "alt": "introduce"
+              "alt": "公众号采集"
             }
           },
           {
-            "title": "极速部署",
-            "description": "AI SaaS 产品快速上线，助力小时级交付。",
-            "icon": "RiCloudyFill",
+            "title": "多格式导出",
+            "description": "可导出为 html、markdown、docx、excel、json、txt，适合归档与复用。",
+            "icon": "Download",
             "image": {
               "src": "/imgs/features/3.png",
-              "alt": "introduce"
+              "alt": "多格式导出"
             }
           },
           {
-            "title": "AI 集成",
-            "description": "通过内置的 AI SDK，轻松为你的项目集成 AI 能力。",
-            "icon": "RiRobot2Line",
+            "title": "沉淀与复用",
+            "description": "把文章导入你的知识库、选题库、写作流和团队协作流程，而不是停留在“看过”。",
+            "icon": "Archive",
             "image": {
               "src": "/imgs/features/4.png",
-              "alt": "introduce"
+              "alt": "沉淀与复用"
             }
           }
         ],
-        "className": "bg-muted"
+        "className": "bg-muted pt-28 md:pt-36"
       },
       "benefits": {
         "block": "features-accordion",
         "id": "benefits",
-        "title": "为什么从这个模板开始",
-        "label": "产品优势",
-        "description": "从可复用的构建模块开始，再把产品、价格和对外文案调整为你的真实业务形态。",
+        "title": "为什么用 touch",
+        "label": "核心价值",
+        "description": "面对碎片化热点和封闭式内容环境，touch 更像一个信息工作流入口，而不是单一工具。",
         "items": [
           {
-            "title": "全栈解决方案",
-            "description": "基于 Next.js，集成认证、支付、AI，一站式开箱即用。",
-            "icon": "RiNextjsFill",
+            "title": "热点不再分散",
+            "description": "把值得关注的话题集中到一个地方，减少来回切换平台的成本。",
+            "icon": "Compass",
             "image": {
               "src": "/imgs/features/user-billing.png",
-              "alt": "benefits"
+              "alt": "热点不再分散"
             }
           },
           {
-            "title": "丰富模板库",
-            "description": "多样的 AI SaaS 模板，点击即用，涵盖聊天、图像生成等多场景。",
-            "icon": "RiClapperboardAiLine",
+            "title": "公众号内容不再困在微信里",
+            "description": "通过同步和导出，把文章真正带入自己的研究、归档和创作流程。",
+            "icon": "Import",
             "image": {
               "src": "/imgs/features/admin-settings.png",
-              "alt": "benefits"
+              "alt": "内容可带走"
             }
           },
           {
-            "title": "专属技术指导",
-            "description": "享受专属技术支持与开发者社区，为你的成功保驾护航。",
-            "icon": "RiCodeFill",
+            "title": "从发现到复用是一条链路",
+            "description": "先接触热点，再整理文章，再导出复用，整个过程在同一套产品语义里完成。",
+            "icon": "Workflow",
             "image": {
               "src": "/imgs/features/landing-page.png",
-              "alt": "benefits"
+              "alt": "发现到复用"
             }
           }
         ]
@@ -189,45 +183,45 @@
       "usage": {
         "block": "features-step",
         "id": "usage",
-        "title": "三步从模板快速起步",
-        "description": "只需三步，就能把起始模板收口成可上线的产品：",
+        "title": "微信导出如何工作",
+        "description": "从文章进入系统，到导出成文件，只需要四步：",
         "image": {
           "src": "/imgs/features/1.png",
-          "alt": "usage"
+          "alt": "微信导出流程"
         },
         "image_position": "left",
         "text_align": "center",
         "items": [
           {
-            "title": "选择方案",
-            "description": "把仓库作为起点使用，然后把示例价格、交付流程和品牌信息替换成你自己的产品配置。",
+            "title": "登录公众号会话",
+            "description": "绑定你自己的公众号后台登录态，作为历史文章同步入口。",
             "image": {
               "src": "/imgs/features/5.png",
-              "alt": "usage"
+              "alt": "登录会话"
             }
           },
           {
-            "title": "启动你的项目",
-            "description": "阅读说明文档，克隆仓库，并开始把模板改造成你自己的 AI SaaS 项目。",
+            "title": "选择公众号或输入文章链接",
+            "description": "可按公众号同步历史文章，也可直接粘贴单篇文章链接进入导出流程。",
             "image": {
               "src": "/imgs/features/6.png",
-              "alt": "usage"
+              "alt": "输入链接"
             }
           },
           {
-            "title": "个性化定制",
-            "description": "根据需求修改模板内容和数据，配置专属 AI 能力。",
+            "title": "筛选与整理文章",
+            "description": "支持按公众号、标题、作者搜索和筛选文章，按任务方式统一处理。",
             "image": {
               "src": "/imgs/features/7.png",
-              "alt": "usage"
+              "alt": "筛选文章"
             }
           },
           {
-            "title": "部署上线",
-            "description": "简单几步将你的项目推向生产环境，立刻为客户提供服务。",
+            "title": "导出并复用",
+            "description": "导出成适合归档、编辑、知识沉淀和团队协作的文件格式。",
             "image": {
               "src": "/imgs/features/8.png",
-              "alt": "usage"
+              "alt": "导出并复用"
             }
           }
         ],
@@ -235,188 +229,88 @@
       },
       "features": {
         "id": "features",
-        "title": "模板内置的关键能力",
-        "description": "这些是模板默认提供的能力，你可以按需保留、替换或删除。",
+        "title": "核心能力",
+        "description": "围绕“接触热点”和“带走信息”两件事，touch 当前提供这些能力。",
         "items": [
           {
-            "title": "Next.js 项目模板",
-            "description": "生产就绪、支持 SEO 与多语言的 Next.js 脚手架。",
-            "icon": "RiNextjsFill"
+            "title": "热点信息入口",
+            "description": "为后续的热点展示与内容观察提供统一入口。",
+            "icon": "Rss"
           },
           {
-            "title": "身份认证与支付",
-            "description": "集成谷歌 OAuth、一键登录，以及 Stripe 支付。",
-            "icon": "RiKey2Fill"
+            "title": "公众号历史同步",
+            "description": "同步公众号历史文章，适合做批量整理与归档。",
+            "icon": "History"
           },
           {
-            "title": "数据基础设施",
-            "description": "内置 Supabase，稳定可靠的数据存储。",
-            "icon": "RiDatabase2Line"
+            "title": "单链接快速导出",
+            "description": "不必先同步整号，直接输入单篇文章链接即可加入导出流。",
+            "icon": "Link"
           },
           {
-            "title": "一键部署",
-            "description": "自动化部署到 Vercel 或 Cloudflare，极速上线。",
-            "icon": "RiCloudy2Fill"
+            "title": "多格式导出",
+            "description": "支持 html、markdown、docx、excel、json、txt。",
+            "icon": "Files"
           },
           {
-            "title": "商业分析",
-            "description": "集成 Google Analytics、Search Console，助力业务增长。",
-            "icon": "RiBarChart2Line"
+            "title": "任务化处理",
+            "description": "通过任务页统一跟踪进度、查看状态、重复下载产物。",
+            "icon": "ListChecks"
           },
           {
-            "title": "AI 原生基础设施",
-            "description": "预置 AI 集成、积分系统和 API 售卖能力。",
-            "icon": "RiRobot2Line"
-          }
-        ]
-      },
-      "stats": {
-        "id": "stats",
-        "title": "可替换的示例指标",
-        "description": "在获得真实用户数据前，可先使用这些占位指标。",
-        "items": [
-          {
-            "title": "999+",
-            "description": "位用户"
-          },
-          {
-            "title": "200+",
-            "description": "组件块"
-          },
-          {
-            "title": "50+",
-            "description": "专业模板"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "testimonials": {
-        "id": "testimonials",
-        "title": "示例用户评价",
-        "description": "发布前请将这里替换为真实客户评价或删除整个区块。",
-        "items": [
-          {
-            "name": "Alex Rivera",
-            "role": "示例创始人评价",
-            "quote": "请在上线前把这段示例评价替换成真实客户反馈。",
-            "image": {
-              "src": "/imgs/avatars/1.png",
-              "alt": "david"
-            }
-          },
-          {
-            "name": "Jordan Lee",
-            "role": "示例产品负责人评价",
-            "quote": "可以把这里替换成一段体现产品价值、上线效率或客户成果的真实评价。",
-            "image": {
-              "src": "/imgs/avatars/2.png",
-              "alt": "rachel"
-            }
-          },
-          {
-            "name": "Taylor Morgan",
-            "role": "示例独立开发者评价",
-            "quote": "请在上线前把这段示例评价替换成真实客户反馈。",
-            "image": {
-              "src": "/imgs/avatars/3.png",
-              "alt": "marcus"
-            }
-          },
-          {
-            "name": "Sam Patel",
-            "role": "示例运营负责人评价",
-            "quote": "可以把这里替换成强调可靠性、交付速度或团队协作效率的真实反馈。",
-            "image": {
-              "src": "/imgs/avatars/4.png",
-              "alt": "sofia"
-            }
-          },
-          {
-            "name": "Chris Nguyen",
-            "role": "示例技术负责人评价",
-            "quote": "请在上线前把这段示例评价替换成真实客户反馈。",
-            "image": {
-              "src": "/imgs/avatars/5.png",
-              "alt": "james"
-            }
-          },
-          {
-            "name": "Jamie Brooks",
-            "role": "示例增长负责人评价",
-            "quote": "请在上线前把这段示例评价替换成真实客户反馈。",
-            "image": {
-              "src": "/imgs/avatars/6.png",
-              "alt": "anna"
-            }
+            "title": "后续增强能力",
+            "description": "支持通过本地 helper 捕获增强凭证，扩展到评论与阅读量等数据。",
+            "icon": "ScanSearch"
           }
         ]
       },
       "faq": {
         "id": "faq",
-        "title": "模板常见问题",
-        "description": "在你替换成真实产品问题之前，可以先把这些问答作为占位内容使用。",
+        "title": "常见问题",
+        "description": "围绕热点发现与微信导出的常见使用问题。",
         "items": [
           {
-            "question": "这个模板是什么？应该怎么使用？",
-            "answer": "这是一个可复用的 Next.js AI SaaS 模板，包含起始页面、基础设施示例和产品脚手架，你可以据此快速搭建自己的品牌和业务。"
+            "question": "touch 主要解决什么问题？",
+            "answer": "touch 用来更快接触热点，并把值得保存的公众号内容采集、整理、导出成自己的信息资产。"
           },
           {
-            "question": "使用这个模板需要很高的技术门槛吗？",
-            "answer": "具备基础开发经验即可开始。建议先阅读文档，再逐步替换示例文案、价格、法律页面和外部链接。"
+            "question": "必须登录公众号后台才能用吗？",
+            "answer": "同步公众号历史文章时需要登录公众号后台会话；如果只是导出单篇文章，可以直接输入文章链接。"
           },
           {
-            "question": "这个模板适合哪些类型的 AI SaaS 项目？",
-            "answer": "它适合聊天、生成、工作流、内容、工具类或市场型 AI 产品。默认文案只是示例，需要按你的业务场景重新整理。"
+            "question": "支持哪些导出格式？",
+            "answer": "当前支持 html、markdown、docx、excel、json、txt，适合不同的归档和复用场景。"
           },
           {
-            "question": "从模板开始一般多久能上线？",
-            "answer": "这取决于你保留多少默认模块。原型可以很快搭起来，但正式发布前仍应完成品牌化、价格配置、法律页面和集成校验。"
+            "question": "单篇链接导出和历史同步导出有什么区别？",
+            "answer": "单篇链接适合快速处理一篇文章；历史同步适合按公众号批量收集、筛选和统一导出。"
           },
           {
-            "question": "模板默认包含哪些基础设施？",
-            "answer": "包含认证、数据库、API 集成、支付、云端部署等全栈解决方案，全部遵循业界最佳实践预配置。"
-          },
-          {
-            "question": "模板是否支持定制自己的品牌？",
-            "answer": "当然支持！所有模板均可自定义设计、功能和品牌，既保持基础架构稳定，又能满足个性扩展需求。"
+            "question": "导出的文件可以反复下载吗？",
+            "answer": "可以。任务完成后产物会在保留期内留存在系统中，方便重复下载与复用。"
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "发布你的第一个 AI SaaS 项目",
-        "description": "从这里开始，再把产品打磨成你自己的品牌。",
+        "title": "开始接触今天的热点",
+        "description": "先进入热点入口，再把值得保存的公众号内容带进你自己的工作流。",
         "buttons": [
           {
-            "title": "选择方案",
-            "url": "/pricing",
+            "title": "进入微信导出",
+            "url": "/activity",
             "target": "_self",
-            "icon": "Zap"
+            "icon": "FileText"
           },
           {
-            "title": "阅读文档",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "浏览热点",
+            "url": "/hot",
+            "target": "_self",
             "variant": "outline",
-            "icon": "BookOpenText"
+            "icon": "Newspaper"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "订阅我们的邮件通知",
-        "description": "在这里发布你的上线日志、版本动态和功能更新说明。",
-        "submit": {
-          "input": {
-            "placeholder": "输入邮箱"
-          },
-          "button": {
-            "title": "订阅"
-          },
-          "action": "/api/subscribe"
-        },
-        "className": "bg-muted"
+        "className": "bg-muted pt-48 md:pt-64 pb-16 md:pb-24"
       }
     }
   }

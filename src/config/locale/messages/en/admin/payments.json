@@ -14,7 +14,7 @@
   "list": {
     "title": "Payments",
     "crumbs": {
-      "admin": "Admin",
+      "admin": "Control Center",
       "payments": "Payments"
     },
     "tabs": {
