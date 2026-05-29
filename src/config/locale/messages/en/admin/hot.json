@@ -1,6 +1,9 @@
 {
   "fields": {
     "title": "Title",
+    "description": "Description",
+    "config_json": "Config JSON",
+    "sort": "Sort",
     "source_id": "Source ID",
     "adapter_kind": "Adapter",
     "enabled": "Status",
@@ -60,7 +63,26 @@
   "actions": {
     "refresh_title": "Refresh snapshot manually",
     "refresh_description": "Read the reference feed snapshot and sync the latest hot items into touch storage.",
-    "refresh_button": "Import latest snapshot"
+    "refresh_button": "Import latest snapshot",
+    "collect_all_title": "Trigger full collection",
+    "collect_all_description": "Run an immediate collection pass over all enabled RSS / mp-hot-snapshot sources and persist results to the hot items store.",
+    "collect_all_button": "Collect all now",
+    "create_source": "New source",
+    "edit_source": "Edit",
+    "collect_source_button": "Collect now",
+    "enable_source": "Enable",
+    "disable_source": "Disable"
+  },
+  "form": {
+    "new_title": "New hot source",
+    "edit_title": "Edit hot source",
+    "crumbs": {
+      "new": "New",
+      "edit": "Edit"
+    },
+    "config_json_tip": "JSON object with seedUrls, category, freshnessHours, etc.",
+    "submit_create": "Create",
+    "submit_save": "Save"
   },
   "list": {
     "crumbs": {

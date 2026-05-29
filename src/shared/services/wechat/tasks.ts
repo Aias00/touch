@@ -1,6 +1,7 @@
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { ClientError } from '@/shared/lib/errors';
 import { wechatArticle, wechatExportTask } from '@/config/db/schema';
 import { getUuid } from '@/shared/lib/hash';
 import {
@@ -41,7 +42,7 @@ export function assertWechatArticleOwnership<
   T extends { id: string; userId: string }
 >(selectedArticles: T[], userId: string) {
   if (selectedArticles.some((article) => article.userId !== userId)) {
-    throw new Error('selected article ids do not belong to the current user');
+    throw new ClientError('selected article ids do not belong to the current user');
   }
 }
 
@@ -67,7 +68,7 @@ export function assertWechatEnhancedDataCoverage({
     });
 
   if (missingFakeids.length > 0) {
-    throw new Error(
+    throw new ClientError(
       `missing active wechat credentials for fakeids: ${missingFakeids.join(', ')}`
     );
   }
@@ -165,7 +166,7 @@ export async function quoteWechatExportTask({
     fakeid: string;
   }>;
   if (selectedArticles.length !== articleIds.length) {
-    throw new Error('some selected article ids were not found');
+    throw new ClientError('some selected article ids were not found');
   }
   assertWechatArticleOwnership(selectedArticles, userId);
 
@@ -232,7 +233,7 @@ export async function createWechatExportTaskForUser({
 
   const normalizedFormats = normalizeWechatExportTaskFormats(formats);
   if (normalizedFormats.length === 0) {
-    throw new Error('at least one supported export format is required');
+    throw new ClientError('at least one supported export format is required');
   }
 
   const taskId = getUuid();
@@ -288,7 +289,7 @@ export async function createWechatExportTaskForUser({
 export async function getWechatExportTaskDetail(userId: string, taskId: string) {
   const task = await findWechatExportTaskById(taskId);
   if (!task || task.userId !== userId) {
-    throw new Error('wechat export task not found');
+    throw new ClientError('wechat export task not found');
   }
 
   const artifacts = await getWechatExportArtifactsByTaskId(taskId);

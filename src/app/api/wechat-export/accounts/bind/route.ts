@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { bindWechatAccount } from '@/shared/services/wechat/accounts';
@@ -29,6 +30,6 @@ export async function POST(request: Request) {
     return respData(account);
   } catch (error: any) {
     console.log('bind wechat account failed', error);
-    return respErr(error?.message || 'bind wechat account failed');
+    return respErr(getApiErrorMessage(error, 'bind wechat account failed'));
   }
 }

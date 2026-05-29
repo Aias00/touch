@@ -1,6 +1,10 @@
+import { eq } from 'drizzle-orm';
+import { revalidatePath } from 'next/cache';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { db } from '@/core/db';
+import { hotSource } from '@/config/db/schema';
 import { Link } from '@/core/i18n/navigation';
 import { requireAdminAccess } from '@/core/rbac/permission';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
@@ -8,6 +12,7 @@ import { TableCard } from '@/shared/blocks/table';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
+import { executeCollect } from '@/shared/services/hot-collector/pipeline';
 import { getHotSourceAudit } from '@/shared/services/hot-audit';
 import { Crumb } from '@/shared/types/blocks/common';
 import { type Table } from '@/shared/types/blocks/table';
@@ -100,6 +105,31 @@ export default async function AdminHotSourceDetailPage({
           title={audit.source.title}
           description={audit.source.description || t('list.source_detail_description')}
         />
+
+        <div className="mb-6 flex gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link href={`/admin/hot/sources/${audit.source.id}/edit`}>{t('actions.edit_source')}</Link>
+          </Button>
+          <form action={async () => {
+            'use server';
+            await executeCollect(id, { limit: 30, triggerType: 'manual' });
+            revalidatePath(`/admin/hot/sources/${id}`);
+          }}>
+            <Button type="submit" variant="outline" size="sm">{t('actions.collect_source_button')}</Button>
+          </form>
+          <form action={async () => {
+            'use server';
+            const [current] = await db().select().from(hotSource).where(eq(hotSource.id, id));
+            if (current) {
+              await db().update(hotSource).set({ enabled: !current.enabled, updatedAt: new Date() }).where(eq(hotSource.id, id));
+            }
+            revalidatePath(`/admin/hot/sources/${id}`);
+          }}>
+            <Button type="submit" variant="outline" size="sm">
+              {audit.source.enabled ? t('actions.disable_source') : t('actions.enable_source')}
+            </Button>
+          </form>
+        </div>
 
         <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <Card>

@@ -35,6 +35,7 @@ export const localeMessagesPaths = [
   'admin/permissions',
   'admin/categories',
   'admin/posts',
+  'admin/pricing',
   'admin/payments',
   'admin/subscriptions',
   'admin/credits',
@@ -55,4 +56,5 @@ export const localeMessagesPaths = [
   'pages/showcases',
   'pages/blog',
   'pages/updates',
+  'hot/sidebar',
 ];

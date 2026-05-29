@@ -137,6 +137,7 @@ export const pricingPlan = table(
     creditsValidDays: integer('credits_valid_days').notNull().default(0),
     paymentProductId: text('payment_product_id').notNull().default(''),
     paymentProviders: text('payment_providers').notNull().default('[]'),
+    paymentLink: text('payment_link').notNull().default(''),
     isFeatured: boolean('is_featured').default(false).notNull(),
     enabled: boolean('enabled').default(true).notNull(),
     archived: boolean('archived').default(false).notNull(),
@@ -961,6 +962,70 @@ export const wechatExportArtifact = table(
   (table) => [
     index('idx_wx_artifact_task_format').on(table.taskId, table.format),
     index('idx_wx_artifact_user_expires').on(table.userId, table.expiresAt),
+  ]
+);
+
+export const hotExportTask = table(
+  'hot_export_task',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    taskType: text('task_type').notNull().default('export'),
+    selectedItemCount: integer('selected_item_count').notNull().default(0),
+    successfulItemCount: integer('successful_item_count').notNull().default(0),
+    failedItemCount: integer('failed_item_count').notNull().default(0),
+    formatsJson: text('formats_json').notNull().default('[]'),
+    payloadJson: text('payload_json').notNull().default('{}'),
+    resultManifestJson: text('result_manifest_json'),
+    errorMessage: text('error_message'),
+    workerLeaseUntil: timestamp('worker_lease_until'),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_task_user_status_created').on(
+      table.userId,
+      table.status,
+      table.createdAt
+    ),
+    index('idx_hot_task_status_lease').on(table.status, table.workerLeaseUntil),
+  ]
+);
+
+export const hotExportArtifact = table(
+  'hot_export_artifact',
+  {
+    id: text('id').primaryKey(),
+    taskId: text('task_id')
+      .notNull()
+      .references(() => hotExportTask.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    format: text('format').notNull(),
+    storageProvider: text('storage_provider').notNull().default(''),
+    storageKey: text('storage_key').notNull().default(''),
+    downloadUrl: text('download_url'),
+    fileName: text('file_name').notNull().default(''),
+    fileSize: integer('file_size').notNull().default(0),
+    checksum: text('checksum').notNull().default(''),
+    expiresAt: timestamp('expires_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at')
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    deletedAt: timestamp('deleted_at'),
+  },
+  (table) => [
+    index('idx_hot_artifact_task_format').on(table.taskId, table.format),
+    index('idx_hot_artifact_user_expires').on(table.userId, table.expiresAt),
   ]
 );
 

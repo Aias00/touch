@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { getWechatAccountSyncProgress } from '@/shared/services/wechat/sync-progress';
@@ -19,6 +20,6 @@ export async function GET(request: Request) {
     return respData(progress);
   } catch (error: any) {
     console.log('get wechat sync status failed', error);
-    return respErr(error?.message || 'get wechat sync status failed');
+    return respErr(getApiErrorMessage(error, 'get wechat sync status failed'));
   }
 }

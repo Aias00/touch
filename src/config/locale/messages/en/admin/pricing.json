@@ -16,7 +16,25 @@
     "locale_status": "Locale Status",
     "amount_yuan": "Live Price (CNY)",
     "original_amount_yuan": "Anchor Price (CNY)",
-    "payment_product_id": "Payment Product ID"
+    "payment_product_id": "Payment Product ID",
+    "payment_link": "Payment Link",
+    "currency": "Currency",
+    "zh_title": "Chinese Title",
+    "zh_label": "Chinese Label",
+    "zh_description": "Chinese Description",
+    "zh_features_title": "Chinese Feature Title",
+    "zh_features_text": "Chinese Features (one per line)",
+    "zh_tip": "Chinese Tip",
+    "zh_product_name": "Chinese Payment Name",
+    "zh_plan_name": "Chinese Subscription Name",
+    "en_title": "English Title",
+    "en_label": "English Label",
+    "en_description": "English Description",
+    "en_features_title": "English Feature Title",
+    "en_features_text": "English Features (one per line)",
+    "en_tip": "English Tip",
+    "en_product_name": "English Payment Name",
+    "en_plan_name": "English Subscription Name"
   },
   "list": {
     "title": "Pricing Plans",
@@ -34,7 +52,8 @@
       "active": "Active Plans",
       "archived": "Archived"
     },
-    "empty_message": "No pricing plans found"
+    "empty_message": "No pricing plans found",
+    "not_found": "Pricing plan not found"
   },
   "copy": {
     "title": "Pricing Page Copy",
@@ -67,7 +86,12 @@
     },
     "buttons": {
       "submit": "Save Plan"
-    }
+    },
+    "messages": {
+      "updated": "pricing plan updated",
+      "not_found": "Pricing plan not found"
+    },
+    "current_copy": "Current localized title: {title}"
   },
   "add": {
     "title": "Add Pricing Plan",
@@ -79,6 +103,11 @@
     },
     "buttons": {
       "submit": "Create Plan"
+    },
+    "messages": {
+      "product_id_required": "productId is required",
+      "product_id_exists": "productId already exists",
+      "created": "pricing plan created"
     }
   },
   "delete": {
@@ -94,6 +123,10 @@
     },
     "fields": {
       "confirm": "Type the product ID to confirm deletion"
+    },
+    "messages": {
+      "confirm_mismatch": "confirm product id mismatch",
+      "archived": "pricing plan archived"
     }
   },
   "options": {
@@ -120,11 +153,17 @@
       "missing_zh": "Missing zh copy",
       "missing_en": "Missing en copy",
       "missing_both": "Missing zh & en"
+    },
+    "providers": {
+      "stripe": "Stripe",
+      "creem": "Creem",
+      "paypal": "PayPal"
     }
   },
   "tips": {
     "product_id": "This key connects pricing cards, checkout, and subscriptions. Keep it stable.",
     "payment_product_id": "If a provider needs a fixed product ID, bind it here.",
-    "payment_providers": "If none are selected, the pricing card can use any globally enabled provider."
+    "payment_providers": "If none are selected, the pricing card can use any globally enabled provider.",
+    "payment_link": "A direct payment URL (e.g. Stripe Payment Link). Takes priority over provider-based checkout."
   }
 }

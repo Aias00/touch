@@ -28,7 +28,7 @@ export default async function PricingPlanDeletePage({
   const plan = await findPricingPlan({ id });
 
   if (!plan) {
-    return <Empty message="Pricing plan not found" />;
+    return <Empty message={t('list.not_found')} />;
   }
 
   const crumbs: Crumb[] = [

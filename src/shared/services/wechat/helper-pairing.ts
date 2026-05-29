@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 
 import { envConfigs } from '@/config';
+import { ClientError } from '@/shared/lib/errors';
 import {
   createWechatHelperPairing,
   findWechatHelperPairingById,
@@ -112,7 +113,7 @@ export async function getWechatHelperPairingSummaryForUser(
 ) {
   const pairing = await findWechatHelperPairingByUserId(userId, id);
   if (!pairing) {
-    throw new Error('wechat helper pairing not found');
+    throw new ClientError('wechat helper pairing not found');
   }
 
   const captures = await readWechatHelperPairingCaptures(pairing);
@@ -134,11 +135,11 @@ export async function attachWechatHelperPairing({
 }) {
   const pairing = await findWechatHelperPairingById(id);
   if (!pairing || pairing.tokenHash !== hashPairingToken(pairingToken)) {
-    throw new Error('invalid pairing token');
+    throw new ClientError('invalid pairing token');
   }
 
   if (pairing.expiresAt && new Date(pairing.expiresAt).getTime() <= Date.now()) {
-    throw new Error('pairing expired');
+    throw new ClientError('pairing expired');
   }
 
   return updateWechatHelperPairingById(pairing.id, {
@@ -241,7 +242,7 @@ export async function importWechatHelperPairingCaptureForUser({
 }) {
   const pairing = await findWechatHelperPairingByUserId(userId, pairingId);
   if (!pairing) {
-    throw new Error('wechat helper pairing not found');
+    throw new ClientError('wechat helper pairing not found');
   }
 
   const rawCaptures = await readWechatHelperPairingRawCaptures(pairing);
@@ -250,12 +251,12 @@ export async function importWechatHelperPairingCaptureForUser({
     return capture?.biz === biz;
   });
   if (!targetRecord) {
-    throw new Error('captured credential not found');
+    throw new ClientError('captured credential not found');
   }
 
   const capture = buildCapturedWechatCredential(targetRecord);
   if (!capture) {
-    throw new Error('captured credential is invalid');
+    throw new ClientError('captured credential is invalid');
   }
 
   await upsertWechatCredentialsForUser({

@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { createWechatHelperPairingForUser } from '@/shared/services/wechat/helper-pairing';
@@ -26,6 +27,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.log('create wechat helper pairing failed', error);
-    return respErr(error?.message || 'create wechat helper pairing failed');
+    return respErr(getApiErrorMessage(error, 'create wechat helper pairing failed'));
   }
 }

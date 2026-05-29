@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respErr } from '@/shared/lib/resp';
 import { findWechatExportArtifactById } from '@/shared/models/wechat_export_artifact';
 import { getStorageService } from '@/shared/services/storage';
@@ -59,6 +60,6 @@ export async function GET(
     });
   } catch (error: any) {
     console.log('download wechat export artifact failed', error);
-    return respErr(error?.message || 'download wechat export artifact failed');
+    return respErr(getApiErrorMessage(error, 'download wechat export artifact failed'));
   }
 }

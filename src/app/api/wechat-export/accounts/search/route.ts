@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { searchWechatAccounts } from '@/shared/services/wechat/accounts';
@@ -24,6 +25,6 @@ export async function GET(request: Request) {
     return respData(result);
   } catch (error: any) {
     console.log('search wechat accounts failed', error);
-    return respErr(error?.message || 'search wechat accounts failed');
+    return respErr(getApiErrorMessage(error, 'search wechat accounts failed'));
   }
 }

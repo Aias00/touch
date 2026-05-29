@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { importWechatHelperPairingCaptureForUser } from '@/shared/services/wechat/helper-pairing';
@@ -27,6 +28,6 @@ export async function POST(
     return respData(result);
   } catch (error: any) {
     console.log('import wechat helper capture failed', error);
-    return respErr(error?.message || 'import wechat helper capture failed');
+    return respErr(getApiErrorMessage(error, 'import wechat helper capture failed'));
   }
 }

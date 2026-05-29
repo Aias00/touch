@@ -37,7 +37,7 @@ export default async function PricingPlanEditPage({
   const plan = await findPricingPlan({ id });
 
   if (!plan) {
-    return <Empty message="Pricing plan not found" />;
+    return <Empty message={t('edit.messages.not_found')} />;
   }
 
   const localized = getStaticPricingItem(locale, plan.productId);
@@ -84,7 +84,7 @@ export default async function PricingPlanEditPage({
       },
       {
         name: 'currency',
-        title: 'Currency',
+        title: t('fields.currency'),
         type: 'text',
         validation: { required: true },
       },
@@ -118,10 +118,16 @@ export default async function PricingPlanEditPage({
         type: 'checkbox',
         tip: t('tips.payment_providers'),
         options: [
-          { title: 'Stripe', value: 'stripe' },
-          { title: 'Creem', value: 'creem' },
-          { title: 'PayPal', value: 'paypal' },
+          { title: t('options.providers.stripe'), value: 'stripe' },
+          { title: t('options.providers.creem'), value: 'creem' },
+          { title: t('options.providers.paypal'), value: 'paypal' },
         ],
+      },
+      {
+        name: 'paymentLink',
+        title: t('fields.payment_link'),
+        type: 'text',
+        tip: t('tips.payment_link'),
       },
       {
         name: 'paymentProductId',
@@ -147,88 +153,88 @@ export default async function PricingPlanEditPage({
       },
       {
         name: 'zhTitle',
-        title: '中文标题',
+        title: t('fields.zh_title'),
         type: 'text',
       },
       {
         name: 'zhLabel',
-        title: '中文标签',
+        title: t('fields.zh_label'),
         type: 'text',
       },
       {
         name: 'zhDescription',
-        title: '中文描述',
+        title: t('fields.zh_description'),
         type: 'textarea',
         attributes: { rows: 4 },
       },
       {
         name: 'zhFeaturesTitle',
-        title: '中文功能标题',
+        title: t('fields.zh_features_title'),
         type: 'text',
       },
       {
         name: 'zhFeaturesText',
-        title: '中文功能点（每行一条）',
+        title: t('fields.zh_features_text'),
         type: 'textarea',
         attributes: { rows: 6 },
       },
       {
         name: 'zhTip',
-        title: '中文补充说明',
+        title: t('fields.zh_tip'),
         type: 'textarea',
         attributes: { rows: 3 },
       },
       {
         name: 'zhProductName',
-        title: '中文支付名称',
+        title: t('fields.zh_product_name'),
         type: 'text',
       },
       {
         name: 'zhPlanName',
-        title: '中文订阅名称',
+        title: t('fields.zh_plan_name'),
         type: 'text',
       },
       {
         name: 'enTitle',
-        title: 'English Title',
+        title: t('fields.en_title'),
         type: 'text',
       },
       {
         name: 'enLabel',
-        title: 'English Label',
+        title: t('fields.en_label'),
         type: 'text',
       },
       {
         name: 'enDescription',
-        title: 'English Description',
+        title: t('fields.en_description'),
         type: 'textarea',
         attributes: { rows: 4 },
       },
       {
         name: 'enFeaturesTitle',
-        title: 'English Feature Title',
+        title: t('fields.en_features_title'),
         type: 'text',
       },
       {
         name: 'enFeaturesText',
-        title: 'English Features (one per line)',
+        title: t('fields.en_features_text'),
         type: 'textarea',
         attributes: { rows: 6 },
       },
       {
         name: 'enTip',
-        title: 'English Tip',
+        title: t('fields.en_tip'),
         type: 'textarea',
         attributes: { rows: 3 },
       },
       {
         name: 'enProductName',
-        title: 'English Payment Name',
+        title: t('fields.en_product_name'),
         type: 'text',
       },
       {
         name: 'enPlanName',
-        title: 'English Subscription Name',
+        title: t('fields.en_plan_name'),
         type: 'text',
       },
     ],
@@ -304,6 +310,7 @@ export default async function PricingPlanEditPage({
           creditsValidDays:
             Number.parseInt((data.get('creditsValidDays') as string) || '0', 10) || 0,
           paymentProductId: (data.get('paymentProductId') as string) || '',
+          paymentLink: (data.get('paymentLink') as string) || '',
           paymentProviders: JSON.stringify(providers),
           isFeatured: (data.get('isFeatured') as string) === 'true',
           enabled: (data.get('enabled') as string) === 'true',
@@ -365,7 +372,7 @@ export default async function PricingPlanEditPage({
       <Main>
         <MainHeader
           title={t('edit.title')}
-          description={`${t('edit.description')}${localized?.title ? locale === 'zh' ? ` 当前文案：${localized.title}` : ` Current localized title: ${localized.title}` : ''}`}
+          description={`${t('edit.description')}${localized?.title ? ` ${t('edit.current_copy', { title: localized.title })}` : ''}`}
         />
         <FormCard form={form} className="md:max-w-2xl" />
       </Main>

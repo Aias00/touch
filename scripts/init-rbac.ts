@@ -13,20 +13,11 @@
 import { and, eq } from 'drizzle-orm';
 
 import { db } from '@/core/db';
-import { envConfigs } from '@/config';
 import { getUuid } from '@/shared/lib/hash';
+import * as schemaTables from '@/config/db/schema';
 
 async function loadSchemaTables(): Promise<any> {
-  if (envConfigs.database_provider === 'mysql') {
-    return (await import('@/config/db/schema.mysql')) as any;
-  }
-
-  if (['sqlite', 'turso'].includes(envConfigs.database_provider)) {
-    return (await import('@/config/db/schema.sqlite')) as any;
-  }
-
-  // Default: PostgreSQL
-  return (await import('@/config/db/schema')) as any;
+  return schemaTables;
 }
 
 // Default permissions

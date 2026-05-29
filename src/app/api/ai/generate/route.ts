@@ -1,6 +1,8 @@
 import { envConfigs } from '@/config';
 import { AIMediaType } from '@/extensions/ai';
+import { ClientError, getApiErrorMessage } from '@/shared/lib/errors';
 import { getUuid } from '@/shared/lib/hash';
+import { enforceMinIntervalRateLimit } from '@/shared/lib/rate-limit';
 import { respData, respErr } from '@/shared/lib/resp';
 import { createAITask, NewAITask } from '@/shared/models/ai_task';
 import { getRemainingCredits } from '@/shared/models/credit';
@@ -8,35 +10,41 @@ import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
 
 export async function POST(request: Request) {
+  const limited = enforceMinIntervalRateLimit(request, {
+    intervalMs: 5_000,
+    keyPrefix: 'ai-generate',
+  });
+  if (limited) return limited;
+
   try {
     let { provider, mediaType, model, prompt, options, scene } =
       await request.json();
 
     if (!provider || !mediaType || !model) {
-      throw new Error('invalid params');
+      throw new ClientError('invalid params');
     }
 
     if (!prompt && !options) {
-      throw new Error('prompt or options is required');
+      throw new ClientError('prompt or options is required');
     }
 
     const aiService = await getAIService();
 
     // check generate type
     if (!aiService.getMediaTypes().includes(mediaType)) {
-      throw new Error('invalid mediaType');
+      throw new ClientError('invalid mediaType');
     }
 
     // check ai provider
     const aiProvider = aiService.getProvider(provider);
     if (!aiProvider) {
-      throw new Error('invalid provider');
+      throw new ClientError('invalid provider');
     }
 
     // get current user
     const user = await getUserInfo();
     if (!user) {
-      throw new Error('no auth, please sign in');
+      throw new ClientError('no auth, please sign in');
     }
 
     // todo: get cost credits from settings
@@ -49,7 +57,7 @@ export async function POST(request: Request) {
       } else if (scene === 'text-to-image') {
         costCredits = 2;
       } else {
-        throw new Error('invalid scene');
+        throw new ClientError('invalid scene');
       }
     } else if (mediaType === AIMediaType.VIDEO) {
       // generate video
@@ -60,20 +68,20 @@ export async function POST(request: Request) {
       } else if (scene === 'video-to-video') {
         costCredits = 10;
       } else {
-        throw new Error('invalid scene');
+        throw new ClientError('invalid scene');
       }
     } else if (mediaType === AIMediaType.MUSIC) {
       // generate music
       costCredits = 10;
       scene = 'text-to-music';
     } else {
-      throw new Error('invalid mediaType');
+      throw new ClientError('invalid mediaType');
     }
 
     // check credits
     const remainingCredits = await getRemainingCredits(user.id);
     if (remainingCredits < costCredits) {
-      throw new Error('insufficient credits');
+      throw new ClientError('insufficient credits');
     }
 
     const callbackUrl = `${envConfigs.app_url}/api/ai/notify/${provider}`;
@@ -114,7 +122,6 @@ export async function POST(request: Request) {
 
     return respData(newAITask);
   } catch (e: any) {
-    console.log('generate failed', e);
-    return respErr(e.message);
+    return respErr(getApiErrorMessage(e, 'ai generate failed'));
   }
 }

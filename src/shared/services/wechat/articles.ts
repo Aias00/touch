@@ -1,6 +1,7 @@
 import { and, count, desc, eq, inArray, isNull, like, ne, or } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { ClientError } from '@/shared/lib/errors';
 import { wechatArticle } from '@/config/db/schema';
 import { downloadWechatArticleHtml } from '@/extensions/wechat-exporter-core/downloader';
 import { extractWechatArticleSummaryFromHtml } from '@/extensions/wechat-exporter-core/html';
@@ -21,7 +22,7 @@ const WECHAT_DIRECT_LINK_FAKEID = 'SINGLE_LINK';
 function normalizeWechatArticleUrl(rawUrl: string) {
   const trimmed = rawUrl.trim();
   if (!trimmed) {
-    throw new Error('article url is required');
+    throw new ClientError('article url is required');
   }
 
   const normalized = /^https?:\/\//i.test(trimmed)
@@ -29,10 +30,10 @@ function normalizeWechatArticleUrl(rawUrl: string) {
     : `https://${trimmed}`;
   const parsed = new URL(normalized);
   if (parsed.hostname !== 'mp.weixin.qq.com') {
-    throw new Error('only mp.weixin.qq.com article links are supported');
+    throw new ClientError('only mp.weixin.qq.com article links are supported');
   }
   if (!parsed.pathname.startsWith('/s')) {
-    throw new Error('only WeChat article links are supported');
+    throw new ClientError('only WeChat article links are supported');
   }
 
   parsed.hash = '';

@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import {
   PaymentEventType,
   SubscriptionCycleType,
@@ -145,8 +146,8 @@ export async function POST(
               session,
             });
           } else {
-            console.log(
-              `Subscription ${session.subscriptionId}: no subscriptionCycleType and no transactionId, cannot determine if renewal`
+            console.warn(
+              `[payment] Subscription ${session.subscriptionId}: PAYMENT_SUCCESS received but no subscriptionCycleType and no transactionId — renewal skipped, credits NOT granted`
             );
           }
         } else {
@@ -224,14 +225,9 @@ export async function POST(
       message: 'success',
     });
   } catch (err: any) {
-    console.log('handle payment notify failed', err);
     return Response.json(
-      {
-        message: `handle payment notify failed: ${err.message}`,
-      },
-      {
-        status: 500,
-      }
+      { message: getApiErrorMessage(err, 'handle payment notify failed') },
+      { status: 500 }
     );
   }
 }

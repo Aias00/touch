@@ -1,3 +1,4 @@
+import { ClientError } from '@/shared/lib/errors';
 import {
   createWechatCredentials,
   findWechatCredentialsByUserIdAndFakeid,
@@ -59,10 +60,10 @@ export function assertWechatCredentialsAccess<
   T extends Pick<WechatCredentials, 'userId' | 'fakeid'>
 >(credentials: T, userId: string, fakeid: string): T {
   if (credentials.userId !== userId) {
-    throw new Error('no permission');
+    throw new ClientError('no permission');
   }
   if (credentials.fakeid !== fakeid) {
-    throw new Error('invalid target account');
+    throw new ClientError('invalid target account');
   }
 
   return credentials;

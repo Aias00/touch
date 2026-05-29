@@ -201,6 +201,12 @@ importers:
       html-docx-js-typescript:
         specifier: ^0.1.5
         version: 0.1.5
+      http-proxy-agent:
+        specifier: ^7.0.2
+        version: 7.0.2
+      https-proxy-agent:
+        specifier: ^7.0.6
+        version: 7.0.6
       lucide-react:
         specifier: ^0.543.0
         version: 0.543.0(react@19.2.1)

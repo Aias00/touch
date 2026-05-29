@@ -207,14 +207,19 @@ export default async function AdminHotSourcesPage({
         <Card className="mb-6">
           <CardContent className="flex flex-wrap items-center justify-between gap-4 pt-6">
             <div className="space-y-1">
-              <p className="font-medium">{t('actions.refresh_title')}</p>
+              <p className="font-medium">{t('actions.collect_all_title')}</p>
               <p className="text-muted-foreground text-sm">
-                {t('actions.refresh_description')}
+                {t('actions.collect_all_description')}
               </p>
             </div>
-            <form action="/api/hot/import-snapshot" method="post">
-              <Button type="submit">{t('actions.refresh_button')}</Button>
-            </form>
+            <div className="flex gap-2">
+              <Button asChild variant="outline">
+                <Link href="/admin/hot/sources/new">{t('actions.create_source')}</Link>
+              </Button>
+              <form action="/api/admin/hot/collect" method="post">
+                <Button type="submit">{t('actions.collect_all_button')}</Button>
+              </form>
+            </div>
           </CardContent>
         </Card>
         <TableCard table={table} />

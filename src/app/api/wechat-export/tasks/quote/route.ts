@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { PERMISSIONS } from '@/core/rbac';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
@@ -38,6 +39,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.log('quote wechat export task failed', error);
-    return respErr(error?.message || 'quote wechat export task failed');
+    return respErr(getApiErrorMessage(error, 'quote wechat export task failed'));
   }
 }

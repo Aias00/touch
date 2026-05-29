@@ -5,7 +5,6 @@ import { getLocale } from 'next-intl/server';
 import { db } from '@/core/db';
 import { envConfigs } from '@/config';
 import * as schema from '@/config/db/schema';
-import { isCloudflareWorker } from '@/shared/lib/env';
 import { VerifyEmail } from '@/shared/blocks/email/verify-email';
 import {
   getCookieFromCtx,
@@ -80,11 +79,8 @@ export async function getAuthOptions(configs: Record<string, string>) {
     ...authOptions,
     // Add database connection only when actually needed (runtime)
     // D1 is only available inside Cloudflare Workers runtime (not during build)
-    database: (envConfigs.database_url || (envConfigs.database_provider === 'd1' && isCloudflareWorker))
-      ? drizzleAdapter(db(), {
-          provider: getDatabaseProvider(envConfigs.database_provider),
-          schema: schema,
-        })
+    database: envConfigs.database_url
+      ? drizzleAdapter(db(), { provider: 'pg', schema })
       : null,
     databaseHooks: {
       user: {
@@ -233,24 +229,3 @@ export async function getSocialProviders(configs: Record<string, string>) {
   return providers;
 }
 
-// convert database provider to better-auth database provider
-export function getDatabaseProvider(
-  provider: string
-): 'sqlite' | 'pg' | 'mysql' {
-  switch (provider) {
-    case 'sqlite':
-      return 'sqlite';
-    case 'turso':
-      return 'sqlite';
-    case 'd1':
-      return 'sqlite';
-    case 'postgresql':
-      return 'pg';
-    case 'mysql':
-      return 'mysql';
-    default:
-      throw new Error(
-        `Unsupported database provider for auth: ${envConfigs.database_provider}`
-      );
-  }
-}

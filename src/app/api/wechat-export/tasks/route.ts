@@ -1,4 +1,6 @@
 import { PERMISSIONS } from '@/core/rbac';
+import { getApiErrorMessage } from '@/shared/lib/errors';
+import { enforceMinIntervalRateLimit } from '@/shared/lib/rate-limit';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { hasPermission } from '@/shared/services/rbac';
@@ -30,11 +32,17 @@ export async function GET(request: Request) {
     return respData(result);
   } catch (error: any) {
     console.log('list wechat export tasks failed', error);
-    return respErr(error?.message || 'list wechat export tasks failed');
+    return respErr(getApiErrorMessage(error, 'list wechat export tasks failed'));
   }
 }
 
 export async function POST(request: Request) {
+  const limited = enforceMinIntervalRateLimit(request, {
+    intervalMs: 3_000,
+    keyPrefix: 'wechat-export-task-create',
+  });
+  if (limited) return limited;
+
   try {
     const user = await getUserInfo();
     if (!user) {
@@ -69,6 +77,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.log('create wechat export task failed', error);
-    return respErr(error?.message || 'create wechat export task failed');
+    return respErr(getApiErrorMessage(error, 'create wechat export task failed'));
   }
 }

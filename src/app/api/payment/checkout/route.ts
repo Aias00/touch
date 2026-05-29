@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import {
   PaymentInterval,
   PaymentOrder,
@@ -48,50 +49,49 @@ export async function POST(req: Request) {
     // get configs
     const configs = await getAllConfigs();
 
-    // choose payment provider
-    let paymentProviderName = payment_provider || '';
-    if (!paymentProviderName) {
-      paymentProviderName = configs.default_payment_provider;
-    }
-    if (!paymentProviderName) {
-      return respErr('no payment provider configured');
-    }
+    // payment link bypass — per-plan or global fallback
+    const testPaymentLink =
+      pricingItem.payment_link ||
+      process.env.TEST_PAYMENT_LINK ||
+      '';
 
-    // Validate payment provider against allowed providers
-    // First check currency-specific payment_providers if currency is provided
-    let allowedProviders: string[] | undefined;
+    let paymentProviderName = '';
+    let paymentProvider: any = { name: 'test-link' };
 
-    if (
-      currency &&
-      currency.toLowerCase() !== (pricingItem.currency || 'usd').toLowerCase()
-    ) {
-      const selectedCurrencyData = pricingItem.currencies?.find(
-        (c: PricingCurrency) =>
-          c.currency.toLowerCase() === currency.toLowerCase()
-      );
-      allowedProviders = selectedCurrencyData?.payment_providers;
-    }
-
-    // Fallback to default payment_providers if not found in currency config
-    if (!allowedProviders || allowedProviders.length === 0) {
-      allowedProviders = pricingItem.payment_providers;
-    }
-
-    // If payment_providers is configured, validate the selected provider
-    if (allowedProviders && allowedProviders.length > 0) {
-      if (!allowedProviders.includes(paymentProviderName)) {
-        return respErr(
-          `payment provider ${paymentProviderName} is not supported for this currency`
-        );
+    if (!testPaymentLink) {
+      paymentProviderName = payment_provider || configs.default_payment_provider;
+      if (!paymentProviderName) {
+        return respErr('no payment provider configured');
       }
-    }
 
-    // get default payment provider
-    const paymentService = await getPaymentService();
+      // Validate payment provider against allowed providers
+      let allowedProviders: string[] | undefined;
+      if (
+        currency &&
+        currency.toLowerCase() !== (pricingItem.currency || 'usd').toLowerCase()
+      ) {
+        const selectedCurrencyData = pricingItem.currencies?.find(
+          (c: PricingCurrency) =>
+            c.currency.toLowerCase() === currency.toLowerCase()
+        );
+        allowedProviders = selectedCurrencyData?.payment_providers;
+      }
+      if (!allowedProviders || allowedProviders.length === 0) {
+        allowedProviders = pricingItem.payment_providers;
+      }
+      if (allowedProviders && allowedProviders.length > 0) {
+        if (!allowedProviders.includes(paymentProviderName)) {
+          return respErr(
+            `payment provider ${paymentProviderName} is not supported for this currency`
+          );
+        }
+      }
 
-    const paymentProvider = paymentService.getProvider(paymentProviderName);
-    if (!paymentProvider || !paymentProvider.name) {
-      return respErr('no payment provider configured');
+      const paymentService = await getPaymentService();
+      paymentProvider = paymentService.getProvider(paymentProviderName);
+      if (!paymentProvider || !paymentProvider.name) {
+        return respErr('no payment provider configured');
+      }
     }
 
     // checkout currency and amount - calculate from server-side data only (never trust client input)
@@ -205,10 +205,10 @@ export async function POST(req: Request) {
       },
       type: paymentType,
       metadata: {
+        ...(metadata || {}),
         app_name: configs.app_name,
         order_no: orderNo,
         user_id: user.id,
-        ...(metadata || {}),
       },
       successUrl: `${configs.app_url}/api/payment/callback?order_no=${orderNo}`,
       cancelUrl: `${callbackBaseUrl}/pricing`,
@@ -267,6 +267,22 @@ export async function POST(req: Request) {
     // create order
     await createOrder(order);
 
+    // If test payment link is configured, use it directly instead of calling the provider
+    if (testPaymentLink) {
+      const sessionId = `test-${orderNo}`;
+      await updateOrderByOrderNo(orderNo, {
+        status: OrderStatus.CREATED,
+        checkoutUrl: testPaymentLink,
+        paymentSessionId: sessionId,
+      });
+
+      return respData({
+        sessionId,
+        checkoutUrl: testPaymentLink,
+        provider: paymentProvider.name,
+      });
+    }
+
     try {
       // create payment
       const result = await paymentProvider.createPayment({
@@ -291,11 +307,10 @@ export async function POST(req: Request) {
         checkoutInfo: JSON.stringify(checkoutOrder),
       });
 
-      return respErr('checkout failed: ' + e.message);
+      return respErr(getApiErrorMessage(e, 'checkout failed'));
     }
   } catch (e: any) {
-    console.log('checkout failed:', e);
-    return respErr('checkout failed: ' + e.message);
+    return respErr(getApiErrorMessage(e, 'checkout failed'));
   }
 }
 

@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import {
   findAITaskById,
@@ -61,7 +62,6 @@ export async function POST(req: Request) {
 
     return respData(task);
   } catch (e: any) {
-    console.log('ai query failed', e);
-    return respErr(e.message);
+    return respErr(getApiErrorMessage(e, 'ai query failed'));
   }
 }

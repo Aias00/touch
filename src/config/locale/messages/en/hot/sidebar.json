@@ -1,0 +1,19 @@
+{
+  "title": "Hot Topics",
+  "nav": {
+    "items": [
+      {
+        "title": "Hot Topics",
+        "url": "/hot",
+        "icon": "RiFireLine",
+        "children": [
+          { "title": "Feed", "url": "/hot" },
+          { "title": "Export Tasks", "url": "/hot/exports" }
+        ]
+      }
+    ]
+  },
+  "top_nav": {
+    "items": []
+  }
+}

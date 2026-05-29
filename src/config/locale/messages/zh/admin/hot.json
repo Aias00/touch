@@ -1,6 +1,9 @@
 {
   "fields": {
     "title": "名称",
+    "description": "描述",
+    "config_json": "配置 JSON",
+    "sort": "排序",
     "source_id": "Source ID",
     "adapter_kind": "采集类型",
     "enabled": "状态",
@@ -60,7 +63,26 @@
   "actions": {
     "refresh_title": "手动刷新热点快照",
     "refresh_description": "读取参考项目的 feed snapshot，并将结果同步进 touch 本地热点库。",
-    "refresh_button": "立即导入热点"
+    "refresh_button": "立即导入热点",
+    "collect_all_title": "触发全量采集",
+    "collect_all_description": "对所有已启用的 RSS / mp-hot-snapshot 采集源立即执行一次采集，结果写入热点条目库。",
+    "collect_all_button": "立即采集全部",
+    "create_source": "新建采集源",
+    "edit_source": "编辑",
+    "collect_source_button": "立即采集",
+    "enable_source": "启用",
+    "disable_source": "停用"
+  },
+  "form": {
+    "new_title": "新建采集源",
+    "edit_title": "编辑采集源",
+    "crumbs": {
+      "new": "新建",
+      "edit": "编辑"
+    },
+    "config_json_tip": "JSON 对象，包含 seedUrls、category、freshnessHours 等配置项",
+    "submit_create": "创建",
+    "submit_save": "保存"
   },
   "list": {
     "crumbs": {

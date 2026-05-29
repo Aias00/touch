@@ -23,6 +23,29 @@
     "collected_at": "Collected at",
     "info": "Info card",
     "published_at": "Published at",
-    "source": "Source / Author"
+    "source": "Source / Author",
+    "login_prompt": "Sign in to browse all {total} topics with full analysis and recommendations.",
+    "login_button": "Sign In",
+    "login_disabled_search": "Sign in to search across all topics",
+    "exports_title": "Exports",
+    "exports_description": "Your hot topic HTML exports. Start the worker if tasks stay queued.",
+    "exports_empty": "No exports yet. Click \"Export\" on any hot topic above.",
+    "exports_download": "Download",
+    "exports_worker_hint": "If a task stays queued too long, start the worker: pnpm hot:export-worker:once",
+    "status_queued": "Queued",
+    "status_processing": "Processing",
+    "status_completed": "Completed",
+    "status_completed_with_errors": "Completed with errors",
+    "status_failed": "Failed"
+  },
+  "nav": {
+    "feed": "Hot Topics",
+    "exports": "Export Tasks"
+  },
+  "export_dialog": {
+    "title": "Export Source HTML",
+    "description": "Fetch the original article page and save as HTML",
+    "submit": "Create Task",
+    "cancel": "Cancel"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "title": "热点",
+  "nav": {
+    "items": [
+      {
+        "title": "热点",
+        "url": "/hot",
+        "icon": "RiFireLine",
+        "children": [
+          { "title": "热点流", "url": "/hot" },
+          { "title": "导出任务", "url": "/hot/exports" }
+        ]
+      }
+    ]
+  },
+  "top_nav": {
+    "items": []
+  }
+}

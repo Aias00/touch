@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import {
@@ -55,7 +56,7 @@ export async function GET(request: Request) {
     return respData({ articles, total, page, pageSize });
   } catch (error: any) {
     console.log('list wechat articles failed', error);
-    return respErr(error?.message || 'list wechat articles failed');
+    return respErr(getApiErrorMessage(error, 'list wechat articles failed'));
   }
 }
 
@@ -75,6 +76,6 @@ export async function POST(request: Request) {
     return respData({ article });
   } catch (error: any) {
     console.log('add wechat article link failed', error);
-    return respErr(error?.message || 'add wechat article link failed');
+    return respErr(getApiErrorMessage(error, 'add wechat article link failed'));
   }
 }

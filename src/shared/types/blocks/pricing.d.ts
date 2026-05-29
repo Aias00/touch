@@ -37,6 +37,7 @@ export interface PricingItem {
   interval: 'one-time' | 'day' | 'week' | 'month' | 'year';
   product_id: string;
   payment_product_id?: string;
+  payment_link?: string;
   payment_providers?: string[];
   product_name?: string;
   plan_name?: string;

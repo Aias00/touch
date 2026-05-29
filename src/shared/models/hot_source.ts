@@ -81,7 +81,12 @@ export async function getHotSourcesOverview({
     return [];
   }
 
-  const sourceIds = sources.map((item: HotSource) => item.id);
+  // Use a subquery instead of inArray(sourceIds) to avoid SQLite's
+  // SQLITE_LIMIT_VARIABLE_NUMBER (default 999) when there are many sources.
+  const activeSourceIdsSubquery = db()
+    .select({ id: hotSource.id })
+    .from(hotSource)
+    .where(isNull(hotSource.deletedAt));
 
   const [itemCounts, latestRuns] = await Promise.all([
     db()
@@ -90,12 +95,12 @@ export async function getHotSourcesOverview({
         count: count(),
       })
       .from(hotItem)
-      .where(and(inArray(hotItem.sourceId, sourceIds), isNull(hotItem.deletedAt)))
+      .where(and(inArray(hotItem.sourceId, activeSourceIdsSubquery), isNull(hotItem.deletedAt)))
       .groupBy(hotItem.sourceId),
     db()
       .select()
       .from(hotRun)
-      .where(and(inArray(hotRun.sourceId, sourceIds), isNull(hotRun.deletedAt)))
+      .where(and(inArray(hotRun.sourceId, activeSourceIdsSubquery), isNull(hotRun.deletedAt)))
       .orderBy(desc(hotRun.startedAt), desc(hotRun.createdAt)),
   ]);
 

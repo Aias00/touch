@@ -1,4 +1,6 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { getUuid } from '@/shared/lib/hash';
+import { enforceMinIntervalRateLimit } from '@/shared/lib/rate-limit';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { getWechatCredentialsSummary, upsertWechatCredentialsForUser } from '@/shared/services/wechat/credentials';
@@ -20,11 +22,17 @@ export async function GET(request: Request) {
     return respData(summary);
   } catch (error: any) {
     console.log('get wechat credentials failed', error);
-    return respErr(error?.message || 'get wechat credentials failed');
+    return respErr(getApiErrorMessage(error, 'get wechat credentials failed'));
   }
 }
 
 export async function POST(request: Request) {
+  const limited = enforceMinIntervalRateLimit(request, {
+    intervalMs: 2_000,
+    keyPrefix: 'wechat-credentials-save',
+  });
+  if (limited) return limited;
+
   try {
     const user = await getUserInfo();
     if (!user) {
@@ -58,6 +66,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.log('save wechat credentials failed', error);
-    return respErr(error?.message || 'save wechat credentials failed');
+    return respErr(getApiErrorMessage(error, 'save wechat credentials failed'));
   }
 }

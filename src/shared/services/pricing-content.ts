@@ -132,6 +132,7 @@ export function mergePricingItemWithPlan({
     credits: plan.creditsAmount,
     valid_days: plan.creditsValidDays,
     payment_product_id: plan.paymentProductId || '',
+    payment_link: plan.paymentLink || '',
     payment_providers: deserializeProviders(plan.paymentProviders),
     is_featured: plan.isFeatured,
   };

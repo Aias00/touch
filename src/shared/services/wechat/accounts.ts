@@ -1,6 +1,7 @@
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { ClientError } from '@/shared/lib/errors';
 import { wechatArticle, wechatBoundAccount } from '@/config/db/schema';
 import { md5 } from '@/shared/lib/hash';
 import {
@@ -130,7 +131,7 @@ export async function searchWechatAccounts({
   });
   const data = (await response.json()) as WechatSearchBizResponse;
   if (data?.base_resp?.ret !== 0) {
-    throw new Error(data?.base_resp?.err_msg || 'search wechat accounts failed');
+    throw new ClientError(data?.base_resp?.err_msg || 'search wechat accounts failed');
   }
 
   return {
@@ -338,7 +339,7 @@ export async function syncWechatAccountArticles({
             `resume:${syncedCount}/${totalCount || syncedCount}`
           );
         }
-        throw new Error(errorMessage);
+        throw new ClientError(errorMessage);
       }
       freqControlRetries = 0;
 

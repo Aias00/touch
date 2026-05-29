@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { getLatestWechatSessionSummary } from '@/shared/services/wechat/session';
@@ -13,6 +14,6 @@ export async function GET() {
     return respData(session);
   } catch (error: any) {
     console.log('get wechat session status failed', error);
-    return respErr(error?.message || 'get wechat session status failed');
+    return respErr(getApiErrorMessage(error, 'get wechat session status failed'));
   }
 }

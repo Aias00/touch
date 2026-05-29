@@ -23,6 +23,29 @@
     "collected_at": "采集于",
     "info": "信息卡",
     "published_at": "发布时间",
-    "source": "来源 / 作者"
+    "source": "来源 / 作者",
+    "login_prompt": "登录后可查看全部 {total} 条热点，阅读完整分析与推荐理由。",
+    "login_button": "登录 / 注册",
+    "login_disabled_search": "登录后即可搜索全部热点内容",
+    "exports_title": "导出任务",
+    "exports_description": "你的热点 HTML 导出记录。如果任务一直排队，请启动 worker。",
+    "exports_empty": "还没有导出任务，点击上方任意热点的「导出原文」按钮即可创建。",
+    "exports_download": "下载",
+    "exports_worker_hint": "如果任务一直处于排队状态，请运行: pnpm hot:export-worker:once",
+    "status_queued": "排队中",
+    "status_processing": "处理中",
+    "status_completed": "已完成",
+    "status_completed_with_errors": "部分完成",
+    "status_failed": "失败"
+  },
+  "nav": {
+    "feed": "热点",
+    "exports": "导出任务"
+  },
+  "export_dialog": {
+    "title": "导出原文 HTML",
+    "description": "抓取原始文章页面并保存为 HTML 文件",
+    "submit": "创建任务",
+    "cancel": "取消"
   }
 }

@@ -16,7 +16,25 @@
     "locale_status": "文案状态",
     "amount_yuan": "现价（元）",
     "original_amount_yuan": "原价（元）",
-    "payment_product_id": "支付商品 ID"
+    "payment_product_id": "支付商品 ID",
+    "payment_link": "支付链接",
+    "currency": "币种",
+    "zh_title": "中文标题",
+    "zh_label": "中文标签",
+    "zh_description": "中文描述",
+    "zh_features_title": "中文功能标题",
+    "zh_features_text": "中文功能点（每行一条）",
+    "zh_tip": "中文补充说明",
+    "zh_product_name": "中文支付名称",
+    "zh_plan_name": "中文订阅名称",
+    "en_title": "英文标题",
+    "en_label": "英文标签",
+    "en_description": "英文描述",
+    "en_features_title": "英文功能标题",
+    "en_features_text": "英文功能点（每行一条）",
+    "en_tip": "英文补充说明",
+    "en_product_name": "英文支付名称",
+    "en_plan_name": "英文订阅名称"
   },
   "list": {
     "title": "套餐管理",
@@ -34,7 +52,8 @@
       "active": "生效套餐",
       "archived": "已归档"
     },
-    "empty_message": "暂无套餐数据"
+    "empty_message": "暂无套餐数据",
+    "not_found": "未找到该套餐"
   },
   "copy": {
     "title": "价格页文案",
@@ -67,7 +86,12 @@
     },
     "buttons": {
       "submit": "保存套餐"
-    }
+    },
+    "messages": {
+      "updated": "套餐已更新",
+      "not_found": "未找到该套餐"
+    },
+    "current_copy": "当前文案：{title}"
   },
   "add": {
     "title": "新增套餐",
@@ -79,6 +103,11 @@
     },
     "buttons": {
       "submit": "创建套餐"
+    },
+    "messages": {
+      "product_id_required": "product_id 不能为空",
+      "product_id_exists": "product_id 已存在",
+      "created": "套餐已创建"
     }
   },
   "delete": {
@@ -94,6 +123,10 @@
     },
     "fields": {
       "confirm": "输入产品 ID 以确认删除"
+    },
+    "messages": {
+      "confirm_mismatch": "输入的产品 ID 不匹配",
+      "archived": "套餐已归档"
     }
   },
   "options": {
@@ -120,11 +153,17 @@
       "missing_zh": "缺少中文",
       "missing_en": "缺少英文",
       "missing_both": "双语缺失"
+    },
+    "providers": {
+      "stripe": "Stripe",
+      "creem": "Creem",
+      "paypal": "PayPal"
     }
   },
   "tips": {
     "product_id": "用于价格页、支付和订阅关联，建议保持稳定。",
     "payment_product_id": "如果支付渠道需要固定商品 ID，可在这里直接绑定。",
-    "payment_providers": "不勾选时，价格页将允许所有已启用的支付渠道。"
+    "payment_providers": "不勾选时，价格页将允许所有已启用的支付渠道。",
+    "payment_link": "直接支付链接（如 Stripe Payment Link），优先于渠道 checkout 使用。"
   }
 }

@@ -48,6 +48,7 @@ test('merged pricing item uses db-backed operational fields', () => {
       creditsAmount: 200,
       creditsValidDays: 30,
       paymentProductId: '',
+      paymentLink: '',
       paymentProviders: '["stripe"]',
       isFeatured: true,
       enabled: true,

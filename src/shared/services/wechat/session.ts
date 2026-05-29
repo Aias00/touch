@@ -1,3 +1,4 @@
+import { ClientError } from '@/shared/lib/errors';
 import {
   createWechatUserSession,
   findLatestWechatUserSessionByUserId,
@@ -108,7 +109,7 @@ export function assertWechatUserSessionAccess<
   T extends Pick<WechatUserSession, 'userId'>
 >(session: T, userId: string): T {
   if (session.userId !== userId) {
-    throw new Error('no permission');
+    throw new ClientError('no permission');
   }
 
   return session;
@@ -139,7 +140,7 @@ export async function getLatestWechatSessionSummary(userId: string) {
 export async function getWechatActiveSession(userId: string) {
   const session = await findLatestWechatUserSessionByUserId(userId);
   if (!session || session.status !== 'active' || !session.token) {
-    throw new Error('wechat session is not active');
+    throw new ClientError('wechat session is not active');
   }
 
   return session;
@@ -168,7 +169,7 @@ export async function createWechatQrcodeLoginSession(userId: string) {
   const rawCookies = startLoginResponse.headers.getSetCookie();
   const cookieHeader = buildWechatCookieHeaderFromSetCookies(rawCookies);
   if (!cookieHeader) {
-    throw new Error('failed to initialize WeChat login session');
+    throw new ClientError('failed to initialize WeChat login session');
   }
 
   const qrcodeResponse = await requestWechatGateway({
@@ -182,7 +183,7 @@ export async function createWechatQrcodeLoginSession(userId: string) {
   });
 
   if (!qrcodeResponse.ok) {
-    throw new Error('failed to fetch WeChat login qrcode');
+    throw new ClientError('failed to fetch WeChat login qrcode');
   }
 
   const qrcodeBytes = Buffer.from(await qrcodeResponse.arrayBuffer());
@@ -244,7 +245,7 @@ export async function pollWechatQrcodeLogin({
 }) {
   const session = await findLatestWechatUserSessionByUserId(userId);
   if (!session || session.id !== sessionId) {
-    throw new Error('wechat login session not found');
+    throw new ClientError('wechat login session not found');
   }
   assertWechatUserSessionAccess(session, userId);
 
@@ -267,7 +268,7 @@ export async function pollWechatQrcodeLogin({
   const scanResult = await scanResponse.json();
 
   if (scanResult?.base_resp?.ret !== 0) {
-    throw new Error(scanResult?.base_resp?.err_msg || 'wechat scan failed');
+    throw new ClientError(scanResult?.base_resp?.err_msg || 'wechat scan failed');
   }
 
   if (scanResult.status !== 1) {

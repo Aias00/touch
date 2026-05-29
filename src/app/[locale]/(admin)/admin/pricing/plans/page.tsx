@@ -11,6 +11,7 @@ import { getPricingPlans } from '@/shared/models/pricing-plan';
 import { getStaticPricingItem } from '@/shared/services/pricing-content';
 import { getPricingPlanLocales } from '@/shared/models/pricing-plan-locale';
 import { ensurePricingPermissionsSeeded } from '@/shared/services/pricing-permissions';
+import { ToggleButton } from '@/shared/blocks/pricing/toggle-button';
 import {
   getPricingGroupCopies,
   upsertPricingGroupCopy,
@@ -379,7 +380,13 @@ export default async function PricingPlansPage({
       { name: 'validDaysDisplay', title: t('fields.valid_days') },
       { name: 'providersDisplay', title: t('fields.providers') },
       { name: 'featuredDisplay', title: t('fields.featured'), type: 'label' },
-      { name: 'enabledDisplay', title: t('fields.enabled'), type: 'label' },
+      {
+        name: 'enabled',
+        title: t('fields.enabled'),
+        callback: (item: any) => (
+          <ToggleButton planId={item.id} enabled={item.enabled} />
+        ),
+      },
       { name: 'localeStatus', title: t('fields.locale_status'), type: 'label' },
       { name: 'sort', title: t('fields.sort') },
       { name: 'updatedAt', title: t('fields.updated_at'), type: 'time' },

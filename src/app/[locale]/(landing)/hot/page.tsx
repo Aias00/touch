@@ -2,38 +2,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ExternalLink, Search } from 'lucide-react';
 
 import { Empty } from '@/shared/blocks/common';
+import { LoginPrompt } from '@/shared/blocks/sign/login-prompt';
+import { ExportButton } from '@/shared/blocks/hot/export-button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { Input } from '@/shared/components/ui/input';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Link } from '@/core/i18n/navigation';
+import { getSignUser } from '@/shared/models/user';
 import { getPostsAndCategories } from '@/shared/models/post';
-import {
-  groupHotFeedItemsByDay,
-} from '@/shared/services/hot-feed';
-import { loadHotFeedItemsForDisplay } from '@/shared/services/hot-feed-store';
+import { getHotItemsForDisplay, groupHotItemsByDay, countHotItems } from '@/shared/models/hot_item';
 
 export const revalidate = 3600;
-
-function formatCollectedAt(value: string | undefined, locale: string) {
-  if (!value) {
-    return '';
-  }
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return '';
-  }
-
-  return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(date);
-}
 
 export default async function HotPage({
   params,
@@ -48,11 +28,17 @@ export default async function HotPage({
   const { q = '' } = await searchParams;
   const t = await getTranslations('pages.blog');
 
-  const [hotItems, localContent] = await Promise.all([
-    loadHotFeedItemsForDisplay({
-      query: q,
-      limit: 160,
+  const sessionUser = await getSignUser();
+  const isLoggedIn = !!sessionUser;
+
+  const PUBLIC_PREVIEW_LIMIT = 5;
+
+  const [hotItems, totalCount, localContent] = await Promise.all([
+    getHotItemsForDisplay({
+      query: isLoggedIn ? q : '',
+      limit: isLoggedIn ? 160 : PUBLIC_PREVIEW_LIMIT,
     }),
+    countHotItems(),
     getPostsAndCategories({
       locale,
       page: 1,
@@ -62,10 +48,14 @@ export default async function HotPage({
     }),
   ]);
 
-  const groupedItems = groupHotFeedItemsByDay(hotItems);
+  const displayItems = isLoggedIn
+    ? hotItems
+    : hotItems.map((item) => ({ ...item, body: null, reason: null, quoted: null }));
+
+  const groupedItems = groupHotItemsByDay(displayItems);
 
   return (
-    <section className="py-24 md:py-32">
+    <section>
       <div className="container space-y-12">
         <div className="space-y-4 text-center">
           <h1 className="text-foreground text-3xl font-bold md:text-4xl">
@@ -88,14 +78,18 @@ export default async function HotPage({
                 <Input
                   name="q"
                   defaultValue={q}
-                  placeholder={locale === 'zh' ? '搜索标题、摘要、来源或标签' : 'Search title, summary, source or tag'}
+                  placeholder={isLoggedIn
+                    ? (locale === 'zh' ? '搜索标题、摘要、来源或标签' : 'Search title, summary, source or tag')
+                    : (locale === 'zh' ? '登录后可搜索全部内容' : 'Sign in to search')
+                  }
+                  disabled={!isLoggedIn}
                   className="pl-9"
                 />
               </div>
-              <Button type="submit" variant="outline">
+              <Button type="submit" variant="outline" disabled={!isLoggedIn}>
                 {locale === 'zh' ? '筛选' : 'Filter'}
               </Button>
-              {q ? (
+              {q && isLoggedIn ? (
                 <Button asChild variant="ghost">
                   <Link href="/hot">{locale === 'zh' ? '清空' : 'Clear'}</Link>
                 </Button>
@@ -110,17 +104,24 @@ export default async function HotPage({
               <div className="space-y-10">
                 {groupedItems.map(([day, items]) => (
                   <section key={day} className="space-y-4">
-                    <div className="border-border border-b pb-2">
+                    <div className="border-border flex items-baseline justify-between border-b pb-2">
                       <h2 className="text-foreground text-lg font-semibold">{day}</h2>
+                      {!isLoggedIn && (
+                        <span className="text-muted-foreground text-xs">
+                          {locale === 'zh'
+                            ? `预览 ${PUBLIC_PREVIEW_LIMIT}/${totalCount} 条`
+                            : `Preview ${PUBLIC_PREVIEW_LIMIT} of ${totalCount}`}
+                        </span>
+                      )}
                     </div>
                     <div className="space-y-4">
                       {items.map((item) => (
-                        <Card key={`${item.day}-${item.time}-${item.source}-${item.link}`}>
+                        <Card key={item.id}>
                           <CardContent className="space-y-4 p-5">
                             <div className="flex flex-wrap items-start justify-between gap-3">
                               <div className="space-y-1">
                                 <div className="flex flex-wrap items-center gap-2 text-sm">
-                                  <span className="font-mono tabular-nums">{item.time}</span>
+                                  <span className="font-mono tabular-nums">{item.timeLabel}</span>
                                   <Badge variant="secondary">{item.badge || '精选'}</Badge>
                                   {item.score !== null ? (
                                     <Badge variant="outline">
@@ -129,25 +130,31 @@ export default async function HotPage({
                                   ) : null}
                                 </div>
                                 <p className="text-muted-foreground text-sm">
-                                  {item.source}
-                                  {item.handle ? ` · ${item.handle}` : ''}
+                                  {item.sourceName}
+                                  {item.sourceHandle ? ` · ${item.sourceHandle}` : ''}
                                 </p>
-                                {item.collectedAt ? (
-                                  <p className="text-muted-foreground text-xs">
-                                    {t('messages.collected_at')}{' '}
-                                    {formatCollectedAt(item.collectedAt, locale)}
-                                  </p>
-                                ) : null}
                               </div>
 
-                              {item.link ? (
-                                <Button asChild variant="ghost" size="sm">
-                                  <a href={item.link} target="_blank" rel="noreferrer">
-                                    <ExternalLink className="mr-1 size-4" />
-                                    {locale === 'zh' ? '查看原文' : 'Open'}
-                                  </a>
-                                </Button>
-                              ) : null}
+                              <div className="flex items-center gap-1">
+                                {isLoggedIn ? (
+                                  <ExportButton
+                                    itemId={item.id}
+                                    triggerLabel={locale === 'zh' ? '导出原文' : 'Source'}
+                                    title={t('export_dialog.title')}
+                                    description={t('export_dialog.description')}
+                                    submitLabel={t('export_dialog.submit')}
+                                    cancelLabel={t('export_dialog.cancel')}
+                                  />
+                                ) : null}
+                                {item.canonicalUrl ? (
+                                  <Button asChild variant="ghost" size="sm">
+                                    <a href={item.canonicalUrl} target="_blank" rel="noreferrer">
+                                      <ExternalLink className="mr-1 size-4" />
+                                      {locale === 'zh' ? '查看原文' : 'Open'}
+                                    </a>
+                                  </Button>
+                                ) : null}
+                              </div>
                             </div>
 
                             {item.title ? (
@@ -192,6 +199,10 @@ export default async function HotPage({
                     </div>
                   </section>
                 ))}
+
+                {!isLoggedIn && (
+                  <LoginPrompt total={totalCount} />
+                )}
               </div>
             )}
           </CardContent>
@@ -231,6 +242,7 @@ export default async function HotPage({
             )}
           </CardContent>
         </Card>
+
       </div>
     </section>
   );

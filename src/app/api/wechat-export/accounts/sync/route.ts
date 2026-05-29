@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/shared/lib/errors';
 import { respData, respErr } from '@/shared/lib/resp';
 import { getUserInfo } from '@/shared/models/user';
 import { syncWechatAccountArticles } from '@/shared/services/wechat/accounts';
@@ -26,6 +27,6 @@ export async function POST(request: Request) {
     return respData(result);
   } catch (error: any) {
     console.log('sync wechat account articles failed', error);
-    return respErr(error?.message || 'sync wechat account articles failed');
+    return respErr(getApiErrorMessage(error, 'sync wechat account articles failed'));
   }
 }
